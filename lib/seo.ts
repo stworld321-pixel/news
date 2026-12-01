@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getAuthor } from './authors';
 import { getArticleUrl } from './articles';
 import { SITE_CONFIG } from './site-config';
@@ -130,5 +131,59 @@ export function buildNewsArticleJsonLd(article: NewsArticle) {
   return {
     '@context': 'https://schema.org',
     '@graph': graph,
+  };
+}
+
+/**
+ * Canonical plus hreflang for an article. A page that sets `alternates` replaces
+ * the root layout's `languages` map entirely, so translation pairs need it here.
+ */
+export function buildArticleAlternates(article: NewsArticle): Metadata['alternates'] {
+  const canonical = `${SITE_CONFIG.url}${getArticleUrl(article)}`;
+  if (!article.translationPath) return { canonical };
+
+  const ownPath = getArticleUrl(article);
+  const enPath = article.lang === 'en' ? ownPath : article.translationPath;
+  const taPath = article.lang === 'ta' ? ownPath : article.translationPath;
+
+  return {
+    canonical,
+    languages: {
+      en: `${SITE_CONFIG.url}${enPath}`,
+      ta: `${SITE_CONFIG.url}${taPath}`,
+      'x-default': `${SITE_CONFIG.url}${enPath}`,
+    },
+  };
+}
+
+/** CollectionPage + ItemList for an archive, so listing pages describe what they list. */
+export function buildCollectionPageJsonLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  lang: 'en' | 'ta';
+  articles: NewsArticle[];
+}) {
+  const url = `${SITE_CONFIG.url}${opts.path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#collection`,
+    url,
+    name: opts.name,
+    description: opts.description,
+    inLanguage: opts.lang === 'ta' ? 'ta-IN' : 'en-US',
+    isPartOf: { '@id': `${SITE_CONFIG.url}/#website` },
+    publisher: { '@id': `${SITE_CONFIG.url}/#organization` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: opts.articles.length,
+      itemListElement: opts.articles.slice(0, 20).map((a, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE_CONFIG.url}${getArticleUrl(a)}`,
+        name: a.title,
+      })),
+    },
   };
 }

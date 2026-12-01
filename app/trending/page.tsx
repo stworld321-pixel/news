@@ -11,7 +11,15 @@ export const metadata: Metadata = {
     languages: {
       en: `${SITE_CONFIG.url}/trending`,
       ta: `${SITE_CONFIG.url}/tamil/trending`,
+      'x-default': `${SITE_CONFIG.url}/trending`,
     },
+  },
+  openGraph: {
+    type: 'website',
+    url: `${SITE_CONFIG.url}/trending`,
+    title: 'Trending Radar | Live News Velocity Tracker | Media For News',
+    description:
+      'Live tracker following viral entertainment, breaking politics, sports surges, and next-gen gadget launches.',
   },
 };
 

@@ -7,9 +7,18 @@ export const metadata: Metadata = {
   description: 'சினிமா, அரசியல், விளையாட்டு மற்றும் தொழில்நுட்பத் துறைகளின் ஆழமான தமிழ் கட்டுரைகள்.',
   alternates: {
     canonical: `${SITE_CONFIG.url}/tamil/blog`,
+    languages: {
+      ta: `${SITE_CONFIG.url}/tamil/blog`,
+      en: `${SITE_CONFIG.url}/blog`,
+      'x-default': `${SITE_CONFIG.url}/blog`,
+    },
   },
   openGraph: {
+    type: 'website',
     locale: 'ta_IN',
+    url: `${SITE_CONFIG.url}/tamil/blog`,
+    title: 'தமிழ் சிறப்புக் கட்டுரைகள் & அலசல்கள் | Media For News',
+    description: 'சினிமா, அரசியல், விளையாட்டு மற்றும் தொழில்நுட்பத் துறைகளின் ஆழமான தமிழ் கட்டுரைகள்.',
   },
 };
 

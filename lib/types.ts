@@ -62,6 +62,8 @@ export interface NewsArticle {
   coverAlt: string;
   authorId: string;
   tags: string[];
+  /** Path of the same story in the other edition, e.g. '/tamil/news/foo'. Drives hreflang. */
+  translationPath?: string;
   directAnswer: string;
   keyTakeaways: string[];
   entities: { label: string; value: string }[];

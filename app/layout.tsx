@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import { MobileBottomDock } from '@/components/MobileBottomDock';
 import { NewsroomProvider } from '@/components/NewsroomProvider';
 import { ReadingProgressBar } from '@/components/ReadingProgressBar';
@@ -92,17 +93,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headerLang = (await headers()).get('x-mfn-lang');
+  const htmlLang = headerLang === 'ta' ? 'ta-IN' : 'en-IN';
   const orgJsonLd = buildOrganizationAndWebsiteJsonLd();
   const initialEnglishArticles = getServerArticlesByLang('en');
   const initialTamilArticles = getServerArticlesByLang('ta');
 
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang={htmlLang} className="dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

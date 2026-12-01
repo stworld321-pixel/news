@@ -8,6 +8,7 @@ import {
   Clock,
   Copy,
   Eye,
+  Globe,
   HelpCircle,
   MessageSquare,
 } from 'lucide-react';
@@ -118,6 +119,18 @@ export function ArticleDetailView({ article }: { article: NewsArticle }) {
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
             {article.excerpt}
           </p>
+
+          {article.translationPath ? (
+            <Link
+              href={article.translationPath}
+              hrefLang={isTamil ? 'en' : 'ta'}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-pink-600 hover:text-pink-700 dark:text-pink-400 dark:hover:text-pink-300"
+            >
+              <Globe className="h-4 w-4" />
+              {isTamil ? 'இந்தச் செய்தியை ஆங்கிலத்தில் படிக்க' : 'Read this story in Tamil'}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          ) : null}
 
           <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-border">
             <div className="flex items-center gap-3">

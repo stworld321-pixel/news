@@ -322,6 +322,7 @@ export const ENGLISH_ARTICLES: NewsArticle[] = [
   {
     id: 'en-4',
     slug: 'tata-trusts-vs-tata-sons-bombay-hc-ruling-november-30-board',
+    translationPath: '/tamil/news/tata-trusts-vs-tata-sons-bombay-high-court-ruling-tamil',
     lang: 'en',
     title: 'Tata Trusts vs. Tata Sons: Bombay High Court Refuses Stay on Nov 30 Board Meeting, Sets Jan 21 Hearing',
     excerpt:
@@ -553,6 +554,7 @@ export const ENGLISH_ARTICLES: NewsArticle[] = [
   {
     id: 'en-7',
     slug: 'foldable-smartphones-2026-india-comparison-galaxy-vivo-motorola-oppo',
+    translationPath: '/tamil/news/foldable-smartphones-india-2026-samsung-vivo-motorola-oppo-tamil',
     lang: 'en',
     title: 'Foldable Smartphones in India (2026): How Samsung, Vivo, Motorola & Oppo Stack Up on Hinge, Battery & Price',
     excerpt:

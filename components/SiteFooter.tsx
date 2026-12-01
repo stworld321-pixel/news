@@ -243,11 +243,6 @@ export function SiteFooter({ lang }: { lang?: EditionLang }) {
                 {isTamil ? 'சேமித்த கட்டுரைகள்' : 'Your Saved Articles'}
               </Link>
             </li>
-            <li>
-              <Link href="/admin" className="hover:text-pink-400 transition-colors">
-                {isTamil ? 'நிர்வாகப் பலகை (Admin)' : 'Admin Dashboard'}
-              </Link>
-            </li>
           </ul>
         </div>
       </div>

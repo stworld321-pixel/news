@@ -397,6 +397,7 @@ export const TAMIL_ARTICLES: NewsArticle[] = [
   {
     id: 'ta-5',
     slug: 'foldable-smartphones-india-2026-samsung-vivo-motorola-oppo-tamil',
+    translationPath: '/blog/foldable-smartphones-2026-india-comparison-galaxy-vivo-motorola-oppo',
     lang: 'ta',
     title: '2026 ஃபோல்டபிள் ஸ்மார்ட்போன் ஒப்பீடு: Samsung, Vivo, Motorola & Oppo — பேட்டரி, ஹிஞ்ச் & விலையில் எது சிறந்தது?',
     excerpt:
@@ -542,6 +543,7 @@ export const TAMIL_ARTICLES: NewsArticle[] = [
   {
     id: 'ta-7',
     slug: 'tata-trusts-vs-tata-sons-bombay-high-court-ruling-tamil',
+    translationPath: '/news/tata-trusts-vs-tata-sons-bombay-hc-ruling-november-30-board',
     lang: 'ta',
     title: 'டாடா டிரஸ்ட்ஸ் vs டாடா சன்ஸ் மோதல்: நவம்பர் 30 இயக்குநர் குழு கூட்டத்திற்குத் தடை விதிக்க மும்பை உயர்நீதிமன்றம் மறுப்பு!',
     excerpt:

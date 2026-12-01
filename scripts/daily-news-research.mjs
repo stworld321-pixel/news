@@ -128,16 +128,38 @@ function decodeXml(str = '') {
     .trim();
 }
 
+// shortcut: a Tamil-script headline still yields a non-descriptive slug
+// (category + date), because romanising Tamil needs a transliteration table.
+// Upgrade to Tamil-script slugs once slug lookup and sitemap encoding are
+// verified end to end for non-ASCII paths.
 function slugify(input, fallbackPrefix) {
-  const ascii = input
+  const words = input
     .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .slice(0, 68);
+    .replace(/[^a-z0-9\s-]/g, ' ')
+    .split(/[\s-]+/)
+    .filter(Boolean);
+
+  // Fill up to 60 chars on word boundaries, so slugs never end mid-word
+  // (the old .slice(0, 68) produced things like "...still-no-1-sp").
+  const parts = [];
+  let length = 0;
+  for (const word of words) {
+    const added = word.length + (parts.length ? 1 : 0);
+    if (length + added > 60) break;
+    length += added;
+    parts.push(word);
+  }
+
+  const ascii = parts.join('-');
   const suffix = Math.random().toString(36).slice(2, 7);
-  return ascii && ascii.length >= 6 ? `${ascii}-${suffix}` : `${fallbackPrefix}-${Date.now()}-${suffix}`;
+  if (ascii.length >= 12) return `${ascii}-${suffix}`;
+
+  // Too little Latin text to describe the story: a readable date beats an
+  // epoch timestamp like "ta-politics-1795943087520".
+  const date = new Date().toISOString().slice(0, 10);
+  return ascii
+    ? `${fallbackPrefix}-${ascii}-${date}-${suffix}`
+    : `${fallbackPrefix}-${date}-${suffix}`;
 }
 
 function parseRssItems(xml) {

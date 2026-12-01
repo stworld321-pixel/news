@@ -8,6 +8,18 @@ export const metadata: Metadata = {
     'Long-form investigations and buying guides across Entertainment, Politics, Sports, Trending, and Gadgets.',
   alternates: {
     canonical: `${SITE_CONFIG.url}/blog`,
+    languages: {
+      en: `${SITE_CONFIG.url}/blog`,
+      ta: `${SITE_CONFIG.url}/tamil/blog`,
+      'x-default': `${SITE_CONFIG.url}/blog`,
+    },
+  },
+  openGraph: {
+    type: 'website',
+    url: `${SITE_CONFIG.url}/blog`,
+    title: 'Opinion, Deep Dives & Editorial Essays | Media For News',
+    description:
+      'Long-form investigations and buying guides across Entertainment, Politics, Sports, Trending, and Gadgets.',
   },
 };
 

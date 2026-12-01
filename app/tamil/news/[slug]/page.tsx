@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArticleDetailView } from '@/components/ArticleDetailView';
 import { getServerArticleBySlug, getServerArticlesByLang } from '@/lib/server-articles';
 import { getAuthor } from '@/lib/authors';
-import { buildNewsArticleJsonLd } from '@/lib/seo';
+import { buildArticleAlternates, buildNewsArticleJsonLd } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -29,7 +29,7 @@ export async function generateMetadata({
     description: article.directAnswer || article.excerpt,
     keywords: article.tags,
     authors: [{ name: author.nameTa }],
-    alternates: { canonical: url },
+    alternates: buildArticleAlternates(article),
     openGraph: {
       type: 'article',
       locale: 'ta_IN',
