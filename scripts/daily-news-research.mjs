@@ -261,7 +261,7 @@ async function writeWithGroq(item, category, lang) {
     ' "sections": [{"heading": "...", "paragraphs": ["...", "..."]}],',
     ' "faqs": [{"question": "...", "answer": "..."}],',
     ' "seoTitle": "the headline rewritten for a search result: max 60 characters, same language, adds no new fact",',
-    ' "tags": ["3-5 specific topic tags"],',
+    ' "tags": ["3-5 specific topic tags: people, places, organisations or subjects in the story, never the publication name"],',
     ' "category": "one of: entertainment, politics, sports, trending, gadgets, business, world"}',
     'Use 3 sections of 2 paragraphs each, and 2 FAQs.',
     `Write every string in ${language}.`,
