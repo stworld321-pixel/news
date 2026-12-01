@@ -36,6 +36,10 @@ const ENGLISH_FEEDS = [
 ];
 
 const TAMIL_FEEDS = [
+  // Google Trends is the only source that carries a picture and a direct
+  // publisher URL per story. geo=IN returns almost no Tamil-script trends, so
+  // the Tamil edition reads the Tamil Nadu region feed instead.
+  { category: 'trending', url: 'https://trends.google.com/trending/rss?geo=IN-TN' },
   {
     category: 'trending',
     url: 'https://news.google.com/rss?hl=ta&gl=IN&ceid=IN:ta',
@@ -191,6 +195,7 @@ const USER_AGENT = 'MediaForNewsBot/1.0 (+https://mediafornews.com)';
 // serves the bandwidth; move to a licensed wire service if that bites.
 export async function fetchOgImage(articleUrl) {
   if (!articleUrl || !/^https?:\/\//.test(articleUrl)) return null;
+  if (/^https?:\/\/news\.google\.com\//.test(articleUrl)) return null;
   try {
     const res = await fetch(articleUrl, {
       headers: { 'User-Agent': USER_AGENT },
@@ -245,7 +250,8 @@ async function writeWithGroq(item, category, lang) {
     ' "keyTakeaways": ["3-4 short factual bullets"],',
     ' "sections": [{"heading": "...", "paragraphs": ["...", "..."]}],',
     ' "faqs": [{"question": "...", "answer": "..."}],',
-    ' "tags": ["3-5 specific topic tags"]}',
+    ' "tags": ["3-5 specific topic tags"],',
+    ' "category": "one of: entertainment, politics, sports, trending, gadgets, business, world"}',
     'Use 3 sections of 2 paragraphs each, and 2 FAQs.',
     `Write every string in ${language}.`,
   ].join(' ');
@@ -287,6 +293,7 @@ async function writeWithGroq(item, category, lang) {
         .map((f) => ({ question: String(f.question), answer: String(f.answer) }))
         .slice(0, 4),
       tags: (Array.isArray(parsed.tags) ? parsed.tags : []).map(String).slice(0, 5),
+      category: typeof parsed.category === 'string' ? parsed.category.trim().toLowerCase() : null,
     };
   } catch {
     return null;
@@ -326,6 +333,9 @@ async function buildArticleRecord(item, category, lang, takenSlugs) {
   if (!cover) return null; // skip before spending a Groq call
   const { coverImage, coverCredit } = cover;
   const written = await writeWithGroq(item, category, lang);
+  // Trends gives no desk of its own, so prefer the one Groq read off the story.
+  const desk = written?.category && CATEGORY_META[written.category] ? written.category : category;
+  const deskMeta = CATEGORY_META[desk];
 
   const sections = isTamil
     ? [
@@ -393,15 +403,15 @@ async function buildArticleRecord(item, category, lang, takenSlugs) {
 
   return {
     id: `${lang}-live-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    slug: slugify(item.title, `${lang}-${category}`, takenSlugs),
+    slug: slugify(item.title, `${lang}-${desk}`, takenSlugs),
     lang,
     title: item.title,
     excerpt: written?.excerpt || cleanSummary,
-    category,
-    categoryLabel: isTamil ? meta.ta : meta.en,
+    category: desk,
+    categoryLabel: isTamil ? deskMeta.ta : deskMeta.en,
     kind: 'news',
     isBreaking: true,
-    isTrending: category === 'trending',
+    isTrending: desk === 'trending',
     publishedAt: now.toISOString(),
     updatedAt: new Date().toISOString(),
     displayDate,
@@ -410,11 +420,11 @@ async function buildArticleRecord(item, category, lang, takenSlugs) {
     coverImage,
     coverAlt: item.title,
     coverCredit,
-    authorId: isTamil ? 'karthik-sundaram' : meta.author,
+    authorId: isTamil ? 'karthik-sundaram' : deskMeta.author,
     tags: Array.from(
       new Set(
         written?.tags?.length
-          ? [isTamil ? meta.ta : meta.en, ...written.tags]
+          ? [isTamil ? deskMeta.ta : deskMeta.en, ...written.tags]
           : isTamil
             ? [meta.ta, 'டிரெண்டிங்', 'தமிழ் செய்திகள்']
             : [meta.en, 'Trending', 'Breaking News']
