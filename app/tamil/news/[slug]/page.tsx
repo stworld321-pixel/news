@@ -1,0 +1,74 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { ArticleDetailView } from '@/components/ArticleDetailView';
+import { getServerArticleBySlug, getServerArticlesByLang } from '@/lib/server-articles';
+import { getAuthor } from '@/lib/authors';
+import { buildNewsArticleJsonLd } from '@/lib/seo';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+export const dynamic = 'force-dynamic';
+
+export function generateStaticParams() {
+  return getServerArticlesByLang('ta').map((a) => ({ slug: a.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getServerArticleBySlug(slug, 'ta');
+  if (!article) return {};
+
+  const author = getAuthor(article.authorId);
+  const url = `${SITE_CONFIG.url}/tamil/news/${article.slug}`;
+
+  return {
+    title: article.title,
+    description: article.directAnswer || article.excerpt,
+    keywords: article.tags,
+    authors: [{ name: author.nameTa }],
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      locale: 'ta_IN',
+      url,
+      title: article.title,
+      description: article.directAnswer || article.excerpt,
+      publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt,
+      section: article.categoryLabel,
+      tags: article.tags,
+      images: [{ url: article.coverImage, width: 1200, height: 675, alt: article.coverAlt }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: article.title,
+      description: article.excerpt,
+      images: [article.coverImage],
+    },
+  };
+}
+
+export default async function TamilNewsArticlePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const article = getServerArticleBySlug(slug, 'ta');
+  if (!article) notFound();
+
+  const jsonLd = buildNewsArticleJsonLd(article);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ArticleDetailView article={article} />
+    </>
+  );
+}

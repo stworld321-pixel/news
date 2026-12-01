@@ -1,0 +1,16 @@
+{
+  "name": "Media For News",
+  "short_name": "MediaForNews",
+  "description": "Breaking Entertainment, Politics, Sports, Trending & Gadgets News in separated English and Tamil editions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070A10",
+  "theme_color": "#DB2777",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

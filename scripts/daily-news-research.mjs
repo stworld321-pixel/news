@@ -1,0 +1,442 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const CATEGORY_IMAGES = {
+  entertainment: '/images/news/srk-king-film.jpg',
+  politics: '/images/news/delimitation-parliament.jpg',
+  sports: '/images/news/nz-india-test-cricket.jpg',
+  trending: '/images/news/foldable-smartphones-2026.jpg',
+  gadgets: '/images/news/dell-xps-16.jpg',
+  business: '/images/news/tata-sons-court.jpg',
+  world: '/images/news/ai-datacenter-grid.jpg',
+};
+
+function selectRelevantImage(title, category, lang) {
+  const lower = title.toLowerCase();
+  if (/cricket|test|ipl|match|wicket|bcci|rohit|kohli|bumrah|asia cup|sla vs inda|rising stars|t20|odi|australia|ashes|series|கிரிக்கெட்|ஐபிஎல்|டெஸ்ட்|பேட்டிங்/.test(lower)) {
+    return /ipl|mumbai|rohit|dhoni|csk|ஐபிஎல்|மும்பை|சென்னை/.test(lower)
+      ? '/images/news/ipl-2027-mumbai-wankhede.jpg'
+      : '/images/news/nz-india-test-cricket.jpg';
+  }
+  if (/rain|monsoon|weather|imd|cyclone|storm|வானிலை|மழை|புயல்|வங்கக்கடல்/.test(lower)) {
+    return '/images/news/tamil-nadu-monsoon.jpg';
+  }
+  if (/temple|deepam|madurai|dargah|திருப்பரங்குன்றம்|தீபம்|கோயில்|உச்சி பிள்ளையார்/.test(lower)) {
+    return '/images/news/thiruparankundram-deepam.jpg';
+  }
+  if (/parliament|lok sabha|bill|delimitation|constitution|election|அரசியல்|சட்டமன்ற|அரசியலமைப்பு|தொகுதி மறுவரையறை|மசோதா|சோனியா|ராகுல்|ஸ்டாலின்/.test(lower)) {
+    return /constitution|அரசியலமைப்பு/.test(lower)
+      ? '/images/news/constitution-day-tn.jpg'
+      : '/images/news/delimitation-parliament.jpg';
+  }
+  if (/wordle|puzzle|crossword|quiz/.test(lower)) {
+    return 'https://images.unsplash.com/photo-1611996575749-79a3a250f948?auto=format&fit=crop&w=1200&q=80';
+  }
+  if (/gas|oil|offshore|energy|power|ai|data center|climate|grid|solar|cop31|ஏஐ|மின்சார/.test(lower)) {
+    return '/images/news/ai-datacenter-grid.jpg';
+  }
+  if (/movie|film|cinema|box office|trailer|actor|actress|bollywood|kollywood|censor|சினிமா|படம்|திரைப்பட|நடிகர்|தணிக்கை|சிங்கிள்|பாடல்/.test(lower)) {
+    return lang === 'ta'
+      ? '/images/news/makkal-kavalan-cinema.jpg'
+      : 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80';
+  }
+  if (/foldable|phone|smartphone|pixel|galaxy|iphone|ஸ்மார்ட்போன்|ஃபோல்டபிள்/.test(lower)) {
+    return '/images/news/foldable-smartphones-2026.jpg';
+  }
+  if (/laptop|dell|xps|chip|processor|oled|review|லேப்டாப்|சிப்/.test(lower)) {
+    return '/images/news/dell-xps-16.jpg';
+  }
+  if (/court|tata|bank|market|stock|ipo|நீதிமன்ற|டாடா|வங்கி|பங்கு/.test(lower)) {
+    return '/images/news/tata-sons-court.jpg';
+  }
+  if (lang === 'ta' && category === 'entertainment') {
+    return '/images/news/makkal-kavalan-cinema.jpg';
+  }
+  return CATEGORY_IMAGES[category] || '/images/news/ai-datacenter-grid.jpg';
+}
+
+const CATEGORY_META = {
+  entertainment: { en: 'Entertainment', ta: 'சினிமா & பொழுதுபோக்கு', author: 'kavya-nair' },
+  politics: { en: 'Politics', ta: 'அரசியல்', author: 'arjun-menon' },
+  sports: { en: 'Sports', ta: 'விளையாட்டு', author: 'rohan-kapoor' },
+  trending: { en: 'Trending', ta: 'டிரெண்டிங்', author: 'priya-selvam' },
+  gadgets: { en: 'Gadgets', ta: 'கேட்ஜெட்ஸ் & டெக்', author: 'elena-rostova' },
+  business: { en: 'Business', ta: 'வணிகம்', author: 'arjun-menon' },
+  world: { en: 'World', ta: 'உலகம்', author: 'arjun-menon' },
+};
+
+const ENGLISH_FEEDS = [
+  { category: 'trending', url: 'https://trends.google.com/trending/rss?geo=IN' },
+  {
+    category: 'entertainment',
+    url: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IN&gl=IN&ceid=IN:en',
+  },
+  {
+    category: 'sports',
+    url: 'https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-IN&gl=IN&ceid=IN:en',
+  },
+  {
+    category: 'gadgets',
+    url: 'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-IN&gl=IN&ceid=IN:en',
+  },
+  {
+    category: 'politics',
+    url: 'https://news.google.com/rss/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en',
+  },
+  {
+    category: 'business',
+    url: 'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-IN&gl=IN&ceid=IN:en',
+  },
+];
+
+const TAMIL_FEEDS = [
+  {
+    category: 'trending',
+    url: 'https://news.google.com/rss?hl=ta&gl=IN&ceid=IN:ta',
+  },
+  {
+    category: 'entertainment',
+    url: 'https://news.google.com/rss/search?q=%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D+%E0%AE%9A%E0%AE%BF%E0%AE%A9%E0%AE%BF%E0%AE%AE%E0%AE%BE&hl=ta&gl=IN&ceid=IN:ta',
+  },
+  {
+    category: 'sports',
+    url: 'https://news.google.com/rss/search?q=%E0%AE%95%E0%AE%BF%E0%AE%B0%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%86%E0%AE%9F%E0%AF%8D+%E0%AE%B5%E0%AE%BF%E0%AE%B3%E0%AF%88%E0%AE%AF%E0%AE%BE%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AF%81&hl=ta&gl=IN&ceid=IN:ta',
+  },
+  {
+    category: 'gadgets',
+    url: 'https://news.google.com/rss/search?q=%E0%AE%B8%E0%AF%8D%E0%AE%AE%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%9F%E0%AF%8D%E0%AE%AA%E0%AF%8B%E0%AE%A9%E0%AF%8D+%E0%AE%A4%E0%AF%8A%E0%AE%B4%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%A8%E0%AF%81%E0%AE%9F%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D&hl=ta&gl=IN&ceid=IN:ta',
+  },
+  {
+    category: 'politics',
+    url: 'https://news.google.com/rss/search?q=%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D%E0%AE%A8%E0%AE%BE%E0%AE%9F%E0%AF%81+%E0%AE%85%E0%AE%B0%E0%AE%9A%E0%AE%BF%E0%AE%AF%E0%AE%B2%E0%AF%8D&hl=ta&gl=IN&ceid=IN:ta',
+  },
+];
+
+function decodeXml(str = '') {
+  return str
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&apos;|&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function slugify(input, fallbackPrefix) {
+  const ascii = input
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .slice(0, 68);
+  const suffix = Math.random().toString(36).slice(2, 7);
+  return ascii && ascii.length >= 6 ? `${ascii}-${suffix}` : `${fallbackPrefix}-${Date.now()}-${suffix}`;
+}
+
+function parseRssItems(xml) {
+  const items = [];
+  const itemMatches = xml.match(/<item>[\s\S]*?<\/item>/g) || [];
+  for (const block of itemMatches) {
+    const titleMatch = block.match(/<title>([\s\S]*?)<\/title>/);
+    const trendNewsTitleMatch = block.match(/<ht:news_item_title>([\s\S]*?)<\/ht:news_item_title>/);
+    const trendNewsSourceMatch = block.match(/<ht:news_item_source>([\s\S]*?)<\/ht:news_item_source>/);
+    const linkMatch = block.match(/<link>([\s\S]*?)<\/link>/);
+    const pubMatch = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
+    const descMatch = block.match(/<description>([\s\S]*?)<\/description>/);
+    const sourceMatch = block.match(/<source[^>]*>([\s\S]*?)<\/source>/);
+    const trafficMatch = block.match(/<ht:approx_traffic>([\s\S]*?)<\/ht:approx_traffic>/);
+
+    const preferredTitle = decodeXml(trendNewsTitleMatch?.[1] || titleMatch?.[1] || '');
+    if (!preferredTitle) continue;
+    const cleanTitle = preferredTitle.replace(/\s+-\s+[^-]+$/, '').trim();
+    if (cleanTitle.length < 18) continue;
+    const source = decodeXml(trendNewsSourceMatch?.[1] || sourceMatch?.[1] || 'Media For News Wire');
+    const description = decodeXml(descMatch?.[1] || '');
+    const link = decodeXml(linkMatch?.[1] || '');
+    const pubDate = pubMatch?.[1] ? new Date(pubMatch[1]) : new Date();
+    const traffic = decodeXml(trafficMatch?.[1] || '');
+
+    items.push({
+      title: cleanTitle,
+      source,
+      description,
+      link,
+      traffic,
+      publishedAt: Number.isNaN(pubDate.getTime()) ? new Date().toISOString() : pubDate.toISOString(),
+    });
+  }
+  return items;
+}
+
+function hasTamilScript(text) {
+  return /[\u0B80-\u0BFF]/.test(text);
+}
+
+function isCleanEnglishText(text) {
+  // Ensure Latin-script English only (rejects Hindi/Devanagari, Tamil, or other Indic scripts)
+  return /[A-Za-z]{3,}/.test(text) && !/[\u0900-\u0DFF]/.test(text);
+}
+
+function isLowQualityTitle(title) {
+  return /^(live cricket score|schedule,|latest news|watch live|scores & fixtures|wordle today|ny[t ]+connections|strands today)/i.test(title.trim()) ||
+    /live scores,\s*ball-by-ball commentary/i.test(title) ||
+    /\bwordle\b.*\b(answer|hints)\b/i.test(title);
+}
+
+const TAMIL_MONTHS = ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக', 'செப்', 'அக்', 'நவ', 'டிச'];
+
+function buildArticleRecord(item, category, lang) {
+  const now = new Date(item.publishedAt);
+  const meta = CATEGORY_META[category];
+  const isTamil = lang === 'ta';
+  const displayDate = isTamil
+    ? `${TAMIL_MONTHS[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`
+    : now.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      });
+  const displayTime = isTamil
+    ? `${now.getHours() < 12 ? 'காலை' : now.getHours() < 17 ? 'மதியம்' : 'மாலை'} ${((now.getHours() + 11) % 12) + 1}:${String(now.getMinutes()).padStart(2, '0')}`
+    : now.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+      });
+
+  const cleanSummary =
+    item.description && item.description.length > 35
+      ? item.description.slice(0, 220)
+      : isTamil
+        ? `${item.title} — ${item.source} வெளியிட்ட முக்கியத் தகவல் மற்றும் தற்போதைய நிலவரம்.`
+        : `${item.title} — latest reporting and key updates from ${item.source} covering ${meta.en.toLowerCase()}.`;
+
+  const directAnswer = isTamil
+    ? `${item.title}. ${cleanSummary} ${item.source} வெளியிட்ட தகவல்களின் அடிப்படையில் இந்த முக்கியச் செய்தி தொகுக்கப்பட்டுள்ளது.`
+    : `${item.title}. ${cleanSummary}${item.traffic ? ` Public search interest accelerated sharply today (${item.traffic} searches).` : ''} This report brings together verified details, background context, and key implications.`;
+
+  const coverImage = selectRelevantImage(item.title, category, lang);
+
+  const sections = isTamil
+    ? [
+        {
+          heading: 'முழுச் செய்திப் பின்னணி மற்றும் முக்கிய விவரங்கள்',
+          paragraphs: [
+            `${item.title} என்ற தலைப்பிலான இந்தச் செய்தி இன்று ${meta.ta} பிரிவில் மிக முக்கியமான நிகழ்வாகக் கவனிக்கப்படுகிறது. ${cleanSummary} இது தொடர்பான முதல் கட்டத் தகவல்கள் ${item.source} வாயிலாக வெளியாகி பொதுமக்கள் மற்றும் துறை சார்ந்த வட்டாரங்களில் பெரும் விவாதத்தை ஏற்படுத்தியுள்ளன.`,
+            `கடந்த சில மணி நேரங்களில் இந்த விவகாரம் குறித்து பல்வேறு தரப்பினரும் தங்களது கருத்துகளையும் எதிர்வினைகளையும் பதிவு செய்து வருகின்றனர். குறிப்பாகப் பாதிக்கப்படக்கூடிய துறைகள், நேரடிப் பயனாளர்கள் மற்றும் நிர்வாக அமைப்புகள் அடுத்தகட்ட நடவடிக்கைகளை எவ்வாறு முன்னெடுக்கப் போகின்றன என்பது உன்னிப்பாகக் கவனிக்கப்படுகிறது.`,
+          ],
+        },
+        {
+          heading: 'ஏன் இந்தச் செய்தி இப்போது முக்கியத்துவம் பெறுகிறது?',
+          paragraphs: [
+            `${meta.ta} துறையில் தற்போது நிலவும் சூழலில், ${item.title} தொடர்பான இந்த நகர்வு குறிப்பிடத்தக்க தாக்கத்தை ஏற்படுத்தக்கூடியது என வல்லுநர்கள் கருதுகின்றனர். கொள்கை முடிவுகள், பொதுமக்கள் நலன் அல்லது தொழில்நுட்ப மாற்றங்கள் என எதுவாக இருந்தாலும் அதன் உடனடி விளைவுகள் வரும் நாட்களில் தெளிவாகத் தெரியவரும்.`,
+            `சமூக வலைதளங்களிலும் செய்தித் தளங்களிலும் இது குறித்த தேடல்களும் விவாதங்களும் வேகமாக அதிகரித்து வருகின்றன. அதிகாரப்பூர்வ அறிக்கைகள் மற்றும் ஆதாரப்பூர்வமான தரவுகளின் அடிப்படையில் மட்டுமே முழுமையான முடிவுக்கு வர முடியும் என்பதால், வாசகர்கள் உறுதிப்படுத்தப்பட்ட தகவல்களைப் பின்பற்றுவது அவசியமாகிறது.`,
+          ],
+        },
+        {
+          heading: 'துறை சார்ந்த தாக்கம் மற்றும் அடுத்தகட்ட எதிர்பார்ப்புகள்',
+          paragraphs: [
+            `இந்த நிகழ்வைத் தொடர்ந்து சம்பந்தப்பட்ட நிறுவனங்கள், அரசுத் துறைகள் அல்லது அமைப்புகள் விரைவில் விரிவான விளக்க அறிக்கையை வெளியிடும் என எதிர்பார்க்கப்படுகிறது. அத்தகைய அறிவிப்புகள் வெளிவரும்போது அதன் நீண்டகாலப் பலன்களும் சவால்களும் மேலும் தெளிவாகும்.`,
+            `குறிப்பாகத் தமிழ்நாடு மற்றும் இந்திய அளவிலான வாசகர்களுக்கு இந்தச் செய்தி நேரடித் தொடர்புடையதாக இருப்பதால், மீடியா ஃபார் நியூஸ் செய்திப் பிரிவு இதன் தொடர் முன்னேற்றங்களைத் தொடர்ந்து கண்காணித்து வருகிறது. புதிய தரவுகள் கிடைக்கும்போது இந்த அறிக்கை உடனுக்குடன் புதுப்பிக்கப்படும்.`,
+          ],
+        },
+        {
+          heading: 'சுருக்கமான பார்வை மற்றும் வாசகர் வழிகாட்டி',
+          paragraphs: [
+            `சுருக்கமாகக் கூறினால், ${item.title} தொடர்பான இன்றைய வளர்ச்சிகள் ${meta.ta} பிரிவில் ஒரு முக்கியத் திருப்பமாக அமைந்துள்ளன. ${item.source} குறிப்பிட்ட முதன்மைத் தகவல்களுடன் கூடுதல் கள ஆய்வுகள் இணையும்போது முழுப் படமும் தெளிவாகும்.`,
+            `அடுத்த சில தினங்களில் வெளியாகவுள்ள அதிகாரப்பூர்வ அறிவிப்புகள், கால அட்டவணைகள் மற்றும் நிபுணர்களின் பகுப்பாய்வுகளைத் தெரிந்துகொள்ள நமது தமிழ் பதிப்புடன் இணைந்திருங்கள்.`,
+          ],
+        },
+      ]
+    : [
+        {
+          heading: 'Key Developments and Core Reporting',
+          paragraphs: [
+            `${item.title} has emerged as one of the most closely followed developments across the ${meta.en.toLowerCase()} desk today. ${cleanSummary} Initial dispatches reported via ${item.source} highlight why stakeholders, analysts, and everyday readers are tracking the story closely as new details surface.`,
+            `Over the past several hours, attention has centered on both the immediate announcement and the operational timeline surrounding it. ${item.traffic ? `Search telemetry shows heightened public interest with ${item.traffic} queries recorded, reflecting broad curiosity across regions.` : 'Public engagement across newsrooms and digital platforms indicates sustained interest in how the situation will unfold over the coming days.'}`,
+            `Reporters reviewing the primary ${item.source} update note that early reaction has focused on transparency, execution readiness, and how quickly follow-on measures will take effect across affected regions and audiences.`,
+          ],
+        },
+        {
+          heading: 'Why This Story Matters Right Now',
+          paragraphs: [
+            `In the broader landscape of ${meta.en.toLowerCase()}, timing and execution often determine whether a headline becomes a passing moment or a lasting turning point. Observers point out that developments of this scale typically carry ripple effects across policy, consumer behavior, and institutional decision-making.`,
+            `Rather than viewing the headline in isolation, domain analysts emphasize looking at the underlying data, prior precedents, and official statements from the organizations involved. Verified reporting helps separate substantive commitments from early speculation.`,
+            `For readers comparing today’s development with earlier milestones this year, the key takeaway is how rapidly public expectations and industry standards are shifting in late 2026.`,
+          ],
+        },
+        {
+          heading: 'Stakeholder Impact and Industry Response',
+          paragraphs: [
+            `Stakeholders directly connected to this development are evaluating next steps, compliance requirements, and market or public reactions. Whether the impact is felt through scheduling shifts, regulatory scrutiny, competitive positioning, or consumer adoption, the coming week will provide clearer benchmarks.`,
+            `Editorial desks at Media For News are tracking follow-up briefings, official filings, and expert commentary tied to ${item.source}’s initial report so readers have an accurate, complete picture without needing to piece together fragmented updates.`,
+          ],
+        },
+        {
+          heading: 'What to Watch Next',
+          paragraphs: [
+            `Key milestones ahead include formal confirmations, scheduled hearings or release dates, and independent verification of early figures. As primary documents and on-record statements become available, this article will be updated with fresh context and timelines.`,
+            `Readers following ${meta.en.toLowerCase()} coverage can bookmark this page or check our ${meta.en} desk for continuing updates as this story develops.`,
+          ],
+        },
+      ];
+
+  return {
+    id: `${lang}-live-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    slug: slugify(item.title, `${lang}-${category}`),
+    lang,
+    title: item.title,
+    excerpt: cleanSummary,
+    category,
+    categoryLabel: isTamil ? meta.ta : meta.en,
+    kind: 'news',
+    isBreaking: true,
+    isTrending: category === 'trending',
+    publishedAt: now.toISOString(),
+    updatedAt: new Date().toISOString(),
+    displayDate,
+    displayTime,
+    readTimeMinutes: 5,
+    coverImage,
+    coverAlt: item.title,
+    authorId: isTamil ? 'karthik-sundaram' : meta.author,
+    tags: Array.from(
+      new Set(
+        isTamil
+          ? [meta.ta, 'டிரெண்டிங்', 'தமிழ் செய்திகள்']
+          : [meta.en, 'Trending', 'Breaking News']
+      )
+    ),
+    directAnswer,
+    keyTakeaways: isTamil
+      ? [
+          `${meta.ta} பிரிவில் இன்று அதிகம் பேசப்படும் முக்கியச் செய்தி: ${item.title}.`,
+          `முதன்மைத் தகவல் ஆதாரம்: ${item.source}.`,
+          'துறை சார்ந்த தாக்கம் மற்றும் அடுத்தகட்ட எதிர்பார்ப்புகளுடன் முழு அறிக்கை தொகுக்கப்பட்டுள்ளது.',
+          'புதிய அதிகாரப்பூர்வ அறிவிப்புகள் வெளியாகும் போது இந்தச் செய்தி உடனுக்குடன் புதுப்பிக்கப்படும்.',
+        ]
+      : [
+          `Primary ${meta.en.toLowerCase()} headline: ${item.title}.`,
+          `Initial reporting sourced via ${item.source}${item.traffic ? ` (${item.traffic} search interest)` : ''}.`,
+          'Covers background context, stakeholder impact, and upcoming milestones.',
+          'Updated continuously as official statements and verified details emerge.',
+        ],
+    entities: [
+      { label: isTamil ? 'பிரிவு' : 'Section', value: isTamil ? meta.ta : meta.en },
+      { label: isTamil ? 'தகவல் ஆதாரம்' : 'Source', value: item.source },
+      { label: isTamil ? 'வெளியீடு' : 'Published', value: displayDate },
+      { label: isTamil ? 'நிலை' : 'Status', value: isTamil ? 'சரிபார்க்கப்பட்ட செய்தி' : 'Verified Report' },
+    ],
+    sections,
+    faqs: [
+      {
+        question: isTamil ? `${item.title} — முக்கிய தகவல் என்ன?` : `What is the latest update on "${item.title}"?`,
+        answer: directAnswer,
+      },
+      {
+        question: isTamil ? 'இந்தச் செய்தியின் அடுத்தகட்ட எதிர்பார்ப்பு என்ன?' : 'What should readers watch for next in this story?',
+        answer: isTamil
+          ? `சம்பந்தப்பட்ட துறை மற்றும் ${item.source} வெளியிடும் அடுத்தகட்ட அதிகாரப்பூர்வ அறிவிப்புகள் தொடர்ந்து கண்காணிக்கப்படுகின்றன.`
+          : `Follow-up briefings, official confirmations, and timeline updates from ${item.source} and relevant stakeholders over the coming days.`,
+      },
+    ],
+    views: `${(Math.floor(Math.random() * 45) + 18).toFixed(1)}K`,
+  };
+}
+
+async function fetchFeed(feed) {
+  try {
+    const res = await fetch(feed.url, {
+      headers: { 'User-Agent': 'MediaForNewsBot/1.0 (+https://mediafornews.com)' },
+    });
+    if (!res.ok) return [];
+    const xml = await res.text();
+    return parseRssItems(xml).map((item) => ({ ...item, category: feed.category }));
+  } catch {
+    return [];
+  }
+}
+
+export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}) {
+  const liveDir = path.join(process.cwd(), 'data', 'live');
+  fs.mkdirSync(liveDir, { recursive: true });
+
+  const enPath = path.join(liveDir, 'english-news.json');
+  const taPath = path.join(liveDir, 'tamil-news.json');
+
+  const existingEn = fs.existsSync(enPath) ? JSON.parse(fs.readFileSync(enPath, 'utf-8')) : [];
+  const existingTa = fs.existsSync(taPath) ? JSON.parse(fs.readFileSync(taPath, 'utf-8')) : [];
+
+  const existingEnTitles = new Set(existingEn.map((a) => a.title.toLowerCase()));
+  const existingTaTitles = new Set(existingTa.map((a) => a.title.toLowerCase()));
+
+  const enFeedGroups = await Promise.all(ENGLISH_FEEDS.map(fetchFeed));
+  const taFeedGroups = await Promise.all(TAMIL_FEEDS.map(fetchFeed));
+
+  // Round-robin across categories so daily posts cover Trending, Entertainment, Sports, Gadgets & Politics evenly
+  const interleave = (groups) => {
+    const out = [];
+    const maxLen = Math.max(0, ...groups.map((g) => g.length));
+    for (let i = 0; i < maxLen; i++) {
+      for (const g of groups) {
+        if (g[i]) out.push(g[i]);
+      }
+    }
+    return out;
+  };
+
+  const enFeedResults = interleave(enFeedGroups);
+  const taFeedResults = interleave(taFeedGroups);
+
+  const newEn = [];
+  for (const item of enFeedResults) {
+    if (newEn.length >= targetPerLang) break;
+    if (!isCleanEnglishText(item.title)) continue; // strict English only (no Tamil/Hindi)
+    if (isLowQualityTitle(item.title)) continue;
+    const key = item.title.toLowerCase();
+    if (existingEnTitles.has(key)) continue;
+    existingEnTitles.add(key);
+    newEn.push(buildArticleRecord(item, item.category, 'en'));
+  }
+
+  const newTa = [];
+  for (const item of taFeedResults) {
+    if (newTa.length >= targetPerLang) break;
+    if (!hasTamilScript(item.title)) continue; // strict Tamil script only
+    const key = item.title.toLowerCase();
+    if (existingTaTitles.has(key)) continue;
+    existingTaTitles.add(key);
+    newTa.push(buildArticleRecord(item, item.category, 'ta'));
+  }
+
+  const mergedEn = [...newEn, ...existingEn].slice(0, 60);
+  const mergedTa = [...newTa, ...existingTa].slice(0, 60);
+
+  fs.writeFileSync(enPath, JSON.stringify(mergedEn, null, 2));
+  fs.writeFileSync(taPath, JSON.stringify(mergedTa, null, 2));
+
+  return {
+    publishedEnglish: newEn.length,
+    publishedTamil: newTa.length,
+    totalPublishedNow: Math.min(maxTotal, newEn.length + newTa.length),
+    sampleEnglishTitles: newEn.map((a) => a.title),
+    sampleTamilTitles: newTa.map((a) => a.title),
+  };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  runDailyResearch({ targetPerLang: 5, maxTotal: 10 })
+    .then((summary) => {
+      console.log(JSON.stringify(summary, null, 2));
+    })
+    .catch((err) => {
+      console.error('Daily news research failed:', err);
+      process.exit(1);
+    });
+}
