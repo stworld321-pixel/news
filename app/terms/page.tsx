@@ -3,7 +3,8 @@ import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms of Service for Media For News.',
+  description:
+    'Terms governing use of Media For News: permitted use, attribution rules for excerpts and citations, contributor rights, and limitation of liability.',
   alternates: { canonical: `${SITE_CONFIG.url}/terms` },
 };
 

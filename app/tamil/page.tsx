@@ -4,7 +4,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   // No brand here: this is a child segment, so the root layout's title template appends it.
-  title: 'தமிழ் செய்திகள் — சினிமா, அரசியல், விளையாட்டு & கேட்ஜெட்ஸ்',
+  title: 'தமிழ் செய்திகள் — சினிமா, அரசியல், விளையாட்டு',
   description:
     'Media For News தமிழ் பதிப்பு: தமிழ் சினிமா, அரசியல், விளையாட்டு, டிரெண்டிங் மற்றும் கேட்ஜெட்ஸ் செய்திகள் கலப்பற்ற தூய தமிழ் வடிவில்.',
   alternates: {

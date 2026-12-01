@@ -7,7 +7,7 @@ export const TAMIL_LIVE_WIRE: LiveWireItem[] = [
     time: '09:30 AM',
     tag: 'அரசியல்',
     text: 'திருப்பரங்குன்றம் மலை தீபத்தூணில் உச்சநீதிமன்ற நீதிபதிகள் கண்காணிப்பு மற்றும் சிஆர்பிஎஃப் பாதுகாப்புடன் கார்த்திகை தீபம் ஏற்றப்பட்டது.',
-    href: '/tamil/news/thiruparankundram-deepam-supreme-court-crpf-verdict-tamil',
+    href: '/tamil/news/thiruparankundram-deepam-supreme-court',
   },
   {
     id: 'ta-wire-2',
@@ -15,7 +15,7 @@ export const TAMIL_LIVE_WIRE: LiveWireItem[] = [
     time: '08:45 AM',
     tag: 'சினிமா',
     text: 'மணிகண்டன் நடிப்பில் பா.ரஞ்சித் தயாரித்த ‘மக்கள் காவலன்’ திரைப்படம் சென்சார் மறுஆய்வுக் குழுவுக்கு அனுப்பிவைப்பு; டிசம்பர் 4 வெளியீட்டில் நிச்சயமற்ற நிலை.',
-    href: '/tamil/news/makkal-kaavalan-manikandan-pa-ranjith-censor-december-4-release',
+    href: '/tamil/news/makkal-kaavalan-censor-release',
   },
   {
     id: 'ta-wire-3',
@@ -23,7 +23,7 @@ export const TAMIL_LIVE_WIRE: LiveWireItem[] = [
     time: '08:05 AM',
     tag: 'விளையாட்டு',
     text: 'ஐபிஎல் 2027: ஹர்திக் பாண்டியா பஞ்சாப் கிங்ஸ் அணிக்கு டிரேட்; மும்பை இந்தியன்ஸ் கேப்டனாக ரோகித் சர்மா மீண்டும் நியமனம்.',
-    href: '/tamil/news/ipl-2027-rohit-sharma-mumbai-indians-captain-hardik-punjab-trade',
+    href: '/tamil/news/ipl-2027-rohit-sharma-mi-captain',
   },
 ];
 
@@ -44,7 +44,7 @@ export const TAMIL_RADAR_EVENTS: RadarEvent[] = [
     keySignals: ['CRPF பாதுகாப்பு', 'நீதிபதிகள் ரிசீவர் நியமனம்', 'நவ 28 தீபம் ஏற்றம்'],
     analysis:
       'நிரந்தர உரிமை தொடர்பான பிரதான வழக்குகள் நிலுவையில் உள்ள நிலையில், உடனடி நிர்வாக ஒழுங்கை நிலைநாட்ட உச்சநீதிமன்றம் இந்த அதிரடி நடவடிக்கையை எடுத்தது.',
-    href: '/tamil/news/thiruparankundram-deepam-supreme-court-crpf-verdict-tamil',
+    href: '/tamil/news/thiruparankundram-deepam-supreme-court',
   },
   {
     id: 'ta-radar-2',
@@ -62,7 +62,7 @@ export const TAMIL_RADAR_EVENTS: RadarEvent[] = [
     keySignals: ['நவ 30 தாழ்வுப் பகுதி', 'டிச 1 முதல் மழை', 'கடலோர மாவட்ட கண்காணிப்பு'],
     analysis:
       'புயலாக மாறும் வாய்ப்பு குறைவு என்றாலும், வடகிழக்கு பருவமழையின் புதிய சுற்று கடலோர மற்றும் தென் மாவட்டங்களில் தீவிரமடையும் என வானிலை மையம் கணித்துள்ளது.',
-    href: '/tamil/news/tamil-nadu-imd-rain-alert-bay-of-bengal-low-pressure-december',
+    href: '/tamil/news/tamil-nadu-rain-alert-december',
   },
   {
     id: 'ta-radar-3',
@@ -80,14 +80,15 @@ export const TAMIL_RADAR_EVENTS: RadarEvent[] = [
     keySignals: ['5 முறை சாம்பியன் கேப்டன்', 'ஹர்திக் - அர்ஷ்தீப் டிரேட்', '20-வது சீசன் வியூகம்'],
     analysis:
       '2026 சீசனில் 9-வது இடத்தைப் பிடித்த மும்பை அணி, அனுபவம் வாய்ந்த ரோகித் சர்மாவின் தலைமையில் 2027-ல் மீண்டும் வலுவான அணி கட்டமைப்பை உருவாக்குகிறது.',
-    href: '/tamil/news/ipl-2027-rohit-sharma-mumbai-indians-captain-hardik-punjab-trade',
+    href: '/tamil/news/ipl-2027-rohit-sharma-mi-captain',
   },
 ];
 
 export const TAMIL_ARTICLES: NewsArticle[] = [
   {
     id: 'ta-1',
-    slug: 'thiruparankundram-deepam-supreme-court-crpf-verdict-tamil',
+    slug: 'thiruparankundram-deepam-supreme-court',
+    seoTitle: 'திருப்பரங்குன்றம் தீபம்: உச்சநீதிமன்ற மேற்பார்வை',
     lang: 'ta',
     title: 'திருப்பரங்குன்றம் மலை தீபத்தூணில் உச்சநீதிமன்ற மேற்பார்வையில் கார்த்திகை தீபம்: அறங்காவலர் குழு இடைநீக்கம் & சிஆர்பிஎஃப் பாதுகாப்பு!',
     excerpt:
@@ -165,7 +166,8 @@ export const TAMIL_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'ta-2',
-    slug: 'makkal-kaavalan-manikandan-pa-ranjith-censor-december-4-release',
+    slug: 'makkal-kaavalan-censor-release',
+    seoTitle: '‘மக்கள் காவலன்’ சென்சார் சிக்கல்: டிசம்பர் 4 வெளியீடு?',
     lang: 'ta',
     title: 'மணிகண்டன் - பா.ரஞ்சித்தின் ‘மக்கள் காவலன்’ படத்திற்கு சென்சார் சிக்கல்: மறுஆய்வுக் குழுவுக்குப் பரிந்துரை — டிசம்பர் 4 வெளியாகுமா?',
     excerpt:
@@ -242,7 +244,8 @@ export const TAMIL_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'ta-3',
-    slug: 'ipl-2027-rohit-sharma-mumbai-indians-captain-hardik-punjab-trade',
+    slug: 'ipl-2027-rohit-sharma-mi-captain',
+    seoTitle: 'ஐபிஎல் 2027: மும்பை கேப்டனாக ரோகித் சர்மா மீண்டும்',
     lang: 'ta',
     title: 'ஐபிஎல் 2027 மெகா திருப்பம்: பஞ்சாப் கிங்ஸ் அணிக்கு ஹர்திக் பாண்டியா டிரேட் — மும்பை இந்தியன்ஸ் கேப்டனாக ரோகித் சர்மா மீண்டும் நியமனம்!',
     excerpt:
@@ -319,7 +322,8 @@ export const TAMIL_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'ta-4',
-    slug: 'tamil-nadu-imd-rain-alert-bay-of-bengal-low-pressure-december',
+    slug: 'tamil-nadu-rain-alert-december',
+    seoTitle: 'தமிழ்நாடு மழை எச்சரிக்கை: டிசம்பர் 1 முதல் கனமழை',
     lang: 'ta',
     title: 'தமிழ்நாடு வானிலை எச்சரிக்கை: நவம்பர் 30-ல் வங்கக்கடலில் காற்றழுத்த தாழ்வுப் பகுதி — டிசம்பர் 1 முதல் கனமழைக்கு வாய்ப்பு!',
     excerpt:
@@ -396,8 +400,9 @@ export const TAMIL_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'ta-5',
-    slug: 'foldable-smartphones-india-2026-samsung-vivo-motorola-oppo-tamil',
-    translationPath: '/blog/foldable-smartphones-2026-india-comparison-galaxy-vivo-motorola-oppo',
+    slug: 'foldable-phones-india-2026',
+    seoTitle: '2026 ஃபோல்டபிள் ஒப்பீடு: Samsung, Vivo, Motorola, Oppo',
+    translationPath: '/blog/foldable-phones-india-2026-compared',
     lang: 'ta',
     title: '2026 ஃபோல்டபிள் ஸ்மார்ட்போன் ஒப்பீடு: Samsung, Vivo, Motorola & Oppo — பேட்டரி, ஹிஞ்ச் & விலையில் எது சிறந்தது?',
     excerpt:
@@ -473,7 +478,8 @@ export const TAMIL_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'ta-6',
-    slug: 'constitution-day-tamil-nadu-celebrations-2026-highlights',
+    slug: 'constitution-day-tamil-nadu-2026',
+    seoTitle: 'தமிழ்நாட்டில் அரசியலமைப்பு நாள் 2026 கொண்டாட்டம்',
     lang: 'ta',
     title: 'தமிழ்நாடு முழுவதும் அரசியலமைப்பு நாள் கொண்டாட்டம்: தலைமைச் செயலகம், சட்டமன்றம் மற்றும் கல்லூரிகளில் சிறப்பு உறுதிமொழி!',
     excerpt:
@@ -542,8 +548,9 @@ export const TAMIL_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'ta-7',
-    slug: 'tata-trusts-vs-tata-sons-bombay-high-court-ruling-tamil',
-    translationPath: '/news/tata-trusts-vs-tata-sons-bombay-hc-ruling-november-30-board',
+    slug: 'tata-trusts-vs-tata-sons-bombay-hc',
+    seoTitle: 'Bombay HC Refuses Stay on Tata Sons Nov 30 Board Meeting',
+    translationPath: '/news/tata-trusts-vs-tata-sons-bombay-hc',
     lang: 'ta',
     title: 'டாடா டிரஸ்ட்ஸ் vs டாடா சன்ஸ் மோதல்: நவம்பர் 30 இயக்குநர் குழு கூட்டத்திற்குத் தடை விதிக்க மும்பை உயர்நீதிமன்றம் மறுப்பு!',
     excerpt:

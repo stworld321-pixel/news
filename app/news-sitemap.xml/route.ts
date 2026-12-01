@@ -14,7 +14,12 @@ function escapeXml(str: string): string {
 }
 
 export async function GET() {
-  const articles = [...getServerArticlesByLang('en'), ...getServerArticlesByLang('ta')];
+  // Google's news sitemap spec covers the last two days only; older entries are
+  // ignored and were padding this file with stale URLs.
+  const cutoff = Date.now() - 2 * 24 * 60 * 60 * 1000;
+  const articles = [...getServerArticlesByLang('en'), ...getServerArticlesByLang('ta')]
+    .filter((article) => new Date(article.publishedAt).getTime() >= cutoff)
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
   const itemsXml = articles
     .map((article) => {

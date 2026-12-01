@@ -3,7 +3,7 @@ import { TrendingRadarView } from '@/components/TrendingRadarView';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: 'Trending Radar Console | Live News Velocity Tracker',
+  title: 'Trending Radar | Live News Velocity Tracker',
   description:
     'Live tracker following viral entertainment, breaking politics, sports surges, and next-gen gadget launches.',
   alternates: {

@@ -7,7 +7,7 @@ export const ENGLISH_LIVE_WIRE: LiveWireItem[] = [
     time: '09:45 AM',
     tag: 'Entertainment',
     text: 'Shah Rukh Khan and Siddharth Anand lock December 24, 2026 theatrical release for action thriller King.',
-    href: '/news/srk-king-theatrical-release-december-24-2026-cast-details',
+    href: '/news/srk-king-release-december-2026',
   },
   {
     id: 'en-wire-2',
@@ -15,7 +15,7 @@ export const ENGLISH_LIVE_WIRE: LiveWireItem[] = [
     time: '08:50 AM',
     tag: 'Sports',
     text: 'Christchurch 2nd Test: Akash Deep claims 5/99 before concussion sub Prasidh Krishna replaces him.',
-    href: '/news/nz-vs-india-2nd-test-christchurch-akash-deep-five-for-scorecard',
+    href: '/news/nz-vs-india-2nd-test-akash-deep',
   },
   {
     id: 'en-wire-3',
@@ -23,7 +23,7 @@ export const ENGLISH_LIVE_WIRE: LiveWireItem[] = [
     time: '08:15 AM',
     tag: 'Politics',
     text: 'Draft Delimitation Bill proposes 850-seat Lok Sabha with uniform 50% rise and 2051 freeze.',
-    href: '/news/india-delimitation-bill-850-seat-lok-sabha-2051-freeze-analysis',
+    href: '/news/delimitation-bill-850-seat-lok-sabha',
   },
 ];
 
@@ -44,7 +44,7 @@ export const ENGLISH_RADAR_EVENTS: RadarEvent[] = [
     keySignals: ['850 Lok Sabha Ceiling', 'Uniform 50% Rise', 'Frozen Until 2051'],
     analysis:
       'By preserving 1971 state seat proportions through 2051, the draft seeks southern consensus while triggering fierce opposition scrutiny.',
-    href: '/news/india-delimitation-bill-850-seat-lok-sabha-2051-freeze-analysis',
+    href: '/news/delimitation-bill-850-seat-lok-sabha',
   },
   {
     id: 'en-radar-2',
@@ -62,7 +62,7 @@ export const ENGLISH_RADAR_EVENTS: RadarEvent[] = [
     keySignals: ['Nov 30 Board Meeting', 'Next Hearing Jan 21, 2027', 'SC Caveats Filed'],
     analysis:
       'At stake are Articles 104B and 121 governance vetoes, N. Chandrasekaran’s third term, and RBI-mandated public listing timelines.',
-    href: '/news/tata-trusts-vs-tata-sons-bombay-hc-ruling-november-30-board',
+    href: '/news/tata-trusts-vs-tata-sons-bombay-hc',
   },
   {
     id: 'en-radar-3',
@@ -80,14 +80,15 @@ export const ENGLISH_RADAR_EVENTS: RadarEvent[] = [
     keySignals: ['1,000 TWh by 2030', '93 AI Factories Built', 'COP31 Antalya Pledge'],
     analysis:
       'Hyperscale AI clusters require 24/7 baseload power faster than transmission grids can interconnect solar and wind.',
-    href: '/news/ai-data-center-clean-energy-crisis-iea-forecast-cop31',
+    href: '/news/ai-data-centers-energy-demand-cop31',
   },
 ];
 
 export const ENGLISH_ARTICLES: NewsArticle[] = [
   {
     id: 'en-1',
-    slug: 'srk-king-theatrical-release-december-24-2026-cast-details',
+    slug: 'srk-king-release-december-2026',
+    seoTitle: 'Shah Rukh Khan’s King Locks 24 December 2026 Release',
     lang: 'en',
     title: 'Shah Rukh Khan’s Action Thriller King Locks December 24, 2026 Release With Ensemble Cast & Suhana Khan Debut',
     excerpt:
@@ -165,7 +166,8 @@ export const ENGLISH_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'en-2',
-    slug: 'nz-vs-india-2nd-test-christchurch-akash-deep-five-for-scorecard',
+    slug: 'nz-vs-india-2nd-test-akash-deep',
+    seoTitle: 'NZ vs India 2nd Test: Akash Deep Takes 5/99 at Christchurch',
     lang: 'en',
     title: 'NZ vs India 2nd Test: Akash Deep Claims 5/99 at Christchurch Before Concussion Forces Prasidh Krishna Sub',
     excerpt:
@@ -243,7 +245,8 @@ export const ENGLISH_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'en-3',
-    slug: 'india-delimitation-bill-850-seat-lok-sabha-2051-freeze-analysis',
+    slug: 'delimitation-bill-850-seat-lok-sabha',
+    seoTitle: 'Draft Delimitation Bill Proposes an 850-Seat Lok Sabha',
     lang: 'en',
     title: 'Draft Delimitation Bill Proposes 850-Seat Lok Sabha With Uniform 50% Rise and Inter-State Freeze Till 2051',
     excerpt:
@@ -321,8 +324,9 @@ export const ENGLISH_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'en-4',
-    slug: 'tata-trusts-vs-tata-sons-bombay-hc-ruling-november-30-board',
-    translationPath: '/tamil/news/tata-trusts-vs-tata-sons-bombay-high-court-ruling-tamil',
+    slug: 'tata-trusts-vs-tata-sons-bombay-hc',
+    seoTitle: 'Bombay HC Refuses Stay on Tata Sons Nov 30 Board Meeting',
+    translationPath: '/tamil/news/tata-trusts-vs-tata-sons-bombay-hc',
     lang: 'en',
     title: 'Tata Trusts vs. Tata Sons: Bombay High Court Refuses Stay on Nov 30 Board Meeting, Sets Jan 21 Hearing',
     excerpt:
@@ -399,7 +403,8 @@ export const ENGLISH_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'en-5',
-    slug: 'dell-xps-16-2026-panther-lake-tandem-oled-black-friday-deals',
+    slug: 'dell-xps-16-2026-review-deals',
+    seoTitle: 'Dell XPS 16 (2026) Review: Panther Lake, Tandem OLED, Deals',
     lang: 'en',
     title: 'Dell XPS 16 (2026) Review & Black Friday Deals: Panther Lake Silicon, Tandem OLED & Up to $1,000 Off',
     excerpt:
@@ -476,7 +481,8 @@ export const ENGLISH_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'en-6',
-    slug: 'ai-data-center-clean-energy-crisis-iea-forecast-cop31',
+    slug: 'ai-data-centers-energy-demand-cop31',
+    seoTitle: 'AI Data Centres Set to Double Global Power Demand by 2030',
     lang: 'en',
     title: 'AI Data Centers Set to Double Global Electricity Demand by 2030, Triggering Fossil-Fuel Clash at COP31',
     excerpt:
@@ -553,8 +559,9 @@ export const ENGLISH_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'en-7',
-    slug: 'foldable-smartphones-2026-india-comparison-galaxy-vivo-motorola-oppo',
-    translationPath: '/tamil/news/foldable-smartphones-india-2026-samsung-vivo-motorola-oppo-tamil',
+    slug: 'foldable-phones-india-2026-compared',
+    seoTitle: 'Foldable Phones in India 2026: Samsung, Vivo, Motorola, Oppo',
+    translationPath: '/tamil/news/foldable-phones-india-2026',
     lang: 'en',
     title: 'Foldable Smartphones in India (2026): How Samsung, Vivo, Motorola & Oppo Stack Up on Hinge, Battery & Price',
     excerpt:

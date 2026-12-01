@@ -128,38 +128,51 @@ function decodeXml(str = '') {
     .trim();
 }
 
+// Words that add length to a slug without adding search meaning.
+const SLUG_STOPWORDS = new Set([
+  'a','an','the','and','or','of','to','in','on','for','from','with','as','at','by',
+  'is','are','was','were','be','been','that','this','it','its','his','her','their',
+  'says','said','after','before','over','under','into','about','than','then','but',
+  'not','no','has','have','had','will','would','can','could','still','very','new',
+]);
+
 // shortcut: a Tamil-script headline still yields a non-descriptive slug
 // (category + date), because romanising Tamil needs a transliteration table.
 // Upgrade to Tamil-script slugs once slug lookup and sitemap encoding are
 // verified end to end for non-ASCII paths.
-function slugify(input, fallbackPrefix) {
+function slugify(input, fallbackPrefix, taken) {
   const words = input
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, ' ')
     .split(/[\s-]+/)
-    .filter(Boolean);
+    .filter(Boolean)
+    .filter((word) => !SLUG_STOPWORDS.has(word));
 
-  // Fill up to 60 chars on word boundaries, so slugs never end mid-word
-  // (the old .slice(0, 68) produced things like "...still-no-1-sp").
+  // Fill up to 40 chars on word boundaries, so slugs stay short and never end
+  // mid-word (the old .slice(0, 68) produced "...still-no-1-sp").
   const parts = [];
   let length = 0;
   for (const word of words) {
     const added = word.length + (parts.length ? 1 : 0);
-    if (length + added > 60) break;
+    if (length + added > 40) break;
     length += added;
     parts.push(word);
   }
 
-  const ascii = parts.join('-');
-  const suffix = Math.random().toString(36).slice(2, 7);
-  if (ascii.length >= 12) return `${ascii}-${suffix}`;
+  let base = parts.join('-');
+  if (base.length < 12) {
+    // Too little Latin text to describe the story: a readable date beats an
+    // epoch timestamp like "ta-politics-1795943087520".
+    const date = new Date().toISOString().slice(0, 10);
+    base = base ? `${fallbackPrefix}-${base}-${date}` : `${fallbackPrefix}-${date}`;
+  }
 
-  // Too little Latin text to describe the story: a readable date beats an
-  // epoch timestamp like "ta-politics-1795943087520".
-  const date = new Date().toISOString().slice(0, 10);
-  return ascii
-    ? `${fallbackPrefix}-${ascii}-${date}-${suffix}`
-    : `${fallbackPrefix}-${date}-${suffix}`;
+  // Counter only on a genuine clash, so ordinary URLs carry no random noise.
+  let slug = base;
+  let n = 2;
+  while (taken && taken.has(slug)) slug = `${base}-${n++}`;
+  if (taken) taken.add(slug);
+  return slug;
 }
 
 function parseRssItems(xml) {
@@ -214,7 +227,7 @@ function isLowQualityTitle(title) {
 
 const TAMIL_MONTHS = ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக', 'செப்', 'அக்', 'நவ', 'டிச'];
 
-function buildArticleRecord(item, category, lang) {
+function buildArticleRecord(item, category, lang, takenSlugs) {
   const now = new Date(item.publishedAt);
   const meta = CATEGORY_META[category];
   const isTamil = lang === 'ta';
@@ -311,7 +324,7 @@ function buildArticleRecord(item, category, lang) {
 
   return {
     id: `${lang}-live-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    slug: slugify(item.title, `${lang}-${category}`),
+    slug: slugify(item.title, `${lang}-${category}`, takenSlugs),
     lang,
     title: item.title,
     excerpt: cleanSummary,
@@ -397,6 +410,8 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}
 
   const existingEnTitles = new Set(existingEn.map((a) => a.title.toLowerCase()));
   const existingTaTitles = new Set(existingTa.map((a) => a.title.toLowerCase()));
+  const takenEnSlugs = new Set(existingEn.map((a) => a.slug));
+  const takenTaSlugs = new Set(existingTa.map((a) => a.slug));
 
   const enFeedGroups = await Promise.all(ENGLISH_FEEDS.map(fetchFeed));
   const taFeedGroups = await Promise.all(TAMIL_FEEDS.map(fetchFeed));
@@ -424,7 +439,7 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}
     const key = item.title.toLowerCase();
     if (existingEnTitles.has(key)) continue;
     existingEnTitles.add(key);
-    newEn.push(buildArticleRecord(item, item.category, 'en'));
+    newEn.push(buildArticleRecord(item, item.category, 'en', takenEnSlugs));
   }
 
   const newTa = [];
@@ -434,7 +449,7 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}
     const key = item.title.toLowerCase();
     if (existingTaTitles.has(key)) continue;
     existingTaTitles.add(key);
-    newTa.push(buildArticleRecord(item, item.category, 'ta'));
+    newTa.push(buildArticleRecord(item, item.category, 'ta', takenTaSlugs));
   }
 
   const mergedEn = [...newEn, ...existingEn].slice(0, 60);

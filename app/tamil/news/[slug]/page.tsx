@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArticleDetailView } from '@/components/ArticleDetailView';
 import { getServerArticleBySlug, getServerArticlesByLang } from '@/lib/server-articles';
 import { getAuthor } from '@/lib/authors';
-import { buildArticleAlternates, buildNewsArticleJsonLd } from '@/lib/seo';
+import { buildArticleAlternates, buildNewsArticleJsonLd, metaDescription } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -25,8 +25,9 @@ export async function generateMetadata({
   const url = `${SITE_CONFIG.url}/tamil/news/${article.slug}`;
 
   return {
-    title: article.title,
-    description: article.directAnswer || article.excerpt,
+    // absolute: the brand suffix wastes ~17 chars of a headline already over 60
+    title: { absolute: article.seoTitle ?? article.title },
+    description: metaDescription(article.directAnswer || article.excerpt),
     keywords: article.tags,
     authors: [{ name: author.nameTa }],
     alternates: buildArticleAlternates(article),
@@ -35,7 +36,7 @@ export async function generateMetadata({
       locale: 'ta_IN',
       url,
       title: article.title,
-      description: article.directAnswer || article.excerpt,
+      description: metaDescription(article.directAnswer || article.excerpt),
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
       section: article.categoryLabel,

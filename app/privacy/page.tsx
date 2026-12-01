@@ -3,7 +3,8 @@ import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Privacy Policy for Media For News.',
+  description:
+    'How Media For News handles reader data: cookies, analytics, saved-article storage on your device, third-party embeds, and how to contact us about it.',
   alternates: { canonical: `${SITE_CONFIG.url}/privacy` },
 };
 

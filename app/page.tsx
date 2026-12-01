@@ -3,7 +3,7 @@ import { NewsroomHome } from '@/components/NewsroomHome';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: `${SITE_CONFIG.name} | Entertainment, Politics, Sports, Trending & Gadgets`,
+  title: `${SITE_CONFIG.name} | Entertainment, Politics, Sports & Gadgets`,
   description:
     'Breaking English news across Entertainment, Politics, Sports, Trending, Gadgets, Business, and World desks—built for Google News, AEO, and GEO.',
   alternates: {

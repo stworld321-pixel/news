@@ -45,6 +45,8 @@ export interface NewsArticle {
   slug: string;
   lang: EditionLang;
   title: string;
+  /** Shorter headline for <title> when the editorial headline exceeds ~60 chars. */
+  seoTitle?: string;
   excerpt: string;
   category: CategorySlug;
   categoryLabel: string;
