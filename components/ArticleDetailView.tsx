@@ -218,6 +218,11 @@ export function ArticleDetailView({ article }: { article: NewsArticle }) {
             className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+          {article.coverCredit ? (
+            <span className="absolute top-3 right-3 rounded bg-black/65 px-2 py-1 text-[10px] font-medium text-white/90">
+              {isTamil ? 'படம்' : 'Photo'}: {article.coverCredit}
+            </span>
+          ) : null}
           <div className="absolute bottom-5 left-5 right-5 flex flex-col gap-2">
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-pink-600 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
               {article.categoryLabel} · MEDIA FOR NEWS

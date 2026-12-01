@@ -62,6 +62,8 @@ export interface NewsArticle {
   readTimeMinutes: number;
   coverImage: string;
   coverAlt: string;
+  /** Publisher credit, required when the cover image is the source's own photo. */
+  coverCredit?: string;
   authorId: string;
   tags: string[];
   /** Path of the same story in the other edition, e.g. '/tamil/news/foo'. Drives hreflang. */

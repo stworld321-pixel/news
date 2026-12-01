@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { runDailyResearch } from '@/scripts/daily-news-research.mjs';
 
 export const dynamic = 'force-dynamic';
+// Each article does an image fetch plus a Groq call; the default 10s ceiling
+// is nowhere near enough. 60s is the Hobby-plan maximum.
+export const maxDuration = 60;
 
 export async function GET(request: Request) {
   const authHeader = request.headers.get('authorization');

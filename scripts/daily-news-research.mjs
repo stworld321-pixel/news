@@ -1,60 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const CATEGORY_IMAGES = {
-  entertainment: '/images/news/srk-king-film.jpg',
-  politics: '/images/news/delimitation-parliament.jpg',
-  sports: '/images/news/nz-india-test-cricket.jpg',
-  trending: '/images/news/foldable-smartphones-2026.jpg',
-  gadgets: '/images/news/dell-xps-16.jpg',
-  business: '/images/news/tata-sons-court.jpg',
-  world: '/images/news/ai-datacenter-grid.jpg',
-};
-
-function selectRelevantImage(title, category, lang) {
-  const lower = title.toLowerCase();
-  if (/cricket|test|ipl|match|wicket|bcci|rohit|kohli|bumrah|asia cup|sla vs inda|rising stars|t20|odi|australia|ashes|series|கிரிக்கெட்|ஐபிஎல்|டெஸ்ட்|பேட்டிங்/.test(lower)) {
-    return /ipl|mumbai|rohit|dhoni|csk|ஐபிஎல்|மும்பை|சென்னை/.test(lower)
-      ? '/images/news/ipl-2027-mumbai-wankhede.jpg'
-      : '/images/news/nz-india-test-cricket.jpg';
-  }
-  if (/rain|monsoon|weather|imd|cyclone|storm|வானிலை|மழை|புயல்|வங்கக்கடல்/.test(lower)) {
-    return '/images/news/tamil-nadu-monsoon.jpg';
-  }
-  if (/temple|deepam|madurai|dargah|திருப்பரங்குன்றம்|தீபம்|கோயில்|உச்சி பிள்ளையார்/.test(lower)) {
-    return '/images/news/thiruparankundram-deepam.jpg';
-  }
-  if (/parliament|lok sabha|bill|delimitation|constitution|election|அரசியல்|சட்டமன்ற|அரசியலமைப்பு|தொகுதி மறுவரையறை|மசோதா|சோனியா|ராகுல்|ஸ்டாலின்/.test(lower)) {
-    return /constitution|அரசியலமைப்பு/.test(lower)
-      ? '/images/news/constitution-day-tn.jpg'
-      : '/images/news/delimitation-parliament.jpg';
-  }
-  if (/wordle|puzzle|crossword|quiz/.test(lower)) {
-    return 'https://images.unsplash.com/photo-1611996575749-79a3a250f948?auto=format&fit=crop&w=1200&q=80';
-  }
-  if (/gas|oil|offshore|energy|power|ai|data center|climate|grid|solar|cop31|ஏஐ|மின்சார/.test(lower)) {
-    return '/images/news/ai-datacenter-grid.jpg';
-  }
-  if (/movie|film|cinema|box office|trailer|actor|actress|bollywood|kollywood|censor|சினிமா|படம்|திரைப்பட|நடிகர்|தணிக்கை|சிங்கிள்|பாடல்/.test(lower)) {
-    return lang === 'ta'
-      ? '/images/news/makkal-kavalan-cinema.jpg'
-      : 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80';
-  }
-  if (/foldable|phone|smartphone|pixel|galaxy|iphone|ஸ்மார்ட்போன்|ஃபோல்டபிள்/.test(lower)) {
-    return '/images/news/foldable-smartphones-2026.jpg';
-  }
-  if (/laptop|dell|xps|chip|processor|oled|review|லேப்டாப்|சிப்/.test(lower)) {
-    return '/images/news/dell-xps-16.jpg';
-  }
-  if (/court|tata|bank|market|stock|ipo|நீதிமன்ற|டாடா|வங்கி|பங்கு/.test(lower)) {
-    return '/images/news/tata-sons-court.jpg';
-  }
-  if (lang === 'ta' && category === 'entertainment') {
-    return '/images/news/makkal-kavalan-cinema.jpg';
-  }
-  return CATEGORY_IMAGES[category] || '/images/news/ai-datacenter-grid.jpg';
-}
-
 const CATEGORY_META = {
   entertainment: { en: 'Entertainment', ta: 'சினிமா & பொழுதுபோக்கு', author: 'kavya-nair' },
   politics: { en: 'Politics', ta: 'அரசியல்', author: 'arjun-menon' },
@@ -66,7 +12,7 @@ const CATEGORY_META = {
 };
 
 const ENGLISH_FEEDS = [
-  { category: 'trending', url: 'https://trends.google.com/trending/rss?geo=IN' },
+  { category: 'trending', url: 'https://trends.google.com/trending/rss?geo=IN&hl=en-IN' },
   {
     category: 'entertainment',
     url: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IN&gl=IN&ceid=IN:en',
@@ -203,6 +149,14 @@ function parseRssItems(xml) {
       source,
       description,
       link,
+      // Google Trends carries a picture and a direct publisher URL per story;
+      // Google News carries only <link>, which redirects to the publisher.
+      articleUrl: decodeXml(block.match(/<ht:news_item_url>([\s\S]*?)<\/ht:news_item_url>/)?.[1] || '') || link,
+      feedImage: decodeXml(
+        block.match(/<ht:news_item_picture>([\s\S]*?)<\/ht:news_item_picture>/)?.[1] ||
+          block.match(/<ht:picture>([\s\S]*?)<\/ht:picture>/)?.[1] ||
+          ''
+      ),
       traffic,
       publishedAt: Number.isNaN(pubDate.getTime()) ? new Date().toISOString() : pubDate.toISOString(),
     });
@@ -227,7 +181,119 @@ function isLowQualityTitle(title) {
 
 const TAMIL_MONTHS = ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக', 'செப்', 'அக்', 'நவ', 'டிச'];
 
-function buildArticleRecord(item, category, lang, takenSlugs) {
+const USER_AGENT = 'MediaForNewsBot/1.0 (+https://mediafornews.com)';
+
+// Owner decision 2026-12-01: take each story's image from the source
+// publisher's own article, because a 12-entry local lookup table cannot show
+// the specific film or person a headline is about. These are the publisher's
+// copyrighted press photos and are shown with a visible credit.
+// shortcut: hotlinked, so the publisher can replace or block the image and
+// serves the bandwidth; move to a licensed wire service if that bites.
+export async function fetchOgImage(articleUrl) {
+  if (!articleUrl || !/^https?:\/\//.test(articleUrl)) return null;
+  try {
+    const res = await fetch(articleUrl, {
+      headers: { 'User-Agent': USER_AGENT },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok || !/text\/html/i.test(res.headers.get('content-type') || '')) return null;
+    const head = (await res.text()).slice(0, 200000);
+    const match =
+      head.match(/<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i) ||
+      head.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
+      head.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
+    if (!match) return null;
+    const src = new URL(decodeXml(match[1]), res.url).toString();
+    return src.startsWith('https://') ? src : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function resolveCover(item) {
+  const og = await fetchOgImage(item.articleUrl);
+  if (og) return { coverImage: og, coverCredit: item.source || null };
+  if (item.feedImage && item.feedImage.startsWith('https://')) {
+    return { coverImage: item.feedImage, coverCredit: item.source || null };
+  }
+  return null; // no accurate image available: caller skips the story
+}
+
+const GROQ_MODEL = 'openai/gpt-oss-120b';
+
+// Groq writes the body text. Without it every generated article shared the same
+// boilerplate paragraphs, which is near-worthless to a reader or a search engine.
+// It is held to the supplied headline and snippet: an LLM asked to expand a
+// headline into news will otherwise invent dates, figures and quotes.
+// shortcut: no fact-checking stage, so output is contextual framing rather than
+// reporting; add human review or a second-source check before trusting detail.
+async function writeWithGroq(item, category, lang) {
+  const key = process.env.GROQ_API_KEY;
+  if (!key) return null;
+
+  const isTamil = lang === 'ta';
+  const language = isTamil ? 'Tamil' : 'English';
+  const system = [
+    `You are a news desk sub-editor writing in ${language}.`,
+    'You are given only a headline, a short snippet and the publication name.',
+    'Write ONLY from those. Never add a date, number, score, price, quote or name',
+    'that is not present in the input. Where a detail is not in the input, say it',
+    'has not been confirmed rather than guessing. No hype, no invented sourcing.',
+    'Return JSON with exactly these keys:',
+    '{"excerpt": "1 sentence, max 200 chars",',
+    ' "directAnswer": "2-3 sentences answering what happened, max 420 chars",',
+    ' "keyTakeaways": ["3-4 short factual bullets"],',
+    ' "sections": [{"heading": "...", "paragraphs": ["...", "..."]}],',
+    ' "faqs": [{"question": "...", "answer": "..."}],',
+    ' "tags": ["3-5 specific topic tags"]}',
+    'Use 3 sections of 2 paragraphs each, and 2 FAQs.',
+    `Write every string in ${language}.`,
+  ].join(' ');
+
+  const user = `Headline: ${item.title}\nPublication: ${item.source}\nSnippet: ${item.description || '(none)'}`;
+
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({
+        model: GROQ_MODEL,
+        temperature: 0.3,
+        // gpt-oss reasons before answering; too small a budget returns empty JSON
+        max_completion_tokens: 4000,
+        reasoning_effort: 'low',
+        response_format: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: system },
+          { role: 'user', content: user },
+        ],
+      }),
+    });
+    if (!res.ok) return null;
+    const parsed = JSON.parse((await res.json()).choices?.[0]?.message?.content || 'null');
+    if (!parsed?.directAnswer || !Array.isArray(parsed.sections) || !parsed.sections.length) return null;
+    const sections = parsed.sections
+      .filter((x) => x && x.heading && Array.isArray(x.paragraphs) && x.paragraphs.length)
+      .map((x) => ({ heading: String(x.heading), paragraphs: x.paragraphs.map(String) }));
+    if (!sections.length) return null;
+    return {
+      excerpt: String(parsed.excerpt || '').slice(0, 240) || null,
+      directAnswer: String(parsed.directAnswer).slice(0, 460),
+      keyTakeaways: (Array.isArray(parsed.keyTakeaways) ? parsed.keyTakeaways : []).map(String).slice(0, 5),
+      sections,
+      faqs: (Array.isArray(parsed.faqs) ? parsed.faqs : [])
+        .filter((f) => f && f.question && f.answer)
+        .map((f) => ({ question: String(f.question), answer: String(f.answer) }))
+        .slice(0, 4),
+      tags: (Array.isArray(parsed.tags) ? parsed.tags : []).map(String).slice(0, 5),
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function buildArticleRecord(item, category, lang, takenSlugs) {
   const now = new Date(item.publishedAt);
   const meta = CATEGORY_META[category];
   const isTamil = lang === 'ta';
@@ -256,7 +322,10 @@ function buildArticleRecord(item, category, lang, takenSlugs) {
     ? `${item.title}. ${cleanSummary} ${item.source} வெளியிட்ட தகவல்களின் அடிப்படையில் இந்த முக்கியச் செய்தி தொகுக்கப்பட்டுள்ளது.`
     : `${item.title}. ${cleanSummary}${item.traffic ? ` Public search interest accelerated sharply today (${item.traffic} searches).` : ''} This report brings together verified details, background context, and key implications.`;
 
-  const coverImage = selectRelevantImage(item.title, category, lang);
+  const cover = await resolveCover(item);
+  if (!cover) return null; // skip before spending a Groq call
+  const { coverImage, coverCredit } = cover;
+  const written = await writeWithGroq(item, category, lang);
 
   const sections = isTamil
     ? [
@@ -327,7 +396,7 @@ function buildArticleRecord(item, category, lang, takenSlugs) {
     slug: slugify(item.title, `${lang}-${category}`, takenSlugs),
     lang,
     title: item.title,
-    excerpt: cleanSummary,
+    excerpt: written?.excerpt || cleanSummary,
     category,
     categoryLabel: isTamil ? meta.ta : meta.en,
     kind: 'news',
@@ -340,16 +409,19 @@ function buildArticleRecord(item, category, lang, takenSlugs) {
     readTimeMinutes: 5,
     coverImage,
     coverAlt: item.title,
+    coverCredit,
     authorId: isTamil ? 'karthik-sundaram' : meta.author,
     tags: Array.from(
       new Set(
-        isTamil
-          ? [meta.ta, 'டிரெண்டிங்', 'தமிழ் செய்திகள்']
-          : [meta.en, 'Trending', 'Breaking News']
+        written?.tags?.length
+          ? [isTamil ? meta.ta : meta.en, ...written.tags]
+          : isTamil
+            ? [meta.ta, 'டிரெண்டிங்', 'தமிழ் செய்திகள்']
+            : [meta.en, 'Trending', 'Breaking News']
       )
     ),
-    directAnswer,
-    keyTakeaways: isTamil
+    directAnswer: written?.directAnswer || directAnswer,
+    keyTakeaways: written?.keyTakeaways?.length ? written.keyTakeaways : isTamil
       ? [
           `${meta.ta} பிரிவில் இன்று அதிகம் பேசப்படும் முக்கியச் செய்தி: ${item.title}.`,
           `முதன்மைத் தகவல் ஆதாரம்: ${item.source}.`,
@@ -368,8 +440,8 @@ function buildArticleRecord(item, category, lang, takenSlugs) {
       { label: isTamil ? 'வெளியீடு' : 'Published', value: displayDate },
       { label: isTamil ? 'நிலை' : 'Status', value: isTamil ? 'சரிபார்க்கப்பட்ட செய்தி' : 'Verified Report' },
     ],
-    sections,
-    faqs: [
+    sections: written?.sections || sections,
+    faqs: written?.faqs?.length ? written.faqs : [
       {
         question: isTamil ? `${item.title} — முக்கிய தகவல் என்ன?` : `What is the latest update on "${item.title}"?`,
         answer: directAnswer,
@@ -410,6 +482,9 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}
 
   const existingEnTitles = new Set(existingEn.map((a) => a.title.toLowerCase()));
   const existingTaTitles = new Set(existingTa.map((a) => a.title.toLowerCase()));
+  // Vercel caps the function at 60s; stop adding articles before that.
+  const deadline = Date.now() + 45000;
+  let skippedNoImage = 0;
   const takenEnSlugs = new Set(existingEn.map((a) => a.slug));
   const takenTaSlugs = new Set(existingTa.map((a) => a.slug));
 
@@ -433,23 +508,33 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}
 
   const newEn = [];
   for (const item of enFeedResults) {
-    if (newEn.length >= targetPerLang) break;
+    if (newEn.length >= targetPerLang || Date.now() > deadline) break;
     if (!isCleanEnglishText(item.title)) continue; // strict English only (no Tamil/Hindi)
     if (isLowQualityTitle(item.title)) continue;
     const key = item.title.toLowerCase();
     if (existingEnTitles.has(key)) continue;
     existingEnTitles.add(key);
-    newEn.push(buildArticleRecord(item, item.category, 'en', takenEnSlugs));
+    const record = await buildArticleRecord(item, item.category, 'en', takenEnSlugs);
+    if (!record) {
+      skippedNoImage += 1;
+      continue;
+    }
+    newEn.push(record);
   }
 
   const newTa = [];
   for (const item of taFeedResults) {
-    if (newTa.length >= targetPerLang) break;
+    if (newTa.length >= targetPerLang || Date.now() > deadline) break;
     if (!hasTamilScript(item.title)) continue; // strict Tamil script only
     const key = item.title.toLowerCase();
     if (existingTaTitles.has(key)) continue;
     existingTaTitles.add(key);
-    newTa.push(buildArticleRecord(item, item.category, 'ta', takenTaSlugs));
+    const record = await buildArticleRecord(item, item.category, 'ta', takenTaSlugs);
+    if (!record) {
+      skippedNoImage += 1;
+      continue;
+    }
+    newTa.push(record);
   }
 
   const mergedEn = [...newEn, ...existingEn].slice(0, 60);
@@ -459,6 +544,7 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}
   fs.writeFileSync(taPath, JSON.stringify(mergedTa, null, 2));
 
   return {
+    skippedNoImage,
     publishedEnglish: newEn.length,
     publishedTamil: newTa.length,
     totalPublishedNow: Math.min(maxTotal, newEn.length + newTa.length),
