@@ -1,7 +1,7 @@
 // node --test scripts/daily-news-research.test.mjs
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { fetchOgImage, resolveCover } from './daily-news-research.mjs';
+import { fetchOgImage, resolveCover, trimTitle } from './daily-news-research.mjs';
 
 const realFetch = globalThis.fetch;
 const stub = (html, { status = 200, type = 'text/html', url = 'https://pub.example/a' } = {}) => {
@@ -65,4 +65,15 @@ test('cascade: falls back to the feed image, then gives up', async () => {
   // than publishing a photo of something else.
   assert.equal(await resolveCover({ articleUrl: 'https://pub.example/a', feedImage: '', source: 'NDTV' }), null);
   assert.equal(await resolveCover({ articleUrl: '', feedImage: 'http://insecure/x.jpg', source: 'X' }), null);
+});
+
+test('trimTitle: unchanged when short, word-boundary cut with clean tail when long', () => {
+  assert.equal(trimTitle('Short headline'), 'Short headline');
+  const long = 'India Squad Announcement For Sri Lanka ODIs & T20Is Live Updates: Rohit & Bumrah To Play ODIs, No Bhuvneshwar';
+  const out = trimTitle(long);
+  assert.ok(out.length <= 60, `too long: ${out.length}`);
+  assert.ok(long.startsWith(out), 'must be a prefix, never reworded');
+  assert.ok(long[out.length] === ' ' || long[out.length] === undefined, 'must not end mid-word');
+  assert.ok(!/[\s:,;|&-]$/.test(out), `dirty tail: "${out}"`);
+  assert.ok(trimTitle('x'.repeat(80)).length <= 60, 'no spaces at all still capped');
 });

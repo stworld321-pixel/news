@@ -224,6 +224,16 @@ export async function resolveCover(item) {
   return null; // no accurate image available: caller skips the story
 }
 
+// shortcut: cuts at a word boundary and does not rewrite, so the tail of a long
+// headline is lost; used only when Groq returned no usable seoTitle. The page's
+// own h1 keeps the full headline.
+export function trimTitle(title, max = 60) {
+  if (title.length <= max) return title;
+  const cut = title.slice(0, max);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > max * 0.5 ? cut.slice(0, lastSpace) : cut).replace(/[\s:,;|&\u2013\u2014-]+$/, '');
+}
+
 const GROQ_MODEL = 'openai/gpt-oss-120b';
 
 // Groq writes the body text. Without it every generated article shared the same
@@ -250,6 +260,7 @@ async function writeWithGroq(item, category, lang) {
     ' "keyTakeaways": ["3-4 short factual bullets"],',
     ' "sections": [{"heading": "...", "paragraphs": ["...", "..."]}],',
     ' "faqs": [{"question": "...", "answer": "..."}],',
+    ' "seoTitle": "the headline rewritten for a search result: max 60 characters, same language, adds no new fact",',
     ' "tags": ["3-5 specific topic tags"],',
     ' "category": "one of: entertainment, politics, sports, trending, gadgets, business, world"}',
     'Use 3 sections of 2 paragraphs each, and 2 FAQs.',
@@ -293,6 +304,12 @@ async function writeWithGroq(item, category, lang) {
         .map((f) => ({ question: String(f.question), answer: String(f.answer) }))
         .slice(0, 4),
       tags: (Array.isArray(parsed.tags) ? parsed.tags : []).map(String).slice(0, 5),
+      // A search title past ~65 chars is truncated, so reject an over-long answer
+      // and keep the original headline rather than truncating mid-word.
+      seoTitle:
+        typeof parsed.seoTitle === 'string' && parsed.seoTitle.trim().length >= 15 && parsed.seoTitle.trim().length <= 65
+          ? parsed.seoTitle.trim()
+          : null,
       category: typeof parsed.category === 'string' ? parsed.category.trim().toLowerCase() : null,
     };
   } catch {
@@ -406,6 +423,8 @@ async function buildArticleRecord(item, category, lang, takenSlugs) {
     slug: slugify(item.title, `${lang}-${desk}`, takenSlugs),
     lang,
     title: item.title,
+    // Only needed when the editorial headline would be truncated in a result.
+    seoTitle: item.title.length > 60 ? written?.seoTitle || trimTitle(item.title) : undefined,
     excerpt: written?.excerpt || cleanSummary,
     category: desk,
     categoryLabel: isTamil ? deskMeta.ta : deskMeta.en,
