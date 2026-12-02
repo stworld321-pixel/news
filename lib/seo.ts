@@ -72,6 +72,9 @@ export function buildNewsArticleJsonLd(article: NewsArticle) {
       articleSection: article.categoryLabel,
       keywords: article.tags.join(', '),
       isAccessibleForFree: true,
+      ...(article.sources?.length
+        ? { citation: article.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) }
+        : {}),
       author: {
         '@type': 'Person',
         name: article.lang === 'ta' ? author.nameTa : author.name,

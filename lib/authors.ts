@@ -1,6 +1,19 @@
 import { Author } from './types';
 
 export const AUTHORS: Record<string, Author> = {
+  // Byline for machine-drafted reports. A named reporter on text no person
+  // wrote would be a false claim, so generated articles use this entry.
+  'editorial-desk': {
+    id: 'editorial-desk',
+    name: 'Media For News Desk',
+    nameTa: 'மீடியா ஃபார் நியூஸ் செய்திப் பிரிவு',
+    role: 'Editorial Desk',
+    roleTa: 'செய்திப் பிரிவு',
+    bio: 'Compiled from named public reporting, which is credited at the foot of each story. Drafting is AI-assisted.',
+    bioTa: 'பெயர் குறிப்பிடப்பட்ட பொதுச் செய்தி அறிக்கைகளிலிருந்து தொகுக்கப்படுகிறது; ஆதாரங்கள் ஒவ்வொரு செய்தியின் இறுதியிலும் தரப்படும். எழுத்து வரைவு ஏஐ உதவியுடன் உருவாக்கப்படுகிறது.',
+    avatar: '/icon.svg',
+    expertise: ['News'],
+  },
   'arjun-menon': {
     id: 'arjun-menon',
     name: 'Arjun Menon',

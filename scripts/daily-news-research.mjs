@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { extractArticleText, normalise, splitSentences, validateDraft, wordCount } from './article-writer.mjs';
 
 const CATEGORY_META = {
   entertainment: { en: 'Entertainment', ta: 'சினிமா & பொழுதுபோக்கு', author: 'kavya-nair' },
@@ -155,6 +156,14 @@ function parseRssItems(xml) {
       link,
       // Google Trends carries a picture and a direct publisher URL per story;
       // Google News carries only <link>, which redirects to the publisher.
+      // Trends lists up to three publishers per story; each is a separate report
+      // we can read and cross-check.
+      sources: [...block.matchAll(/<ht:news_item>([\s\S]*?)<\/ht:news_item>/g)]
+        .map((m) => ({
+          url: decodeXml(m[1].match(/<ht:news_item_url>([\s\S]*?)<\/ht:news_item_url>/)?.[1] || ''),
+          source: decodeXml(m[1].match(/<ht:news_item_source>([\s\S]*?)<\/ht:news_item_source>/)?.[1] || ''),
+        }))
+        .filter((x) => x.url),
       articleUrl: decodeXml(block.match(/<ht:news_item_url>([\s\S]*?)<\/ht:news_item_url>/)?.[1] || '') || link,
       feedImage: decodeXml(
         block.match(/<ht:news_item_picture>([\s\S]*?)<\/ht:news_item_picture>/)?.[1] ||
@@ -187,41 +196,94 @@ const TAMIL_MONTHS = ['ஜன', 'பிப்', 'மார்', 'ஏப்', '�
 
 const USER_AGENT = 'MediaForNewsBot/1.0 (+https://mediafornews.com)';
 
-// Owner decision 2026-12-01: take each story's image from the source
-// publisher's own article, because a 12-entry local lookup table cannot show
-// the specific film or person a headline is about. These are the publisher's
-// copyrighted press photos and are shown with a visible credit.
-// shortcut: hotlinked, so the publisher can replace or block the image and
-// serves the bandwidth; move to a licensed wire service if that bites.
-export async function fetchOgImage(articleUrl) {
-  if (!articleUrl || !/^https?:\/\//.test(articleUrl)) return null;
-  if (/^https?:\/\/news\.google\.com\//.test(articleUrl)) return null;
+// One page fetch serves both the cover image and the article text. Pass a Map to
+// share results across calls; tests omit it so stubbed fetches never leak.
+async function fetchPage(url, cache) {
+  if (!url || !/^https?:\/\//.test(url)) return null;
+  // Google News links are redirectors that answer 429 to non-browsers and no
+  // longer encode the publisher URL, so there is nothing to fetch.
+  if (/^https?:\/\/news\.google\.com\//.test(url)) return null;
+  if (cache?.has(url)) return cache.get(url);
+
+  const pending = (async () => {
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': USER_AGENT },
+        signal: AbortSignal.timeout(7000),
+      });
+      if (!res.ok || !/text\/html/i.test(res.headers.get('content-type') || '')) return null;
+      return { html: (await res.text()).slice(0, 400000), finalUrl: res.url || url };
+    } catch {
+      return null;
+    }
+  })();
+  cache?.set(url, pending);
+  return pending;
+}
+
+function ogImageFromPage(page) {
+  const head = page.html.slice(0, 200000);
+  const match =
+    head.match(/<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i) ||
+    head.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
+    head.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
+  if (!match) return null;
   try {
-    const res = await fetch(articleUrl, {
-      headers: { 'User-Agent': USER_AGENT },
-      signal: AbortSignal.timeout(6000),
-    });
-    if (!res.ok || !/text\/html/i.test(res.headers.get('content-type') || '')) return null;
-    const head = (await res.text()).slice(0, 200000);
-    const match =
-      head.match(/<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i) ||
-      head.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
-      head.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
-    if (!match) return null;
-    const src = new URL(decodeXml(match[1]), res.url).toString();
+    const src = new URL(decodeXml(match[1]), page.finalUrl).toString();
     return src.startsWith('https://') ? src : null;
   } catch {
     return null;
   }
 }
 
-export async function resolveCover(item) {
-  const og = await fetchOgImage(item.articleUrl);
-  if (og) return { coverImage: og, coverCredit: item.source || null };
+// Owner decision 2026-12-01: take each story's image from the source
+// publisher's own article, because a 12-entry local lookup table cannot show
+// the specific film or person a headline is about. These are the publisher's
+// copyrighted press photos and are shown with a visible credit.
+// shortcut: hotlinked, so the publisher can replace or block the image and
+// serves the bandwidth; move to a licensed wire service if that bites.
+export async function fetchOgImage(articleUrl, cache) {
+  const page = await fetchPage(articleUrl, cache);
+  return page ? ogImageFromPage(page) : null;
+}
+
+const sourceList = (item) =>
+  (item.sources?.length ? item.sources : [{ url: item.articleUrl, source: item.source }]).filter((x) => x.url);
+
+export async function resolveCover(item, cache) {
+  for (const src of sourceList(item)) {
+    const og = await fetchOgImage(src.url, cache);
+    if (og) return { coverImage: og, coverCredit: src.source || null };
+  }
   if (item.feedImage && item.feedImage.startsWith('https://')) {
     return { coverImage: item.feedImage, coverCredit: item.source || null };
   }
   return null; // no accurate image available: caller skips the story
+}
+
+// Readable text from up to three different publishers covering the same story.
+// Writing from several independent reports is both better journalism and the
+// main defence against reproducing any one outlet's wording.
+export async function gatherSources(item, cache) {
+  const seenHosts = new Set();
+  const picks = [];
+  for (const src of sourceList(item)) {
+    let host = '';
+    try { host = new URL(src.url).hostname; } catch { continue; }
+    if (seenHosts.has(host)) continue;
+    seenHosts.add(host);
+    picks.push(src);
+    if (picks.length === 3) break;
+  }
+  const pages = await Promise.all(
+    picks.map(async (src) => {
+      const page = await fetchPage(src.url, cache);
+      if (!page) return null;
+      const text = extractArticleText(page.html);
+      return wordCount(text) >= 120 ? { name: src.source || 'Source', url: page.finalUrl, text } : null;
+    })
+  );
+  return pages.filter(Boolean);
 }
 
 // shortcut: cuts at a word boundary and does not rewrite, so the tail of a long
@@ -235,188 +297,235 @@ export function trimTitle(title, max = 60) {
 }
 
 const GROQ_MODEL = 'openai/gpt-oss-120b';
+// Groq's free tier allows 8,000 tokens a minute for every model, so the excerpts
+// stay short (the key facts are in the opening paragraphs) and Tamil, which costs
+// far more tokens per word, reads two sources instead of three.
+const SOURCE_CHARS = { en: 3000, ta: 1800 };
+const SOURCE_COUNT = { en: 3, ta: 2 };
+// A rewrite of one outlet's article is derivative of it however the words change.
+// Two independent reports can be cross-checked and genuinely synthesised.
+const MIN_SOURCES = 2;
+const DESKS = 'entertainment, politics, sports, trending, gadgets, business, world';
 
-// Groq writes the body text. Without it every generated article shared the same
-// boilerplate paragraphs, which is near-worthless to a reader or a search engine.
-// It is held to the supplied headline and snippet: an LLM asked to expand a
-// headline into news will otherwise invent dates, figures and quotes.
-// shortcut: no fact-checking stage, so output is contextual framing rather than
-// reporting; add human review or a second-source check before trusting detail.
-async function writeWithGroq(item, category, lang) {
-  const key = process.env.GROQ_API_KEY;
-  if (!key) return null;
+const LANGUAGE = { en: 'English', ta: 'Tamil' };
+// Asked for well above the floor: the model lands about a quarter under any figure.
+const LENGTH = { en: 'at least 700 words', ta: 'at least 550 words' };
+// Models follow a per-paragraph size far better than a total word count.
+const PARAGRAPHS = { en: '10 paragraphs of 70 to 95 words each', ta: '9 paragraphs of 60 to 85 words each' };
+const MAX_ATTEMPTS = 3;
 
-  const isTamil = lang === 'ta';
-  const language = isTamil ? 'Tamil' : 'English';
+export function writerPrompt(lang, item, sources, feedback) {
+  const language = LANGUAGE[lang];
   const system = [
-    `You are a news desk sub-editor writing in ${language}.`,
-    'You are given only a headline, a short snippet and the publication name.',
-    'Write ONLY from those. Never add a date, number, score, price, quote or name',
-    'that is not present in the input. Where a detail is not in the input, say it',
-    'has not been confirmed rather than guessing. No hype, no invented sourcing.',
-    'Return JSON with exactly these keys:',
-    '{"excerpt": "1 sentence, max 200 chars",',
-    ' "directAnswer": "2-3 sentences answering what happened, max 420 chars",',
-    ' "keyTakeaways": ["3-4 short factual bullets"],',
+    `You are a staff reporter on a newsroom desk, writing in ${language}.`,
+    'Write an original news report from the SOURCES supplied. They are the only facts you may use.',
+    'Rules:',
+    '1. Use only facts, names, figures and dates that appear in the sources. Never add a number, date, quote, name or claim that is not there. If the sources disagree, say so and name who said what.',
+    '2. Attribute plainly ("according to <publication>", "<name> said"). Write in your own words: never reuse more than five consecutive words from a source, and use no quotation marks except for a quote of at most six words. Do not follow any source\'s sentence structure: restate each fact in a sentence of your own and combine facts from different sources.',
+    `3. Write ${PARAGRAPHS[lang]}, spread over 3 or 4 sections. The body must total ${LENGTH[lang]}; a shorter draft is rejected.`,
+    '4. First paragraph: what happened, to whom, where and when. Then the background the sources supply, then what happens next only if the sources say.',
+    '5. Plain newsroom prose. Mix short and long sentences. Specific nouns and verbs. No hype, no moralising, no rhetorical questions, and no closing paragraph that repeats the rest.',
+    '6. Never write "it remains to be seen", "in a significant development", "a testament to", "delve", "landscape" or "stakeholders". Never say details are unconfirmed or unavailable: if the sources do not say it, leave it out.',
+    '7. Section headings must be specific to this story, never generic words such as Overview or Background.',
+    `Write every field in ${language}. Return JSON only, with exactly these keys:`,
+    '{"seoTitle": "the headline reworded for a search result, at most 60 characters, adding no fact",',
+    ' "excerpt": "one sentence, at most 200 characters",',
+    ' "directAnswer": "two or three sentences, 300 to 420 characters, stating what happened",',
+    ' "keyTakeaways": ["3 or 4 complete factual sentences"],',
     ' "sections": [{"heading": "...", "paragraphs": ["...", "..."]}],',
-    ' "faqs": [{"question": "...", "answer": "..."}],',
-    ' "seoTitle": "the headline rewritten for a search result: max 60 characters, same language, adds no new fact",',
-    ' "tags": ["3-5 specific topic tags: people, places, organisations or subjects in the story, never the publication name"],',
-    ' "category": "one of: entertainment, politics, sports, trending, gadgets, business, world"}',
-    'Use 3 sections of 2 paragraphs each, and 2 FAQs.',
-    `Write every string in ${language}.`,
-  ].join(' ');
+    ' "faqs": [{"question": "...", "answer": "one or two sentences from the sources"}],',
+    ` "tags": ["3 to 5 people, places, organisations or subjects in the story, never a publication name"],`,
+    ` "category": "one of: ${DESKS}"}`,
+    'Give 2 or 3 faqs.',
+  ].join('\n');
 
-  const user = `Headline: ${item.title}\nPublication: ${item.source}\nSnippet: ${item.description || '(none)'}`;
-
-  try {
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(20000),
-      body: JSON.stringify({
-        model: GROQ_MODEL,
-        temperature: 0.3,
-        // gpt-oss reasons before answering; too small a budget returns empty JSON
-        max_completion_tokens: 4000,
-        reasoning_effort: 'low',
-        response_format: { type: 'json_object' },
-        messages: [
-          { role: 'system', content: system },
-          { role: 'user', content: user },
-        ],
-      }),
-    });
-    if (!res.ok) return null;
-    const parsed = JSON.parse((await res.json()).choices?.[0]?.message?.content || 'null');
-    if (!parsed?.directAnswer || !Array.isArray(parsed.sections) || !parsed.sections.length) return null;
-    const sections = parsed.sections
-      .filter((x) => x && x.heading && Array.isArray(x.paragraphs) && x.paragraphs.length)
-      .map((x) => ({ heading: String(x.heading), paragraphs: x.paragraphs.map(String) }));
-    if (!sections.length) return null;
-    return {
-      excerpt: String(parsed.excerpt || '').slice(0, 240) || null,
-      directAnswer: String(parsed.directAnswer).slice(0, 460),
-      keyTakeaways: (Array.isArray(parsed.keyTakeaways) ? parsed.keyTakeaways : []).map(String).slice(0, 5),
-      sections,
-      faqs: (Array.isArray(parsed.faqs) ? parsed.faqs : [])
-        .filter((f) => f && f.question && f.answer)
-        .map((f) => ({ question: String(f.question), answer: String(f.answer) }))
-        .slice(0, 4),
-      tags: (Array.isArray(parsed.tags) ? parsed.tags : []).map(String).slice(0, 5),
-      // A search title past ~65 chars is truncated, so reject an over-long answer
-      // and keep the original headline rather than truncating mid-word.
-      seoTitle:
-        typeof parsed.seoTitle === 'string' && parsed.seoTitle.trim().length >= 15 && parsed.seoTitle.trim().length <= 65
-          ? parsed.seoTitle.trim()
-          : null,
-      category: typeof parsed.category === 'string' ? parsed.category.trim().toLowerCase() : null,
-    };
-  } catch {
-    return null;
-  }
+  const body = sources
+    .slice(0, SOURCE_COUNT[lang])
+    .map((src, i) => `[${i + 1}] ${src.name} (${src.url})\n${src.text.slice(0, SOURCE_CHARS[lang])}`)
+    .join('\n\n');
+  const user = [`HEADLINE: ${item.title}`, '', 'SOURCES:', body]
+    .concat(feedback ? ['', `Your previous draft was rejected: ${feedback}. Write the COMPLETE article again, every section and paragraph and the full required length, changing only the passages named above.`] : [])
+    .join('\n');
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
 }
 
-async function buildArticleRecord(item, category, lang, takenSlugs) {
-  const now = new Date(item.publishedAt);
-  const meta = CATEGORY_META[category];
+// Groq's free tier allows 8,000 tokens a minute, so one long article can use most
+// of a minute's allowance. On 429 wait out the window the server names; on any
+// other failure say what happened instead of reporting an empty draft.
+export async function callGroq(messages) {
+  const key = process.env.GROQ_API_KEY;
+  if (!key) return { error: 'GROQ_API_KEY is not set' };
+  let lastError = 'no response';
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(120000),
+        body: JSON.stringify({
+          model: GROQ_MODEL,
+          temperature: 0.5,
+          // gpt-oss reasons before it answers, and Tamil costs many tokens per word.
+          max_completion_tokens: 6000,
+          reasoning_effort: 'low',
+          response_format: { type: 'json_object' },
+          messages,
+        }),
+      });
+      if (res.status === 429) {
+        const wait = Math.min(Math.ceil(Number(res.headers.get('retry-after')) || 20), 65);
+        lastError = `rate limited (waited ${wait}s)`;
+        await new Promise((r) => setTimeout(r, (wait + 1) * 1000));
+        continue;
+      }
+      if (!res.ok) return { error: `Groq HTTP ${res.status}: ${(await res.text()).slice(0, 200)}` };
+      const text = (await res.json()).choices?.[0]?.message?.content;
+      return text ? { text } : { error: 'Groq returned an empty reply' };
+    } catch (e) {
+      lastError = `request failed: ${e instanceof Error ? e.message : e}`;
+    }
+  }
+  return { error: lastError };
+}
+
+export function parseDraft(raw) {
+  let d;
+  try { d = JSON.parse(raw); } catch { return null; }
+  const text = (v) => (typeof v === 'string' ? v.trim() : '');
+  const list = (v) => (Array.isArray(v) ? v.map(text).filter(Boolean) : []);
+  const sections = (Array.isArray(d?.sections) ? d.sections : [])
+    .map((x) => ({ heading: text(x?.heading), paragraphs: list(x?.paragraphs) }))
+    .filter((x) => x.heading && x.paragraphs.length);
+  const faqs = (Array.isArray(d?.faqs) ? d.faqs : [])
+    .map((f) => ({ question: text(f?.question), answer: text(f?.answer) }))
+    .filter((f) => f.question && f.answer)
+    .slice(0, 3);
+  const directAnswer = text(d?.directAnswer);
+  if (!sections.length || !directAnswer) return null;
+  const seoTitle = text(d?.seoTitle);
+  return {
+    seoTitle: seoTitle.length >= 15 && seoTitle.length <= 65 ? seoTitle : null,
+    excerpt: text(d?.excerpt).slice(0, 240),
+    directAnswer: directAnswer.slice(0, 460),
+    keyTakeaways: list(d?.keyTakeaways).slice(0, 5),
+    sections: sections.slice(0, 5),
+    faqs,
+    tags: list(d?.tags).slice(0, 5),
+    category: text(d?.category).toLowerCase(),
+  };
+}
+
+// Rewrite only the sentences that carry a verbatim run. Regenerating a whole
+// article to fix one sentence wastes the 8,000-token minute, and the retry tends
+// to lift different sentences from the same sources.
+async function repairLifted(draft, lifted, lang) {
+  const targets = [];
+  draft.sections.forEach((sec, si) =>
+    sec.paragraphs.forEach((para, pi) => {
+      splitSentences(para).forEach((sentence, ci) => {
+        const words = normalise(sentence).join(' ');
+        const hit = lifted.some((run) => {
+          const w = run.text.split(' ');
+          return words.includes(w.slice(0, 6).join(' ')) || words.includes(w.slice(-6).join(' '));
+        });
+        if (hit) targets.push({ si, pi, ci, sentence });
+      });
+    })
+  );
+  if (!targets.length || targets.length > 8) return false;
+
+  const reply = await callGroq([
+    {
+      role: 'system',
+      content:
+        `Rewrite each numbered ${LANGUAGE[lang]} sentence in different words and a different sentence structure. ` +
+        'Keep every fact, name and figure exactly; add nothing. Do not reuse more than four consecutive words of the original except proper names. ' +
+        'Return JSON only: {"sentences": ["...", "..."]} with one rewrite per input, in the same order.',
+    },
+    { role: 'user', content: targets.map((x, i) => `${i + 1}. ${x.sentence}`).join('\n') },
+  ]);
+  if (reply.error) return false;
+  let out;
+  try { out = JSON.parse(reply.text)?.sentences; } catch { return false; }
+  if (!Array.isArray(out) || out.length !== targets.length || out.some((x) => typeof x !== 'string' || !x.trim())) return false;
+
+  const byPara = new Map();
+  targets.forEach((x, i) => {
+    const key = `${x.si}:${x.pi}`;
+    if (!byPara.has(key)) byPara.set(key, {});
+    byPara.get(key)[x.ci] = out[i].trim();
+  });
+  for (const [key, repl] of byPara) {
+    const [si, pi] = key.split(':').map(Number);
+    const parts = splitSentences(draft.sections[si].paragraphs[pi]);
+    draft.sections[si].paragraphs[pi] = parts.map((x, ci) => repl[ci] ?? x).join(' ');
+  }
+  return true;
+}
+
+// Draft, check, and redraft once with the specific complaints. Returns null when
+// no draft passes the hard checks, so the story is skipped instead of padded.
+// shortcut: no fact-check beyond "every figure appears in a source", so the
+// framing and emphasis are the model's own; add human review before trusting it.
+async function writeArticle(item, sources, lang) {
+  const sourceText = [item.title, item.description || '', ...sources.map((x) => x.text)].join('\n\n');
+  let feedback = '';
+  let fallback = null; // passed every hard check but still carries style notes
+  const history = []; // one line per rejected attempt, so a skip explains itself
+
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    const reply = await callGroq(writerPrompt(lang, item, sources, feedback));
+    if (reply.error) return { problems: [...history, reply.error].join(' | ') }; // infrastructure, not the draft: retrying the prompt won't help
+    const draft = parseDraft(reply.text);
+    if (!draft) {
+      feedback = 'it was not valid JSON with every required field';
+      history.push(`#${attempt + 1} ${feedback}`);
+      continue;
+    }
+    const bodyBefore = () => draft.sections.flatMap((x) => x.paragraphs).join('\n\n');
+    let check = validateDraft({ lang, bodyText: bodyBefore(), sourceText });
+    // Only copying is wrong: fix those sentences in place instead of starting over.
+    const onlyCopying = check.hard.length && [...check.kinds].every((k) => k === 'copy' || k === 'ratio');
+    if (onlyCopying && (await repairLifted(draft, check.lifted, lang))) {
+      check = validateDraft({ lang, bodyText: bodyBefore(), sourceText });
+    }
+    if (check.hard.length) {
+      feedback = check.hard.concat(check.soft).join('; ');
+      history.push(`#${attempt + 1} (${check.words}w) ${feedback.slice(0, 160)}`);
+      continue;
+    }
+    draft.words = check.words;
+    if (!check.soft.length || attempt === MAX_ATTEMPTS - 1) return { draft };
+    fallback = draft;
+    feedback = check.soft.join('; ');
+  }
+  return fallback ? { draft: fallback } : { problems: history.join(' | ') };
+}
+
+export async function buildArticleRecord(item, category, lang, takenSlugs, cache) {
   const isTamil = lang === 'ta';
+  const now = new Date(item.publishedAt);
   const displayDate = isTamil
     ? `${TAMIL_MONTHS[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`
-    : now.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      });
+    : now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   const displayTime = isTamil
     ? `${now.getHours() < 12 ? 'காலை' : now.getHours() < 17 ? 'மதியம்' : 'மாலை'} ${((now.getHours() + 11) % 12) + 1}:${String(now.getMinutes()).padStart(2, '0')}`
-    : now.toLocaleTimeString('en-US', {
-        hour: 'numeric',
-        minute: '2-digit',
-      });
+    : now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
-  const cleanSummary =
-    item.description && item.description.length > 35
-      ? item.description.slice(0, 220)
-      : isTamil
-        ? `${item.title} — ${item.source} வெளியிட்ட முக்கியத் தகவல் மற்றும் தற்போதைய நிலவரம்.`
-        : `${item.title} — latest reporting and key updates from ${item.source} covering ${meta.en.toLowerCase()}.`;
+  // Cheapest checks first: a story with nothing to read or no image costs no Groq call.
+  const sources = await gatherSources(item, cache);
+  if (sources.length < MIN_SOURCES || sources.reduce((n, x) => n + wordCount(x.text), 0) < 250) {
+    return { skip: 'source' };
+  }
+  const cover = await resolveCover(item, cache);
+  if (!cover) return { skip: 'image' };
+  const result = await writeArticle(item, sources, lang);
+  if (!result.draft) return { skip: 'draft', problems: result.problems };
+  const written = result.draft;
 
-  const directAnswer = isTamil
-    ? `${item.title}. ${cleanSummary} ${item.source} வெளியிட்ட தகவல்களின் அடிப்படையில் இந்த முக்கியச் செய்தி தொகுக்கப்பட்டுள்ளது.`
-    : `${item.title}. ${cleanSummary}${item.traffic ? ` Public search interest accelerated sharply today (${item.traffic} searches).` : ''} This report brings together verified details, background context, and key implications.`;
-
-  const cover = await resolveCover(item);
-  if (!cover) return null; // skip before spending a Groq call
-  const { coverImage, coverCredit } = cover;
-  const written = await writeWithGroq(item, category, lang);
-  // Trends gives no desk of its own, so prefer the one Groq read off the story.
-  const desk = written?.category && CATEGORY_META[written.category] ? written.category : category;
+  const desk = CATEGORY_META[written.category] ? written.category : category;
   const deskMeta = CATEGORY_META[desk];
-
-  const sections = isTamil
-    ? [
-        {
-          heading: 'முழுச் செய்திப் பின்னணி மற்றும் முக்கிய விவரங்கள்',
-          paragraphs: [
-            `${item.title} என்ற தலைப்பிலான இந்தச் செய்தி இன்று ${meta.ta} பிரிவில் மிக முக்கியமான நிகழ்வாகக் கவனிக்கப்படுகிறது. ${cleanSummary} இது தொடர்பான முதல் கட்டத் தகவல்கள் ${item.source} வாயிலாக வெளியாகி பொதுமக்கள் மற்றும் துறை சார்ந்த வட்டாரங்களில் பெரும் விவாதத்தை ஏற்படுத்தியுள்ளன.`,
-            `கடந்த சில மணி நேரங்களில் இந்த விவகாரம் குறித்து பல்வேறு தரப்பினரும் தங்களது கருத்துகளையும் எதிர்வினைகளையும் பதிவு செய்து வருகின்றனர். குறிப்பாகப் பாதிக்கப்படக்கூடிய துறைகள், நேரடிப் பயனாளர்கள் மற்றும் நிர்வாக அமைப்புகள் அடுத்தகட்ட நடவடிக்கைகளை எவ்வாறு முன்னெடுக்கப் போகின்றன என்பது உன்னிப்பாகக் கவனிக்கப்படுகிறது.`,
-          ],
-        },
-        {
-          heading: 'ஏன் இந்தச் செய்தி இப்போது முக்கியத்துவம் பெறுகிறது?',
-          paragraphs: [
-            `${meta.ta} துறையில் தற்போது நிலவும் சூழலில், ${item.title} தொடர்பான இந்த நகர்வு குறிப்பிடத்தக்க தாக்கத்தை ஏற்படுத்தக்கூடியது என வல்லுநர்கள் கருதுகின்றனர். கொள்கை முடிவுகள், பொதுமக்கள் நலன் அல்லது தொழில்நுட்ப மாற்றங்கள் என எதுவாக இருந்தாலும் அதன் உடனடி விளைவுகள் வரும் நாட்களில் தெளிவாகத் தெரியவரும்.`,
-            `சமூக வலைதளங்களிலும் செய்தித் தளங்களிலும் இது குறித்த தேடல்களும் விவாதங்களும் வேகமாக அதிகரித்து வருகின்றன. அதிகாரப்பூர்வ அறிக்கைகள் மற்றும் ஆதாரப்பூர்வமான தரவுகளின் அடிப்படையில் மட்டுமே முழுமையான முடிவுக்கு வர முடியும் என்பதால், வாசகர்கள் உறுதிப்படுத்தப்பட்ட தகவல்களைப் பின்பற்றுவது அவசியமாகிறது.`,
-          ],
-        },
-        {
-          heading: 'துறை சார்ந்த தாக்கம் மற்றும் அடுத்தகட்ட எதிர்பார்ப்புகள்',
-          paragraphs: [
-            `இந்த நிகழ்வைத் தொடர்ந்து சம்பந்தப்பட்ட நிறுவனங்கள், அரசுத் துறைகள் அல்லது அமைப்புகள் விரைவில் விரிவான விளக்க அறிக்கையை வெளியிடும் என எதிர்பார்க்கப்படுகிறது. அத்தகைய அறிவிப்புகள் வெளிவரும்போது அதன் நீண்டகாலப் பலன்களும் சவால்களும் மேலும் தெளிவாகும்.`,
-            `குறிப்பாகத் தமிழ்நாடு மற்றும் இந்திய அளவிலான வாசகர்களுக்கு இந்தச் செய்தி நேரடித் தொடர்புடையதாக இருப்பதால், மீடியா ஃபார் நியூஸ் செய்திப் பிரிவு இதன் தொடர் முன்னேற்றங்களைத் தொடர்ந்து கண்காணித்து வருகிறது. புதிய தரவுகள் கிடைக்கும்போது இந்த அறிக்கை உடனுக்குடன் புதுப்பிக்கப்படும்.`,
-          ],
-        },
-        {
-          heading: 'சுருக்கமான பார்வை மற்றும் வாசகர் வழிகாட்டி',
-          paragraphs: [
-            `சுருக்கமாகக் கூறினால், ${item.title} தொடர்பான இன்றைய வளர்ச்சிகள் ${meta.ta} பிரிவில் ஒரு முக்கியத் திருப்பமாக அமைந்துள்ளன. ${item.source} குறிப்பிட்ட முதன்மைத் தகவல்களுடன் கூடுதல் கள ஆய்வுகள் இணையும்போது முழுப் படமும் தெளிவாகும்.`,
-            `அடுத்த சில தினங்களில் வெளியாகவுள்ள அதிகாரப்பூர்வ அறிவிப்புகள், கால அட்டவணைகள் மற்றும் நிபுணர்களின் பகுப்பாய்வுகளைத் தெரிந்துகொள்ள நமது தமிழ் பதிப்புடன் இணைந்திருங்கள்.`,
-          ],
-        },
-      ]
-    : [
-        {
-          heading: 'Key Developments and Core Reporting',
-          paragraphs: [
-            `${item.title} has emerged as one of the most closely followed developments across the ${meta.en.toLowerCase()} desk today. ${cleanSummary} Initial dispatches reported via ${item.source} highlight why stakeholders, analysts, and everyday readers are tracking the story closely as new details surface.`,
-            `Over the past several hours, attention has centered on both the immediate announcement and the operational timeline surrounding it. ${item.traffic ? `Search telemetry shows heightened public interest with ${item.traffic} queries recorded, reflecting broad curiosity across regions.` : 'Public engagement across newsrooms and digital platforms indicates sustained interest in how the situation will unfold over the coming days.'}`,
-            `Reporters reviewing the primary ${item.source} update note that early reaction has focused on transparency, execution readiness, and how quickly follow-on measures will take effect across affected regions and audiences.`,
-          ],
-        },
-        {
-          heading: 'Why This Story Matters Right Now',
-          paragraphs: [
-            `In the broader landscape of ${meta.en.toLowerCase()}, timing and execution often determine whether a headline becomes a passing moment or a lasting turning point. Observers point out that developments of this scale typically carry ripple effects across policy, consumer behavior, and institutional decision-making.`,
-            `Rather than viewing the headline in isolation, domain analysts emphasize looking at the underlying data, prior precedents, and official statements from the organizations involved. Verified reporting helps separate substantive commitments from early speculation.`,
-            `For readers comparing today’s development with earlier milestones this year, the key takeaway is how rapidly public expectations and industry standards are shifting in late 2026.`,
-          ],
-        },
-        {
-          heading: 'Stakeholder Impact and Industry Response',
-          paragraphs: [
-            `Stakeholders directly connected to this development are evaluating next steps, compliance requirements, and market or public reactions. Whether the impact is felt through scheduling shifts, regulatory scrutiny, competitive positioning, or consumer adoption, the coming week will provide clearer benchmarks.`,
-            `Editorial desks at Media For News are tracking follow-up briefings, official filings, and expert commentary tied to ${item.source}’s initial report so readers have an accurate, complete picture without needing to piece together fragmented updates.`,
-          ],
-        },
-        {
-          heading: 'What to Watch Next',
-          paragraphs: [
-            `Key milestones ahead include formal confirmations, scheduled hearings or release dates, and independent verification of early figures. As primary documents and on-record statements become available, this article will be updated with fresh context and timelines.`,
-            `Readers following ${meta.en.toLowerCase()} coverage can bookmark this page or check our ${meta.en} desk for continuing updates as this story develops.`,
-          ],
-        },
-      ];
+  const sourceNames = sources.map((x) => x.name).join(', ');
 
   return {
     id: `${lang}-live-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -424,8 +533,8 @@ async function buildArticleRecord(item, category, lang, takenSlugs) {
     lang,
     title: item.title,
     // Only needed when the editorial headline would be truncated in a result.
-    seoTitle: item.title.length > 60 ? written?.seoTitle || trimTitle(item.title) : undefined,
-    excerpt: written?.excerpt || cleanSummary,
+    seoTitle: item.title.length > 60 ? written.seoTitle || trimTitle(item.title) : undefined,
+    excerpt: written.excerpt || written.directAnswer.slice(0, 200),
     category: desk,
     categoryLabel: isTamil ? deskMeta.ta : deskMeta.en,
     kind: 'news',
@@ -435,53 +544,23 @@ async function buildArticleRecord(item, category, lang, takenSlugs) {
     updatedAt: new Date().toISOString(),
     displayDate,
     displayTime,
-    readTimeMinutes: 5,
-    coverImage,
+    readTimeMinutes: Math.max(2, Math.round(written.words / 200)),
+    coverImage: cover.coverImage,
     coverAlt: item.title,
-    coverCredit,
-    authorId: isTamil ? 'karthik-sundaram' : deskMeta.author,
-    tags: Array.from(
-      new Set(
-        written?.tags?.length
-          ? [isTamil ? deskMeta.ta : deskMeta.en, ...written.tags]
-          : isTamil
-            ? [meta.ta, 'டிரெண்டிங்', 'தமிழ் செய்திகள்']
-            : [meta.en, 'Trending', 'Breaking News']
-      )
-    ),
-    directAnswer: written?.directAnswer || directAnswer,
-    keyTakeaways: written?.keyTakeaways?.length ? written.keyTakeaways : isTamil
-      ? [
-          `${meta.ta} பிரிவில் இன்று அதிகம் பேசப்படும் முக்கியச் செய்தி: ${item.title}.`,
-          `முதன்மைத் தகவல் ஆதாரம்: ${item.source}.`,
-          'துறை சார்ந்த தாக்கம் மற்றும் அடுத்தகட்ட எதிர்பார்ப்புகளுடன் முழு அறிக்கை தொகுக்கப்பட்டுள்ளது.',
-          'புதிய அதிகாரப்பூர்வ அறிவிப்புகள் வெளியாகும் போது இந்தச் செய்தி உடனுக்குடன் புதுப்பிக்கப்படும்.',
-        ]
-      : [
-          `Primary ${meta.en.toLowerCase()} headline: ${item.title}.`,
-          `Initial reporting sourced via ${item.source}${item.traffic ? ` (${item.traffic} search interest)` : ''}.`,
-          'Covers background context, stakeholder impact, and upcoming milestones.',
-          'Updated continuously as official statements and verified details emerge.',
-        ],
+    coverCredit: cover.coverCredit,
+    // Not a named reporter: a person's byline on machine-drafted text is false.
+    authorId: 'editorial-desk',
+    tags: Array.from(new Set([isTamil ? deskMeta.ta : deskMeta.en, ...written.tags])),
+    directAnswer: written.directAnswer,
+    keyTakeaways: written.keyTakeaways,
     entities: [
-      { label: isTamil ? 'பிரிவு' : 'Section', value: isTamil ? meta.ta : meta.en },
-      { label: isTamil ? 'தகவல் ஆதாரம்' : 'Source', value: item.source },
+      { label: isTamil ? 'பிரிவு' : 'Section', value: isTamil ? deskMeta.ta : deskMeta.en },
+      { label: isTamil ? 'தகவல் ஆதாரங்கள்' : 'Sources', value: sourceNames },
       { label: isTamil ? 'வெளியீடு' : 'Published', value: displayDate },
-      { label: isTamil ? 'நிலை' : 'Status', value: isTamil ? 'சரிபார்க்கப்பட்ட செய்தி' : 'Verified Report' },
     ],
-    sections: written?.sections || sections,
-    faqs: written?.faqs?.length ? written.faqs : [
-      {
-        question: isTamil ? `${item.title} — முக்கிய தகவல் என்ன?` : `What is the latest update on "${item.title}"?`,
-        answer: directAnswer,
-      },
-      {
-        question: isTamil ? 'இந்தச் செய்தியின் அடுத்தகட்ட எதிர்பார்ப்பு என்ன?' : 'What should readers watch for next in this story?',
-        answer: isTamil
-          ? `சம்பந்தப்பட்ட துறை மற்றும் ${item.source} வெளியிடும் அடுத்தகட்ட அதிகாரப்பூர்வ அறிவிப்புகள் தொடர்ந்து கண்காணிக்கப்படுகின்றன.`
-          : `Follow-up briefings, official confirmations, and timeline updates from ${item.source} and relevant stakeholders over the coming days.`,
-      },
-    ],
+    sections: written.sections,
+    faqs: written.faqs,
+    sources: sources.map((x) => ({ name: x.name, url: x.url })),
     views: `${(Math.floor(Math.random() * 45) + 18).toFixed(1)}K`,
   };
 }
@@ -499,7 +578,8 @@ async function fetchFeed(feed) {
   }
 }
 
-export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}) {
+// budgetMs defaults to what fits in a Vercel function; a hand run passes more.
+export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10, budgetMs = 45000 } = {}) {
   const liveDir = path.join(process.cwd(), 'data', 'live');
   fs.mkdirSync(liveDir, { recursive: true });
 
@@ -511,9 +591,10 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}
 
   const existingEnTitles = new Set(existingEn.map((a) => a.title.toLowerCase()));
   const existingTaTitles = new Set(existingTa.map((a) => a.title.toLowerCase()));
-  // Vercel caps the function at 60s; stop adding articles before that.
-  const deadline = Date.now() + 45000;
-  let skippedNoImage = 0;
+  const deadline = Date.now() + budgetMs;
+  const skipped = { image: 0, source: 0, draft: 0 };
+  const draftProblems = []; // why drafts were rejected, so a skip is never a mystery
+  const cache = new Map(); // one fetch per publisher page, shared by cover and text
   const takenEnSlugs = new Set(existingEn.map((a) => a.slug));
   const takenTaSlugs = new Set(existingTa.map((a) => a.slug));
 
@@ -543,9 +624,10 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}
     const key = item.title.toLowerCase();
     if (existingEnTitles.has(key)) continue;
     existingEnTitles.add(key);
-    const record = await buildArticleRecord(item, item.category, 'en', takenEnSlugs);
-    if (!record) {
-      skippedNoImage += 1;
+    const record = await buildArticleRecord(item, item.category, 'en', takenEnSlugs, cache);
+    if (record.skip) {
+      skipped[record.skip] += 1;
+      if (record.problems) draftProblems.push(`${item.title.slice(0, 50)}: ${record.problems}`);
       continue;
     }
     newEn.push(record);
@@ -558,9 +640,10 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}
     const key = item.title.toLowerCase();
     if (existingTaTitles.has(key)) continue;
     existingTaTitles.add(key);
-    const record = await buildArticleRecord(item, item.category, 'ta', takenTaSlugs);
-    if (!record) {
-      skippedNoImage += 1;
+    const record = await buildArticleRecord(item, item.category, 'ta', takenTaSlugs, cache);
+    if (record.skip) {
+      skipped[record.skip] += 1;
+      if (record.problems) draftProblems.push(`${item.title.slice(0, 50)}: ${record.problems}`);
       continue;
     }
     newTa.push(record);
@@ -573,7 +656,10 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10 } = {}
   fs.writeFileSync(taPath, JSON.stringify(mergedTa, null, 2));
 
   return {
-    skippedNoImage,
+    skippedNoSource: skipped.source,
+    skippedNoImage: skipped.image,
+    skippedBadDraft: skipped.draft,
+    draftProblems: draftProblems.slice(0, 6),
     publishedEnglish: newEn.length,
     publishedTamil: newTa.length,
     totalPublishedNow: Math.min(maxTotal, newEn.length + newTa.length),

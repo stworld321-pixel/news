@@ -324,6 +324,34 @@ export function ArticleDetailView({ article }: { article: NewsArticle }) {
               </section>
             )}
 
+            {/* Sources the report was compiled from */}
+            {article.sources?.length ? (
+              <section id="section-sources" className="pt-4 space-y-3 scroll-mt-24">
+                <h2 className="font-serif font-black text-2xl text-foreground">
+                  {isTamil ? 'செய்தி ஆதாரங்கள்' : 'Sources'}
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  {isTamil
+                    ? 'இந்தச் செய்தி கீழ்க்காணும் வெளியீடுகளின் அறிக்கைகளிலிருந்து தொகுக்கப்பட்டது.'
+                    : 'This report was compiled from reporting by the following publications.'}
+                </p>
+                <ul className="space-y-1.5 text-sm">
+                  {article.sources.map((src) => (
+                    <li key={src.url}>
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="nofollow noopener noreferrer"
+                        className="text-pink-600 hover:underline dark:text-pink-400"
+                      >
+                        {src.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
             {/* Tags */}
             <div className="pt-4 flex flex-wrap items-center gap-2">
               {article.tags.map((tag) => (
