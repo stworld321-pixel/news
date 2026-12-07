@@ -588,6 +588,10 @@ async function fetchFeed(feed) {
 }
 
 // budgetMs defaults to what fits in a Vercel function; a hand run passes more.
+// Tamil stories are not written automatically: the fact check missed a wrong
+// "who voted" line in Tamil and nobody reviews stories before they go live.
+const AUTO_TAMIL = false;
+
 export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10, budgetMs = 45000 } = {}) {
   const liveDir = path.join(process.cwd(), 'data', 'live');
   fs.mkdirSync(liveDir, { recursive: true });
@@ -643,7 +647,7 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10, budge
   }
 
   const newTa = [];
-  for (const item of taFeedResults) {
+  for (const item of AUTO_TAMIL ? taFeedResults : []) {
     if (newTa.length >= targetPerLang || Date.now() > deadline) break;
     if (!hasTamilScript(item.title)) continue; // strict Tamil script only
     const key = item.title.toLowerCase();
