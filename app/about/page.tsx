@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { ShieldCheck } from 'lucide-react';
-import Link from 'next/link';
 import { AUTHORS } from '@/lib/authors';
 import { SITE_CONFIG } from '@/lib/site-config';
 
@@ -76,15 +75,6 @@ export default function AboutPage() {
             ))}
           </div>
         </section>
-
-        <div className="pt-4">
-          <Link
-            href="/contact"
-            className="inline-flex rounded-xl bg-pink-600 hover:bg-pink-700 px-5 py-2.5 text-sm font-bold text-white transition-colors"
-          >
-            Contact the Editorial Desk →
-          </Link>
-        </div>
       </div>
     </main>
   );

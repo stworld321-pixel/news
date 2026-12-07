@@ -154,13 +154,6 @@ export function SiteHeader({ lang }: SiteHeaderProps) {
             >
               {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5 text-slate-700" />}
             </button>
-
-            <a
-              href="#newsletter-signup"
-              className="rounded-md bg-pink-600 hover:bg-pink-700 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors"
-            >
-              {isTamil ? 'சந்தா சேர' : 'Subscribe'}
-            </a>
           </div>
         </div>
       </div>

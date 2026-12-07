@@ -56,11 +56,12 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return SHORTENED_SLUGS.map(([source, destination]) => ({
-      source,
-      destination,
-      permanent: true,
-    }));
+    return [
+      ...SHORTENED_SLUGS.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Removed pages whose forms sent nothing. Temporary, so they can come back.
+      { source: '/contact', destination: '/about', permanent: false },
+      { source: '/write-for-us', destination: '/about', permanent: false },
+    ];
   },
 };
 

@@ -1,9 +1,8 @@
 'use client';
 
-import { ArrowUp, CheckCircle2, Globe, Rss } from 'lucide-react';
+import { ArrowUp, Globe, Rss } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { EditionLang } from '@/lib/types';
 
@@ -12,80 +11,8 @@ export function SiteFooter({ lang }: { lang?: EditionLang }) {
   const activeLang: EditionLang = lang ?? (pathname.startsWith('/tamil') ? 'ta' : 'en');
   const isTamil = activeLang === 'ta';
 
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
-  };
-
   return (
     <footer className="bg-ink-900 text-ink-100 border-t border-ink-800 mt-16 transition-colors print:hidden">
-      {/* Top Newsletter Band */}
-      <div
-        id="newsletter-signup"
-        className="bg-gradient-to-br from-ink-900 via-ink-800 to-ink-900 border-b border-ink-800 py-14 px-4"
-      >
-        <div className="container mx-auto max-w-4xl text-center space-y-5">
-          <span className="inline-flex items-center gap-2 rounded-full border border-pink-500/30 bg-pink-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-pink-400">
-            {isTamil ? 'தினசரி தமிழ் செய்தி மடல்' : 'THE DAILY NEWSROOM DISPATCH'}
-          </span>
-          <h2 className="font-serif font-black text-3xl sm:text-4xl text-white tracking-tight">
-            {isTamil
-              ? 'முக்கிய செய்திகளை உடனுக்குடன் பெறுங்கள்.'
-              : 'Never Miss a Breaking Headline.'}
-          </h2>
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-            {isTamil
-              ? 'சினிமா, அரசியல், விளையாட்டு, டிரெண்டிங் மற்றும் கேட்ஜெட்ஸ் செய்திகளின் தொகுப்பு தினமும் காலை உங்கள் இன்பாக்ஸில்.'
-              : 'Get Entertainment, Politics, Sports, Trending, and Gadgets briefings delivered straight to your inbox every morning.'}
-          </p>
-
-          {subscribed ? (
-            <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 text-sm font-semibold text-emerald-300">
-              <CheckCircle2 className="h-4 w-4" />
-              <span>
-                {isTamil
-                  ? 'நன்றி! Media For News தமிழ் செய்தி மடலில் இணைந்துள்ளீர்கள்.'
-                  : 'Subscribed! Welcome to the Media For News daily briefing.'}
-              </span>
-            </div>
-          ) : (
-            <form
-              onSubmit={handleSubscribe}
-              className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-lg mx-auto pt-2"
-            >
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={
-                  isTamil ? 'உங்கள் மின்னஞ்சல் முகவரி...' : 'Enter your email address'
-                }
-                className="w-full flex-1 rounded-xl border border-slate-700 bg-ink-950 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-pink-500 focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="w-full sm:w-auto rounded-xl bg-pink-600 hover:bg-pink-700 px-6 py-3 text-sm font-bold text-white transition-colors shrink-0"
-              >
-                {isTamil ? 'இணையவும்' : 'Get Dispatch'}
-              </button>
-            </form>
-          )}
-
-          <p className="text-xs text-slate-400">
-            {isTamil ? 'எந்த நேரத்திலும் விலகலாம். ' : 'Zero spam. Unsubscribe anytime. '}
-            <Link href="/privacy" className="underline hover:text-pink-400">
-              {isTamil ? 'தனியுரிமைக் கொள்கை' : 'Privacy Policy'}
-            </Link>
-          </p>
-        </div>
-      </div>
-
       {/* Middle 5-Column Directory */}
       <div className="container mx-auto px-4 py-14 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10">
         <div className="col-span-2 space-y-4">
@@ -210,16 +137,6 @@ export function SiteFooter({ lang }: { lang?: EditionLang }) {
             <li>
               <Link href="/about" className="hover:text-pink-400 transition-colors">
                 {isTamil ? 'எங்களைப் பற்றி' : 'About & Editorial Policy'}
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="hover:text-pink-400 transition-colors">
-                {isTamil ? 'தொடர்பு கொள்ள' : 'Contact Newsroom'}
-              </Link>
-            </li>
-            <li>
-              <Link href="/write-for-us" className="hover:text-pink-400 transition-colors">
-                {isTamil ? 'பங்களிப்பாளராக இணைய' : 'Write For Us'}
               </Link>
             </li>
             <li>

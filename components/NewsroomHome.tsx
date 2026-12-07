@@ -3,8 +3,6 @@
 import {
   ArrowRight,
   Calendar,
-  CheckCircle2,
-  Mail,
   Radio,
   Sparkles,
   TrendingUp,
@@ -44,10 +42,6 @@ export function NewsroomHome({ lang }: { lang: EditionLang }) {
   const [sortBy, setSortBy] = useState<'latest' | 'long'>('latest');
   const [categoryFilter, setCategoryFilter] = useState<'all' | CategorySlug>('all');
   const [visibleCount, setVisibleCount] = useState(6);
-
-  // Morning Briefing CTA state
-  const [memoEmail, setMemoEmail] = useState('');
-  const [memoSubscribed, setMemoSubscribed] = useState(false);
 
   const newsCount = allArticles.filter((a) => a.kind === 'news').length;
   const essayCount = allArticles.filter((a) => a.kind === 'essay').length;
@@ -528,86 +522,6 @@ export function NewsroomHome({ lang }: { lang: EditionLang }) {
             {essays.slice(0, 3).map((essay) => (
               <ArticleCard key={essay.id} article={essay} aspect="16/9" />
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: MORNING BRIEFING CTA */}
-      <section className="py-14 bg-slate-900 text-white border-b border-slate-800">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto rounded-3xl bg-slate-950 border border-slate-800 p-8 sm:p-10 shadow-2xl relative overflow-hidden">
-            <div className="pointer-events-none absolute -left-12 -bottom-12 h-56 w-56 rounded-full bg-pink-600/15 blur-3xl" />
-
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-3">
-                <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-600 px-3 py-1 font-bold uppercase tracking-wider text-white">
-                    <Mail className="h-3.5 w-3.5" />
-                    {isTamil ? 'காலை செய்தி மடல்' : 'MORNING BRIEFING'}
-                  </span>
-                  <span className="font-mono text-slate-400">
-                    {isTamil ? 'தினமும் காலை 6:00 AM' : 'Daily 6:00 AM Edition'}
-                  </span>
-                </div>
-
-                <h3 className="font-serif font-black text-2xl sm:text-3xl leading-tight text-white">
-                  {isTamil
-                    ? 'உலகின் முக்கியச் செய்திகளைக் காலையிலேயே தெரிந்துகொள்ளுங்கள்.'
-                    : 'Start Your Morning With the Stories That Matter Most.'}
-                </h3>
-
-                <p className="text-sm text-slate-300">
-                  {isTamil
-                    ? 'சினிமா, அரசியல், விளையாட்டு மற்றும் கேட்ஜெட்ஸ் செய்திகள் — சுருக்கமாகவும் தெளிவாகவும்.'
-                    : 'Curated Entertainment, Politics, Sports, Trending, and Gadgets reporting in under 3 minutes a day.'}
-                </p>
-              </div>
-
-              <div className="lg:col-span-5 space-y-3">
-                {memoSubscribed ? (
-                  <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-300 flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0" />
-                    <span>
-                      {isTamil
-                        ? 'வெற்றிகரமாக இணைந்துவிட்டீர்கள்!'
-                        : 'You are subscribed to the morning briefing.'}
-                    </span>
-                  </div>
-                ) : (
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      if (!memoEmail.trim()) return;
-                      setMemoSubscribed(true);
-                      setMemoEmail('');
-                    }}
-                    className="flex flex-col sm:flex-row gap-2.5"
-                  >
-                    <input
-                      type="email"
-                      required
-                      value={memoEmail}
-                      onChange={(e) => setMemoEmail(e.target.value)}
-                      placeholder={
-                        isTamil ? 'மின்னஞ்சல் முகவரி...' : 'Enter your email address...'
-                      }
-                      className="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-pink-500 focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      className="rounded-xl bg-pink-600 hover:bg-pink-700 px-5 py-3 text-sm font-bold text-white transition-colors shrink-0"
-                    >
-                      {isTamil ? 'இணைக →' : 'Subscribe →'}
-                    </button>
-                  </form>
-                )}
-                <p className="text-[11px] text-slate-400">
-                  {isTamil
-                    ? 'இலவச செய்திச் சேவை • எப்போது வேண்டுமானாலும் விலகலாம்'
-                    : 'Free daily newsletter. Unsubscribe anytime.'}
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>

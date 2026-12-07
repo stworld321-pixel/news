@@ -42,8 +42,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_CONFIG.url}/tamil/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.85 },
     { url: `${SITE_CONFIG.url}/tamil/trending`, lastModified: now, changeFrequency: 'hourly', priority: 0.9 },
     { url: `${SITE_CONFIG.url}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_CONFIG.url}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${SITE_CONFIG.url}/write-for-us`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_CONFIG.url}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_CONFIG.url}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];

@@ -9,7 +9,6 @@ import {
   Copy,
   Globe,
   HelpCircle,
-  MessageSquare,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -17,13 +16,6 @@ import { getArticleUrl, getRelatedArticles } from '@/lib/articles';
 import { getAuthor } from '@/lib/authors';
 import { NewsArticle } from '@/lib/types';
 import { useNewsroom } from './NewsroomProvider';
-
-interface CommentEntry {
-  id: string;
-  name: string;
-  text: string;
-  time: string;
-}
 
 export function ArticleDetailView({ article }: { article: NewsArticle }) {
   const isTamil = article.lang === 'ta';
@@ -33,11 +25,6 @@ export function ArticleDetailView({ article }: { article: NewsArticle }) {
   const saved = isSaved(article.id);
 
   const [copied, setCopied] = useState(false);
-  const [comments, setComments] = useState<CommentEntry[]>([]);
-  const [commentName, setCommentName] = useState('');
-  const [commentEmail, setCommentEmail] = useState('');
-  const [commentBody, setCommentBody] = useState('');
-  const [commentNotice, setCommentNotice] = useState(false);
 
   const homeHref = isTamil ? '/tamil' : '/';
   const categoryHref = isTamil
@@ -54,24 +41,6 @@ export function ArticleDetailView({ article }: { article: NewsArticle }) {
     }
   };
 
-  const handleCommentSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!commentName.trim() || !commentBody.trim()) return;
-    setComments((prev) => [
-      {
-        id: `${Date.now()}`,
-        name: commentName.trim(),
-        text: commentBody.trim(),
-        time: isTamil ? 'இப்போது' : 'Just now',
-      },
-      ...prev,
-    ]);
-    setCommentName('');
-    setCommentEmail('');
-    setCommentBody('');
-    setCommentNotice(true);
-    setTimeout(() => setCommentNotice(false), 3500);
-  };
 
   return (
     <article
@@ -386,77 +355,6 @@ export function ArticleDetailView({ article }: { article: NewsArticle }) {
               </div>
             </div>
 
-            {/* Comments */}
-            <div className="mt-10 pt-8 border-t border-border space-y-6">
-              <div className="flex items-center gap-2">
-                <MessageSquare className="h-5 w-5 text-pink-600 dark:text-pink-400" />
-                <h2 className="font-serif font-bold text-xl text-foreground">
-                  {isTamil
-                    ? `வாசகர் கருத்துகள் (${comments.length})`
-                    : `Comments (${comments.length})`}
-                </h2>
-              </div>
-
-              {comments.length > 0 && (
-                <div className="space-y-3">
-                  {comments.map((c) => (
-                    <div key={c.id} className="rounded-2xl border border-border bg-card p-4 space-y-1">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-foreground">{c.name}</span>
-                        <span className="text-muted-foreground">{c.time}</span>
-                      </div>
-                      <p className="text-sm text-foreground/90">{c.text}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <form
-                onSubmit={handleCommentSubmit}
-                className="rounded-2xl border border-border bg-card p-5 space-y-4"
-              >
-                <h3 className="font-semibold text-sm text-foreground">
-                  {isTamil ? 'உங்கள் கருத்தைப் பதிவிடவும்' : 'Leave a Comment'}
-                </h3>
-                {commentNotice && (
-                  <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-500">
-                    {isTamil ? 'உங்கள் கருத்து இணைக்கப்பட்டது!' : 'Comment posted!'}
-                  </div>
-                )}
-                <textarea
-                  rows={3}
-                  required
-                  value={commentBody}
-                  onChange={(e) => setCommentBody(e.target.value)}
-                  placeholder={isTamil ? 'உங்கள் கருத்தை இங்கே எழுதுங்கள்...' : 'Share your thoughts...'}
-                  className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground focus:border-pink-500 focus:outline-none"
-                />
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input
-                    type="text"
-                    required
-                    value={commentName}
-                    onChange={(e) => setCommentName(e.target.value)}
-                    placeholder={isTamil ? 'உங்கள் பெயர் *' : 'Your Name *'}
-                    className="rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground focus:border-pink-500 focus:outline-none"
-                  />
-                  <input
-                    type="email"
-                    required
-                    value={commentEmail}
-                    onChange={(e) => setCommentEmail(e.target.value)}
-                    placeholder={isTamil ? 'மின்னஞ்சல் (ரகசியம்) *' : 'Email Address (Private) *'}
-                    className="rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground focus:border-pink-500 focus:outline-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="rounded-xl bg-pink-600 hover:bg-pink-700 px-5 py-2.5 text-xs font-bold text-white transition-colors"
-                >
-                  {isTamil ? 'கருத்தைச் சமர்ப்பி' : 'Post Comment'}
-                </button>
-              </form>
-            </div>
           </div>
 
           {/* Right Sticky Sidebar */}
@@ -521,29 +419,6 @@ export function ArticleDetailView({ article }: { article: NewsArticle }) {
               </div>
             </div>
 
-            {/* Newsletter Promo Card */}
-            <div className="bg-gradient-to-br from-ink-900 to-ink-950 text-white rounded-xl p-5 border border-ink-800 space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-pink-400">
-                {isTamil ? 'காலை செய்தி மடல்' : 'DAILY BRIEFING'}
-              </div>
-              <h4 className="font-serif font-bold text-lg leading-snug">
-                {isTamil
-                  ? 'முக்கியச் செய்திகளைத் தினமும் காலையில் பெறுங்கள்'
-                  : 'Get Daily Top Stories Straight to Your Inbox'}
-              </h4>
-              <p className="text-xs text-slate-300">
-                {isTamil
-                  ? 'சினிமா, அரசியல், விளையாட்டு மற்றும் கேட்ஜெட்ஸ் செய்திகளின் தினசரி தொகுப்பு.'
-                  : 'Breaking coverage across Entertainment, Politics, Sports, Trending, and Gadgets.'}
-              </p>
-              <a
-                href="#newsletter-signup"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 px-4 py-2 text-xs font-bold text-white transition-colors"
-              >
-                <span>{isTamil ? 'இலவசமாக இணைய' : 'Subscribe Free'}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
           </aside>
         </div>
       </div>
