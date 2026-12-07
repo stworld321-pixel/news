@@ -221,45 +221,8 @@ async function fetchPage(url, cache) {
   return pending;
 }
 
-function ogImageFromPage(page) {
-  const head = page.html.slice(0, 200000);
-  const match =
-    head.match(/<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i) ||
-    head.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
-    head.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
-  if (!match) return null;
-  try {
-    const src = new URL(decodeXml(match[1]), page.finalUrl).toString();
-    return src.startsWith('https://') ? src : null;
-  } catch {
-    return null;
-  }
-}
-
-// Owner decision 2026-12-01: take each story's image from the source
-// publisher's own article, because a 12-entry local lookup table cannot show
-// the specific film or person a headline is about. These are the publisher's
-// copyrighted press photos and are shown with a visible credit.
-// shortcut: hotlinked, so the publisher can replace or block the image and
-// serves the bandwidth; move to a licensed wire service if that bites.
-export async function fetchOgImage(articleUrl, cache) {
-  const page = await fetchPage(articleUrl, cache);
-  return page ? ogImageFromPage(page) : null;
-}
-
 const sourceList = (item) =>
   (item.sources?.length ? item.sources : [{ url: item.articleUrl, source: item.source }]).filter((x) => x.url);
-
-export async function resolveCover(item, cache) {
-  for (const src of sourceList(item)) {
-    const og = await fetchOgImage(src.url, cache);
-    if (og) return { coverImage: og, coverCredit: src.source || null };
-  }
-  if (item.feedImage && item.feedImage.startsWith('https://')) {
-    return { coverImage: item.feedImage, coverCredit: item.source || null };
-  }
-  return null; // no accurate image available: caller skips the story
-}
 
 // Readable text from up to three different publishers covering the same story.
 // Writing from several independent reports is both better journalism and the
@@ -512,13 +475,11 @@ export async function buildArticleRecord(item, category, lang, takenSlugs, cache
     ? `${now.getHours() < 12 ? 'காலை' : now.getHours() < 17 ? 'மதியம்' : 'மாலை'} ${((now.getHours() + 11) % 12) + 1}:${String(now.getMinutes()).padStart(2, '0')}`
     : now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
-  // Cheapest checks first: a story with nothing to read or no image costs no Groq call.
+  // Cheapest checks first: a story with nothing to read costs no Groq call.
   const sources = await gatherSources(item, cache);
   if (sources.length < MIN_SOURCES || sources.reduce((n, x) => n + wordCount(x.text), 0) < 250) {
     return { skip: 'source' };
   }
-  const cover = await resolveCover(item, cache);
-  if (!cover) return { skip: 'image' };
   const result = await writeArticle(item, sources, lang);
   if (!result.draft) return { skip: 'draft', problems: result.problems };
   const written = result.draft;
@@ -527,9 +488,11 @@ export async function buildArticleRecord(item, category, lang, takenSlugs, cache
   const deskMeta = CATEGORY_META[desk];
   const sourceNames = sources.map((x) => x.name).join(', ');
 
+  const slug = slugify(item.title, `${lang}-${desk}`, takenSlugs);
+
   return {
     id: `${lang}-live-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    slug: slugify(item.title, `${lang}-${desk}`, takenSlugs),
+    slug,
     lang,
     title: item.title,
     // Only needed when the editorial headline would be truncated in a result.
@@ -545,9 +508,8 @@ export async function buildArticleRecord(item, category, lang, takenSlugs, cache
     displayDate,
     displayTime,
     readTimeMinutes: Math.max(2, Math.round(written.words / 200)),
-    coverImage: cover.coverImage,
+    coverImage: `/covers/${lang}/${slug}`,
     coverAlt: item.title,
-    coverCredit: cover.coverCredit,
     // Not a named reporter: a person's byline on machine-drafted text is false.
     authorId: 'editorial-desk',
     tags: Array.from(new Set([isTamil ? deskMeta.ta : deskMeta.en, ...written.tags])),
@@ -593,7 +555,7 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10, budge
   const deadline = Date.now() + budgetMs;
   const skipped = { image: 0, source: 0, draft: 0 };
   const draftProblems = []; // why drafts were rejected, so a skip is never a mystery
-  const cache = new Map(); // one fetch per publisher page, shared by cover and text
+  const cache = new Map(); // one fetch per publisher page
   const takenEnSlugs = new Set(existingEn.map((a) => a.slug));
   const takenTaSlugs = new Set(existingTa.map((a) => a.slug));
 

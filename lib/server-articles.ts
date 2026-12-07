@@ -29,6 +29,10 @@ export function getServerArticlesByLang(lang: EditionLang): NewsArticle[] {
   return merged
     .map((a) => ({
       ...a,
+      // A credit means the stored cover is another publisher's photo: use our card.
+      ...(a.coverCredit
+        ? { coverImage: `/covers/${a.lang}/${a.slug}`, coverCredit: undefined, coverAlt: a.title }
+        : {}),
       authorId: 'editorial-desk',
       readTimeMinutes: Math.max(1, Math.round(bodyWordCount(a) / 200)),
       // "Verified Report" was stamped on stories nobody verified.

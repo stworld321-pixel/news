@@ -350,91 +350,106 @@
     "views": "46.0K"
   },
   {
-    "id": "en-live-1796186652553-593p",
-    "slug": "what-s-up-december-2026-skywatching-tips",
-    "lang": "en",
-    "title": "What’s Up: December 2026 Skywatching Tips from NASA",
-    "excerpt": "NASA offers December 2026 skywatching tips in its latest What’s Up feature.",
+    "authorId": "editorial-desk",
     "category": "world",
     "categoryLabel": "World",
-    "kind": "news",
-    "isBreaking": true,
-    "isTrending": false,
-    "publishedAt": "2026-12-02T04:10:00.000Z",
-    "updatedAt": "2026-12-02T04:44:12.553Z",
+    "coverAlt": "December 2026 Night Sky Guide: Geminids, Supermoon and Key Dates",
+    "coverImage": "/covers/en/what-s-up-december-2026-skywatching-tips",
+    "directAnswer": "The main December 2026 sky events are the Geminid meteor shower, peaking overnight on 13-14 December, the solstice on 21-22 December and a supermoon on 23-24 December. The Geminids need no telescope: find a dark place and let your eyes adjust.",
     "displayDate": "Dec 2, 2026",
     "displayTime": "4:10 AM",
-    "readTimeMinutes": 5,
-    "coverImage": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRrfRNmCcamdfSWa_gFzX-odEG6ZWckD4ntgLYHTsGqzmaMkFODXLyAb6zBwrM",
-    "coverAlt": "What’s Up: December 2026 Skywatching Tips from NASA",
-    "coverCredit": "NASA Science (.gov)",
-    "authorId": "arjun-menon",
-    "tags": [
-      "World",
-      "NASA",
-      "skywatching",
-      "astronomy",
-      "December 2026",
-      "space tips"
-    ],
-    "directAnswer": "NASA’s December 2026 What’s Up column provides guidance for observing the night sky, highlighting key celestial events and practical advice for enthusiasts. Specific tips have not been confirmed beyond the headline.",
-    "keyTakeaways": [
-      "NASA released a December 2026 skywatching guide",
-      "The guide is part of the What’s Up series",
-      "Details of the tips are not provided in the snippet"
-    ],
     "entities": [
       {
         "label": "Section",
-        "value": "Trending"
+        "value": "World"
       },
       {
-        "label": "Source",
-        "value": "NASA Science (.gov)"
-      },
-      {
-        "label": "Published",
-        "value": "Dec 2, 2026"
-      },
-      {
-        "label": "Status",
-        "value": "Verified Report"
+        "label": "Updated",
+        "value": "Dec 7, 2026"
       }
     ],
-    "sections": [
-      {
-        "heading": "Overview of the December Skywatching Guide",
-        "paragraphs": [
-          "NASA’s Science website introduced a new What’s Up entry titled “December 2026 Skywatching Tips from NASA.”",
-          "The article is intended to help the public identify notable astronomical events during the month."
-        ]
-      },
-      {
-        "heading": "Potential Content of the Guide",
-        "paragraphs": [
-          "While the exact recommendations are not disclosed, typical NASA skywatching tips include viewing planets, meteor showers, and lunar phases.",
-          "Readers can expect practical advice on timing, equipment, and viewing conditions, though specifics have not been confirmed."
-        ]
-      },
-      {
-        "heading": "How to Access the Information",
-        "paragraphs": [
-          "The guide is published on the NASA Science (.gov) portal and can be accessed online.",
-          "Further details will become available once the full article is released."
-        ]
-      }
-    ],
+    "excerpt": "The Geminid meteors peak on 13-14 December and a supermoon follows on 23-24 December. Here are the dates, India times and viewing tips.",
     "faqs": [
       {
-        "question": "What is the purpose of NASA’s What’s Up series?",
-        "answer": "What’s Up is a NASA Science feature that provides regular updates and tips for observing astronomical phenomena."
+        "answer": "NASA gives the peak as the night of 13-14 December. In some time zones it may fall on 14-15 December.",
+        "question": "When do the Geminids peak in 2026?"
       },
       {
-        "question": "When will the full December 2026 skywatching tips be available?",
-        "answer": "The complete guide is expected to be published on NASA’s website, but the exact release time has not been confirmed."
+        "answer": "No. Use your eyes, choose a dark place with a wide view and allow about half an hour to adjust.",
+        "question": "Do I need a telescope to see the Geminids?"
+      },
+      {
+        "answer": "The Moon is full at 6:58 am Indian time on 24 December, so look on the evening of 23 December.",
+        "question": "When is the December 2026 supermoon in India?"
       }
     ],
-    "views": "58.0K"
+    "id": "en-live-1796186652553-593p",
+    "isBreaking": false,
+    "isTrending": false,
+    "keyTakeaways": [
+      "The Geminid meteor shower peaks overnight on 13-14 December, with the crescent Moon setting early.",
+      "Under ideal conditions the Geminids can produce around 150 meteors an hour, according to timeanddate.",
+      "The December solstice is at 20:50 UTC on 21 December, which is 2:20 am on 22 December in India.",
+      "The full Moon, a supermoon, is at 01:28 UTC on 24 December, or 6:58 am in India."
+    ],
+    "kind": "news",
+    "lang": "en",
+    "publishedAt": "2026-12-02T04:10:00.000Z",
+    "readTimeMinutes": 5,
+    "sections": [
+      {
+        "heading": "Geminids: the night to circle",
+        "paragraphs": [
+          "If you watch only one thing this month, make it the Geminids. NASA puts the peak overnight on 13-14 December, and timeanddate notes that in some time zones it may fall on the night of 14-15 December. The shower can be seen from both the Northern and Southern Hemispheres.",
+          "Conditions look favourable this year. NASA says the crescent Moon sets early on the peak night, which leaves the sky dark for the fainter streaks. Timeanddate estimates that around 150 meteors an hour are possible, but that figure assumes ideal conditions: a clear, dark sky with a wide view. From a city balcony you should expect to see far fewer.",
+          "Most meteor showers come from the dust of comets. The Geminids are unusual because their source is an asteroid, 3200 Phaethon, which circles the Sun about once every 1.4 years."
+        ]
+      },
+      {
+        "heading": "How to watch the meteors",
+        "paragraphs": [
+          "The meteors appear to stream from the constellation Gemini, near the bright star Pollux. NASA's chart shows that region in the east at around 11:30 pm on 13 December. You do not have to stare at Gemini itself, since meteors can cross any part of the sky.",
+          "Get as far from street lights as you safely can, and give your eyes about half an hour to adapt to the dark. Looking at a phone screen undoes that adjustment, so keep it in your pocket. No telescope or binoculars are needed; they narrow your view and make meteors easier to miss. Check the weather forecast before you travel, because cloud will hide the show."
+        ]
+      },
+      {
+        "heading": "Solstice, Ursids and a supermoon",
+        "paragraphs": [
+          "The December solstice arrives at 20:50 UTC on 21 December, according to timeanddate. In Indian Standard Time that is 2:20 am on 22 December. For people north of the equator, including all of India, it marks the shortest day and longest night of the year. South of the equator the opposite is true.",
+          "A quieter meteor shower, the Ursids, follows on 22-23 December. Timeanddate expects no more than about 10 meteors an hour even in good conditions, and the nearly full Moon will be in the sky.",
+          "The full Moon comes at 01:28 UTC on 24 December, or 6:58 am in India, so the evening of 23 December is a good time to look. It counts as a supermoon, meaning a full Moon that happens when the Moon is near the closest point of its orbit. NASA advises looking east around sunset to catch it rising, and says the difference in size is subtle."
+        ]
+      },
+      {
+        "heading": "Planets and the Winter Triangle",
+        "paragraphs": [
+          "The Moon makes a useful pointer to the planets. Timeanddate lists a close approach with Saturn on the evenings of 17 or 18 December, and later approaches to Jupiter and then Mars around 27-28 December. Exact timing and spacing depend on where you are. Venus appears in the morning sky this month.",
+          "On any clear evening you can also trace the Winter Triangle. Start at the three stars of Orion's Belt and follow their line down to Sirius, the brightest star in the night sky. Then find reddish Betelgeuse at Orion's shoulder, and Procyon to complete the shape. Sirius often appears to twinkle strongly, an effect of Earth's atmosphere.",
+          "Earlier in the month, on 3 December, NASA's Europa Clipper spacecraft flew past Earth to use the planet's gravity for extra speed. It is due to reach the Jupiter system in 2030."
+        ]
+      }
+    ],
+    "seoTitle": "December 2026 Night Sky: Geminids and Supermoon Dates",
+    "slug": "what-s-up-december-2026-skywatching-tips",
+    "sources": [
+      {
+        "name": "NASA Science: What's Up, December 2026",
+        "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/"
+      },
+      {
+        "name": "timeanddate: Skywatching in December 2026",
+        "url": "https://www.timeanddate.com/news/astronomy/night-sky-december-2026"
+      }
+    ],
+    "tags": [
+      "Geminids",
+      "Supermoon",
+      "NASA",
+      "Winter solstice",
+      "Skywatching"
+    ],
+    "title": "December 2026 Night Sky Guide: Geminids, Supermoon and Key Dates",
+    "updatedAt": "2026-12-07T06:30:00.000Z"
   },
   {
     "id": "en-live-1796132029592-7kp8",
@@ -673,92 +688,111 @@
     "views": "54.0K"
   },
   {
-    "id": "en-live-1796132034792-lupe",
-    "slug": "india-squad-announcement-sri-lanka-odis",
-    "lang": "en",
-    "title": "India Squad Announcement For Sri Lanka ODIs & T20Is Live Updates: Rohit & Bumrah To Play ODIs, No Bhuvneshw",
-    "seoTitle": "India Squad Announcement For Sri Lanka ODIs & T20Is Live",
-    "excerpt": "Rohit Sharma and Jasprit Bumrah are named in India's ODI squad for the Sri Lanka series, while Bhuvneshwar Kumar is omitted.",
+    "authorId": "editorial-desk",
     "category": "sports",
     "categoryLabel": "Sports",
-    "kind": "news",
-    "isBreaking": true,
-    "isTrending": false,
-    "publishedAt": "2026-12-01T12:40:00.000Z",
-    "updatedAt": "2026-12-01T13:33:54.793Z",
+    "coverAlt": "India Squads for Sri Lanka Series: Gill Leads ODIs, Iyer Captains T20Is",
+    "coverImage": "/covers/en/india-squad-announcement-sri-lanka-odis",
+    "directAnswer": "India named separate 15-man squads on 4 December 2026 for the home series against Sri Lanka. Shubman Gill captains the three ODIs and Shreyas Iyer the three T20Is. Jasprit Bumrah and Ravindra Jadeja are back in the ODI squad. The series runs from 13 to 27 December.",
     "displayDate": "Dec 1, 2026",
     "displayTime": "12:40 PM",
-    "readTimeMinutes": 5,
-    "coverImage": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRi9FuvXCdblDRn5RaFns_9cnD1bw_lIz2OXzSrHbSPZdi5C8YIu89aQHvI8JI",
-    "coverAlt": "India Squad Announcement For Sri Lanka ODIs & T20Is Live Updates: Rohit & Bumrah To Play ODIs, No Bhuvneshw",
-    "coverCredit": "News18",
-    "authorId": "rohan-kapoor",
-    "tags": [
-      "Sports",
-      "India cricket",
-      "Sri Lanka tour",
-      "ODI squad",
-      "Rohit Sharma",
-      "Jasprit Bumrah"
-    ],
-    "directAnswer": "India has announced its squad for the upcoming ODIs and T20Is against Sri Lanka. Rohit Sharma and Jasprit Bumrah are confirmed for the ODI matches, and Bhuvneshwar Kumar is not included in the list. No further details have been confirmed.",
-    "keyTakeaways": [
-      "Rohit Sharma selected for ODIs",
-      "Jasprit Bumrah selected for ODIs",
-      "Bhuvneshwar Kumar omitted from squad"
-    ],
     "entities": [
       {
         "label": "Section",
-        "value": "Trending"
+        "value": "Sports"
       },
       {
-        "label": "Source",
-        "value": "News18"
-      },
-      {
-        "label": "Published",
-        "value": "Dec 1, 2026"
-      },
-      {
-        "label": "Status",
-        "value": "Verified Report"
+        "label": "Updated",
+        "value": "Dec 7, 2026"
       }
     ],
-    "sections": [
-      {
-        "heading": "Squad Highlights",
-        "paragraphs": [
-          "The latest India squad for the Sri Lanka tour includes senior players Rohit Sharma and fast bowler Jasprit Bumrah for the One Day International fixtures. Their inclusion underscores the team's strategy for the series.",
-          "The announcement confirms that Bhuvneshwar Kumar is not part of the ODI contingent, though his status for the T20I leg remains unconfirmed."
-        ]
-      },
-      {
-        "heading": "Implications for the Team",
-        "paragraphs": [
-          "Rohit Sharma's presence adds experience to the batting order, while Bumrah's pace offers a key weapon in the bowling attack. Their roles are expected to shape India's approach in the limited‑overs games.",
-          "The absence of Bhuvneshwar Kumar may affect the team's swing bowling options, prompting adjustments in the bowling lineup. Further selections for the T20I series have not been detailed."
-        ]
-      },
-      {
-        "heading": "Next Steps",
-        "paragraphs": [
-          "Fans and analysts will watch how the confirmed players perform once the series begins in Sri Lanka. The team will likely fine‑tune its combinations ahead of the first ODI.",
-          "Additional updates may follow regarding the T20I squad and any injury replacements, but no further information has been released at this time."
-        ]
-      }
-    ],
+    "excerpt": "Shubman Gill leads the ODI side and Shreyas Iyer the T20I side. Bumrah and Jadeja return for the ODIs, which start on 13 December.",
     "faqs": [
       {
-        "question": "Who are the confirmed players for India's ODI squad against Sri Lanka?",
-        "answer": "Rohit Sharma and Jasprit Bumrah have been confirmed in the ODI squad."
+        "answer": "Shubman Gill leads the ODI side and Shreyas Iyer leads the T20I side.",
+        "question": "Who is India's captain against Sri Lanka in December 2026?"
       },
       {
-        "question": "Is Bhuvneshwar Kumar part of the announced squad?",
-        "answer": "No, Bhuvneshwar Kumar is not included in the announced squad."
+        "answer": "He is named in the ODI squad but not in the T20I squad.",
+        "question": "Is Jasprit Bumrah playing against Sri Lanka?"
+      },
+      {
+        "answer": "The first ODI is on 13 December 2026 in Visakhapatnam, starting at 2 pm.",
+        "question": "When does the India vs Sri Lanka series start?"
       }
     ],
-    "views": "57.0K"
+    "id": "en-live-1796132034792-lupe",
+    "isBreaking": false,
+    "isTrending": false,
+    "keyTakeaways": [
+      "Shubman Gill leads the ODI squad with KL Rahul as vice-captain.",
+      "Shreyas Iyer captains the T20I squad, with Tilak Varma listed as vice-captain.",
+      "Jasprit Bumrah returns to the ODI side after being rested for the New Zealand tour.",
+      "The first ODI is in Visakhapatnam on 13 December and the last T20I is in Pune on 27 December."
+    ],
+    "kind": "news",
+    "lang": "en",
+    "publishedAt": "2026-12-01T12:40:00.000Z",
+    "readTimeMinutes": 5,
+    "sections": [
+      {
+        "heading": "ODI squad: Bumrah and Jadeja return",
+        "paragraphs": [
+          "India's selectors have named a familiar core for the three one-day internationals. Gill is captain and Rahul his deputy. Rohit Sharma and Virat Kohli are both included, as is Iyer, who takes charge of the T20I side later in the month.",
+          "The ODI squad: Shubman Gill (captain), Rohit Sharma, Virat Kohli, Shreyas Iyer, KL Rahul (vice-captain, wicketkeeper), Ishan Kishan (wicketkeeper), Ruturaj Gaikwad, Washington Sundar, Ravindra Jadeja, Nitish Kumar Reddy, Kuldeep Yadav, Jasprit Bumrah, Arshdeep Singh, Gurnoor Brar and Mohammed Siraj.",
+          "Bumrah's return is the main change in the pace attack. According to the ICC's report, he was rested for the tour of New Zealand and his workload is being managed with the World Test Championship in mind. Jadeja is also back. Axar Patel is the notable absentee from the ODI group, and the ICC report gives no reason; he does appear in the T20I squad."
+        ]
+      },
+      {
+        "heading": "T20I squad: a different group under Iyer",
+        "paragraphs": [
+          "The twenty-over squad has a noticeably different shape. Iyer is captain, and The Week lists Tilak Varma as vice-captain. Rohit, Kohli, Gill, Bumrah and Jadeja are not part of it.",
+          "The T20I squad: Shreyas Iyer (captain), Tilak Varma (vice-captain), Abhishek Sharma, Vaibhav Sooryavanshi, Axar Patel, Shahbaz Ahmed, Naman Dhir, Shivam Dube, Ishan Kishan (wicketkeeper), Prabhsimran Singh (wicketkeeper), Varun Chakaravarthy, Arshdeep Singh, Prince Yadav, Mohammed Siraj and Gurnoor Brar.",
+          "Sanju Samson has been left out. No reason for the decision is given in the reports used here. Shahbaz Ahmed and Prabhsimran Singh earn places, and Siraj is back in the format: the ICC notes that his previous T20I was India's opening match against the United States at the T20 World Cup in February 2026.",
+          "Four players are named in both squads besides Iyer: Kishan, Arshdeep, Siraj and Brar. They could therefore be involved across all six matches, depending on selection."
+        ]
+      },
+      {
+        "heading": "Match schedule and start times",
+        "paragraphs": [
+          "The one-day matches come first, all starting at 2 pm: the first ODI in Visakhapatnam on Sunday 13 December, the second in Bengaluru on Wednesday 16 December, and the third in Ahmedabad on Saturday 19 December.",
+          "The T20 internationals follow, all with 7 pm starts: Rajkot on Tuesday 22 December, Cuttack on Thursday 24 December and Pune on Sunday 27 December.",
+          "The opening ODI was originally allotted to the Arun Jaitley Stadium in New Delhi. It was moved to Visakhapatnam because of possible weather disruption and renovation work, according to the series record on Wikipedia, which cites the BCCI. Sri Lanka's white-ball sides are captained by Kusal Mendis."
+        ]
+      },
+      {
+        "heading": "What to watch",
+        "paragraphs": [
+          "The ODIs bring India's senior batters together with Bumrah, so the first match should show how the management balances experience against workload. The T20Is give a newer group a run under Iyer, with Sooryavanshi keeping his place.",
+          "Squads can change before a series through injury or release, so check the BCCI's latest update before match day."
+        ]
+      }
+    ],
+    "seoTitle": "India vs Sri Lanka 2026: ODI and T20I Squads, Schedule",
+    "slug": "india-squad-announcement-sri-lanka-odis",
+    "sources": [
+      {
+        "name": "ICC",
+        "url": "https://www.icc-cricket.com/news/india-announce-white-ball-squads-for-sri-lanka-series"
+      },
+      {
+        "name": "The Week",
+        "url": "https://www.theweek.in/news/sports/2026/12/04/india-squad-for-sri-lanka-series-out-shubman-gill-to-lead-odis-shreyas-iyer-to-captain-t20is.html"
+      },
+      {
+        "name": "Wikipedia: Sri Lanka tour of India 2026-27",
+        "url": "https://en.wikipedia.org/wiki/Sri_Lankan_cricket_team_in_India_in_2026%E2%80%9327"
+      }
+    ],
+    "tags": [
+      "India cricket",
+      "Sri Lanka",
+      "Shubman Gill",
+      "Shreyas Iyer",
+      "Jasprit Bumrah"
+    ],
+    "title": "India Squads for Sri Lanka Series: Gill Leads ODIs, Iyer Captains T20Is",
+    "updatedAt": "2026-12-07T06:30:00.000Z"
   },
   {
     "id": "en-live-1796132036310-g8ub",
