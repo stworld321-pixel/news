@@ -1,7 +1,7 @@
 // node --test scripts/daily-news-research.test.mjs
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { trimTitle } from './daily-news-research.mjs';
+import { trimTitle, parseFactCheck } from './daily-news-research.mjs';
 
 test('trimTitle: unchanged when short, word-boundary cut with clean tail when long', () => {
   assert.equal(trimTitle('Short headline'), 'Short headline');
@@ -12,4 +12,11 @@ test('trimTitle: unchanged when short, word-boundary cut with clean tail when lo
   assert.ok(long[out.length] === ' ' || long[out.length] === undefined, 'must not end mid-word');
   assert.ok(!/[\s:,;|&-]$/.test(out), `dirty tail: "${out}"`);
   assert.ok(trimTitle('x'.repeat(80)).length <= 60, 'no spaces at all still capped');
+});
+
+test('parseFactCheck: only a real problems list counts; anything else is unchecked', () => {
+  assert.deepEqual(parseFactCheck('{"problems": []}'), []);
+  assert.deepEqual(parseFactCheck('{"problems": ["x - not in source"]}'), ['x - not in source']);
+  assert.equal(parseFactCheck('{}'), null);
+  assert.equal(parseFactCheck('not json'), null);
 });

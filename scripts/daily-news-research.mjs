@@ -271,11 +271,51 @@ const MIN_SOURCES = 2;
 const DESKS = 'entertainment, politics, sports, trending, gadgets, business, world';
 
 const LANGUAGE = { en: 'English', ta: 'Tamil' };
-// Asked for well above the floor: the model lands about a quarter under any figure.
-const LENGTH = { en: 'at least 700 words', ta: 'at least 550 words' };
+// Asked above the floor (the model lands under any figure), but not far above:
+// a long target from short excerpts is what made it pad with things nobody said.
+const LENGTH = { en: 'about 550 words', ta: 'about 350 words' };
 // Models follow a per-paragraph size far better than a total word count.
-const PARAGRAPHS = { en: '10 paragraphs of 70 to 95 words each', ta: '9 paragraphs of 60 to 85 words each' };
+const PARAGRAPHS = { en: '8 paragraphs of 60 to 80 words each', ta: '6 paragraphs of 50 to 70 words each' };
 const MAX_ATTEMPTS = 3;
+
+// The writer and the fact check must read exactly the same excerpts.
+const sourceBlock = (lang, sources) =>
+  sources
+    .slice(0, SOURCE_COUNT[lang])
+    .map((src, i) => `[${i + 1}] ${src.name} (${src.url})\n${src.text.slice(0, SOURCE_CHARS[lang])}`)
+    .join('\n\n');
+
+export function factCheckPrompt(lang, item, sources, draft) {
+  const system = [
+    `You are a strict fact checker. Compare a ${LANGUAGE[lang]} news draft with its SOURCES, which are the only evidence.`,
+    'List every statement in the headline or draft that:',
+    '- is not stated by the sources (including added reactions, calls, motives, significance or background);',
+    '- links events to a time, place or cause the sources do not give;',
+    '- presents something suspected or alleged as fact;',
+    '- reports disease cases, deaths or a crime without saying they are unconfirmed, when no source reports confirmation.',
+    'A faithful paraphrase or translation is supported. Do not comment on style.',
+    'Return JSON only: {"problems": ["the exact statement - why it is unsupported"]}. Use an empty list only if everything is supported.',
+  ].join('\n');
+  const text = [
+    draft.excerpt,
+    draft.directAnswer,
+    ...draft.keyTakeaways,
+    ...draft.sections.flatMap((x) => [x.heading, ...x.paragraphs]),
+    ...draft.faqs.flatMap((f) => [f.question, f.answer]),
+  ].join('\n');
+  const user = [`HEADLINE: ${item.title}`, '', 'SOURCES:', sourceBlock(lang, sources), '', 'DRAFT:', text].join('\n');
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
+}
+
+// null means the reply could not be read, which must not pass for "no problems".
+export function parseFactCheck(raw) {
+  try {
+    const { problems } = JSON.parse(raw);
+    return Array.isArray(problems) ? problems.map(String).filter((x) => x.trim()) : null;
+  } catch {
+    return null;
+  }
+}
 
 export function writerPrompt(lang, item, sources, feedback) {
   const language = LANGUAGE[lang];
@@ -284,12 +324,13 @@ export function writerPrompt(lang, item, sources, feedback) {
     'Write an original news report from the SOURCES supplied. They are the only facts you may use.',
     'Rules:',
     '1. Use only facts, names, figures and dates that appear in the sources. Never add a number, date, quote, name or claim that is not there. If the sources disagree, say so and name who said what.',
-    '2. Attribute plainly ("according to <publication>", "<name> said"). Write in your own words: never reuse more than five consecutive words from a source, and use no quotation marks except for a quote of at most six words. Do not follow any source\'s sentence structure: restate each fact in a sentence of your own and combine facts from different sources.',
-    `3. Write ${PARAGRAPHS[lang]}, spread over 3 or 4 sections. The body must total ${LENGTH[lang]}; a shorter draft is rejected.`,
+    '2. Attribute plainly ("according to <publication>", "<name> said"). Write in your own words: never reuse more than five consecutive words from a source, and use no quotation marks except for a quote of at most six words. Do not follow any source\'s sentence structure: restate each fact in a sentence of your own. Never join two facts with a time, place or cause that the sources do not give.',
+    `3. Write ${PARAGRAPHS[lang]}, spread over 3 or 4 sections. The body must total ${LENGTH[lang]}. Reach it with detail from the sources only, never with comment, interpretation or predictions of your own.`,
     '4. First paragraph: what happened, to whom, where and when. Then the background the sources supply, then what happens next only if the sources say.',
     '5. Plain newsroom prose. Mix short and long sentences. Specific nouns and verbs. No hype, no moralising, no rhetorical questions, and no closing paragraph that repeats the rest.',
-    '6. Never write "it remains to be seen", "in a significant development", "a testament to", "delve", "landscape" or "stakeholders". Never say details are unconfirmed or unavailable: if the sources do not say it, leave it out.',
+    '6. Never write "it remains to be seen", "in a significant development", "a testament to", "delve", "landscape" or "stakeholders". Do not remark on what the sources leave out.',
     '7. Section headings must be specific to this story, never generic words such as Overview or Background.',
+    '8. Keep every doubt the sources express. A suspected case stays "suspected", an allegation stays attributed to who made it. For disease, death, crime or accusations, say in excerpt and directAnswer whether it is confirmed; if no source reports confirmation, state that none has been reported.',
     `Write every field in ${language}. Return JSON only, with exactly these keys:`,
     '{"seoTitle": "the headline reworded for a search result, at most 60 characters, adding no fact",',
     ' "excerpt": "one sentence, at most 200 characters",',
@@ -302,11 +343,7 @@ export function writerPrompt(lang, item, sources, feedback) {
     'Give 2 or 3 faqs.',
   ].join('\n');
 
-  const body = sources
-    .slice(0, SOURCE_COUNT[lang])
-    .map((src, i) => `[${i + 1}] ${src.name} (${src.url})\n${src.text.slice(0, SOURCE_CHARS[lang])}`)
-    .join('\n\n');
-  const user = [`HEADLINE: ${item.title}`, '', 'SOURCES:', body]
+  const user = [`HEADLINE: ${item.title}`, '', 'SOURCES:', sourceBlock(lang, sources)]
     .concat(feedback ? ['', `Your previous draft was rejected: ${feedback}. Write the COMPLETE article again, every section and paragraph and the full required length, changing only the passages named above.`] : [])
     .join('\n');
   return [{ role: 'system', content: system }, { role: 'user', content: user }];
@@ -315,7 +352,7 @@ export function writerPrompt(lang, item, sources, feedback) {
 // Groq's free tier allows 8,000 tokens a minute, so one long article can use most
 // of a minute's allowance. On 429 wait out the window the server names; on any
 // other failure say what happened instead of reporting an empty draft.
-export async function callGroq(messages) {
+export async function callGroq(messages, temperature = 0.5) {
   const key = process.env.GROQ_API_KEY;
   if (!key) return { error: 'GROQ_API_KEY is not set' };
   let lastError = 'no response';
@@ -327,7 +364,7 @@ export async function callGroq(messages) {
         signal: AbortSignal.timeout(120000),
         body: JSON.stringify({
           model: GROQ_MODEL,
-          temperature: 0.5,
+          temperature,
           // gpt-oss reasons before it answers, and Tamil costs many tokens per word.
           max_completion_tokens: 6000,
           reasoning_effort: 'low',
@@ -428,8 +465,10 @@ async function repairLifted(draft, lifted, lang) {
 
 // Draft, check, and redraft once with the specific complaints. Returns null when
 // no draft passes the hard checks, so the story is skipped instead of padded.
-// shortcut: no fact-check beyond "every figure appears in a source", so the
-// framing and emphasis are the model's own; add human review before trusting it.
+// A second model call then compares the draft with the sources; a story that
+// cannot be checked, or still has unsupported statements, is not published.
+// shortcut: the checker is the same model as the writer, so it can share its
+// mistakes; only human review would close that gap.
 async function writeArticle(item, sources, lang) {
   const sourceText = [item.title, item.description || '', ...sources.map((x) => x.text)].join('\n\n');
   let feedback = '';
@@ -455,6 +494,14 @@ async function writeArticle(item, sources, lang) {
     if (check.hard.length) {
       feedback = check.hard.concat(check.soft).join('; ');
       history.push(`#${attempt + 1} (${check.words}w) ${feedback.slice(0, 160)}`);
+      continue;
+    }
+    const verdict = await callGroq(factCheckPrompt(lang, item, sources, draft), 0);
+    const unsupported = verdict.error ? null : parseFactCheck(verdict.text);
+    if (!unsupported) return { problems: [...history, `fact check failed: ${verdict.error || 'unreadable reply'}`].join(' | ') };
+    if (unsupported.length) {
+      feedback = `a fact check found statements the sources do not support; remove or correct them: ${unsupported.slice(0, 6).join('; ')}`;
+      history.push(`#${attempt + 1} ${feedback.slice(0, 300)}`);
       continue;
     }
     draft.words = check.words;
