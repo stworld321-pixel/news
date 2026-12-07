@@ -80,7 +80,7 @@ test('validateDraft separates blocking problems from style notes', () => {
   assert.deepEqual(ok.hard, []);
 
   const short = validateDraft({ lang: 'en', bodyText: 'Too short a body.', sourceText: SOURCE });
-  assert.match(short.hard[0], /at least 400/);
+  assert.match(short.hard[0], /at least 300/);
 
   const copied = validateDraft({ lang: 'en', bodyText: (SOURCE + ' ').repeat(15), sourceText: SOURCE });
   assert.ok(copied.hard.some((p) => /word for word|repeats runs/.test(p)));

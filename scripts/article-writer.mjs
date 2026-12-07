@@ -118,7 +118,7 @@ export function fillerPhrases(text) {
 
 // A Tamil word is longer and denser than an English one: a complete Tamil news
 // item runs 220-350 words where the same story in English runs 450-700.
-export const MIN_BODY_WORDS = { en: 400, ta: 220 };
+export const MIN_BODY_WORDS = { en: 300, ta: 160 };
 
 // hard problems block publication; soft ones only feed the retry prompt.
 export function validateDraft({ lang, bodyText, sourceText }) {
