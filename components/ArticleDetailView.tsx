@@ -19,6 +19,7 @@ import { useNewsroom } from './NewsroomProvider';
 
 export function ArticleDetailView({ article }: { article: NewsArticle }) {
   const isTamil = article.lang === 'ta';
+  const ownCard = article.coverImage.startsWith('/covers/');
   const author = getAuthor(article.authorId);
   const { isSaved, toggleSaveArticle, getEditionArticles } = useNewsroom();
   const related = getRelatedArticles(article, 3, getEditionArticles(article.lang));
@@ -171,12 +172,13 @@ export function ArticleDetailView({ article }: { article: NewsArticle }) {
         </header>
 
         {/* Hero Cover */}
-        <div className="relative aspect-[21/9] w-full max-w-5xl rounded-2xl overflow-hidden bg-muted my-8 shadow-xl border border-border group">
+        <div className={`relative ${ownCard ? 'aspect-video' : 'aspect-[21/9]'} w-full max-w-5xl rounded-2xl overflow-hidden bg-muted my-8 shadow-xl border border-border group`}>
           <img
             src={article.coverImage}
             alt={article.coverAlt}
             className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
           />
+          {ownCard ? null : (<>
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
           {article.coverCredit ? (
             <span className="absolute top-3 right-3 rounded bg-black/65 px-2 py-1 text-[10px] font-medium text-white/90">
@@ -191,6 +193,7 @@ export function ArticleDetailView({ article }: { article: NewsArticle }) {
               {article.title}
             </p>
           </div>
+          </>)}
         </div>
 
         {/* Main 2-Column Article Body & Sidebar */}
