@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 export const metadata: Metadata = {
   title: 'About Media For News & Editorial Policy',
   description:
-    'Learn about the Media For News masthead, fact-checking workflow, E-E-A-T standards, and separated English & Tamil journalism desks.',
+    'How Media For News compiles, drafts and corrects its English and Tamil news stories, including our use of AI.',
   alternates: { canonical: `${SITE_CONFIG.url}/about` },
 };
 
@@ -32,12 +32,13 @@ export default function AboutPage() {
 
         <section id="ethics" className="space-y-3">
           <h2 className="font-serif font-bold text-2xl text-foreground">
-            Editorial Standards & Fact-Checking
+            How Our Stories Are Made
           </h2>
           <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
-            Every story published on Media For News passes a two-step primary-source verification
-            review before publication. We maintain clear datelines, transparent author bylines,
-            and concise summaries so readers get accurate facts fast.
+            Our stories are compiled from reporting by other publications and drafted with AI
+            assistance. Automated checks reject drafts that are too short, copy source wording or use
+            figures the sources do not contain. These checks are not a human fact-check. Where a story
+            lists its sources, please read them for the original reporting.
           </p>
         </section>
 
@@ -46,13 +47,13 @@ export default function AboutPage() {
             Corrections & Bilingual Publishing
           </h2>
           <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
-            Our English and Tamil newsrooms operate as dedicated editions tailored to their readers.
-            When facts evolve, we update timestamps and document material corrections inline.
+            We publish separate English and Tamil editions. When we correct a story, we update its
+            timestamp.
           </p>
         </section>
 
         <section className="space-y-4">
-          <h2 className="font-serif font-bold text-2xl text-foreground">Meet the Editorial Desk</h2>
+          <h2 className="font-serif font-bold text-2xl text-foreground">Who Publishes This</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {Object.values(AUTHORS).map((author) => (
               <div

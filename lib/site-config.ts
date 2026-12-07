@@ -59,7 +59,7 @@ export const CATEGORIES: CategoryMeta[] = [
     nameEn: 'Gadgets',
     nameTa: 'கேட்ஜெட்ஸ் & டெக்',
     descriptionEn:
-      'Smartphone launches, AI hardware, chipsets, laptops, EV tech, wearable reviews, and hands-on lab benchmarks.',
+      'Smartphone launches, AI hardware, chipsets, laptops, EV tech, and wearables.',
     descriptionTa:
       'புதிய ஸ்மார்ட்போன் அறிமுகங்கள், ஏஐ தொழில்நுட்பம், லேப்டாப் மற்றும் கேட்ஜெட்ஸ் விமர்சனங்கள்.',
     colorClass: 'bg-sky-600 text-white',

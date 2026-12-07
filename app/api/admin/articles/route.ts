@@ -77,7 +77,7 @@ export async function POST(request: Request) {
       readTimeMinutes: Number(body.readTimeMinutes) || 5,
       coverImage: body.coverImage?.trim() || '/images/news/ai-datacenter-grid.jpg',
       coverAlt: body.coverAlt?.trim() || body.title.trim(),
-      authorId: body.authorId || (lang === 'ta' ? 'karthik-sundaram' : 'arjun-menon'),
+      authorId: body.authorId || 'editorial-desk',
       tags: Array.isArray(body.tags) && body.tags.length > 0 ? body.tags : [body.category],
       directAnswer: body.directAnswer?.trim() || body.excerpt?.trim() || body.title.trim(),
       keyTakeaways: Array.isArray(body.keyTakeaways) ? body.keyTakeaways.filter(Boolean) : [],
@@ -87,7 +87,6 @@ export async function POST(request: Request) {
           ? body.sections
           : [{ heading: lang === 'ta' ? 'முழுச் செய்தி' : 'Full Story', paragraphs: [body.excerpt || body.title] }],
       faqs: Array.isArray(body.faqs) ? body.faqs.filter((f) => f.question && f.answer) : [],
-      views: body.views || '1.2K',
     };
 
     const saved = upsertLiveArticle(article);

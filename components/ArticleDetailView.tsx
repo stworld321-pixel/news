@@ -7,7 +7,6 @@ import {
   ChevronRight,
   Clock,
   Copy,
-  Eye,
   Globe,
   HelpCircle,
   MessageSquare,
@@ -144,9 +143,6 @@ export function ArticleDetailView({ article }: { article: NewsArticle }) {
                   <span className="text-sm font-bold text-foreground">
                     {isTamil ? author.nameTa : author.name}
                   </span>
-                  <span className="rounded bg-pink-500/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-pink-600 dark:text-pink-400">
-                    {isTamil ? 'செய்தியாளர்' : 'Staff'}
-                  </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mt-0.5">
                   <time dateTime={article.publishedAt}>
@@ -156,11 +152,6 @@ export function ArticleDetailView({ article }: { article: NewsArticle }) {
                   <span className="inline-flex items-center gap-1">
                     <Clock className="h-3 w-3" />
                     {article.readTimeMinutes} {isTamil ? 'நிமிட வாசிப்பு' : 'min read'}
-                  </span>
-                  <span>•</span>
-                  <span className="inline-flex items-center gap-1">
-                    <Eye className="h-3 w-3" />
-                    {article.views}
                   </span>
                 </div>
               </div>

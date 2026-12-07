@@ -24,7 +24,7 @@ export default function EnglishNewsIndexPage() {
       lang="en"
       badge="ENGLISH NEWS WIRE"
       title="Latest Breaking Dispatches"
-      subtitle="Verified, fast-loading English reporting across Entertainment, Politics, Sports, Trending, Gadgets, Business, and World affairs."
+      subtitle="English reporting across Entertainment, Politics, Sports, Trending, Gadgets, Business, and World affairs."
       onlyKind="news"
     />
   );

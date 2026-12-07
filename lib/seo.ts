@@ -19,11 +19,6 @@ export function buildOrganizationAndWebsiteJsonLd() {
           width: 512,
           height: 512,
         },
-        sameAs: [
-          'https://twitter.com/mediafornews',
-          'https://www.linkedin.com/company/mediafornews',
-          'https://github.com/mediafornews',
-        ],
         publishingPrinciples: `${SITE_CONFIG.url}/about`,
         correctionsPolicy: `${SITE_CONFIG.url}/about#corrections`,
         ethicsPolicy: `${SITE_CONFIG.url}/about#ethics`,
@@ -76,9 +71,8 @@ export function buildNewsArticleJsonLd(article: NewsArticle) {
         ? { citation: article.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) }
         : {}),
       author: {
-        '@type': 'Person',
+        '@type': 'Organization',
         name: article.lang === 'ta' ? author.nameTa : author.name,
-        jobTitle: article.lang === 'ta' ? author.roleTa : author.role,
         url: `${SITE_CONFIG.url}/about`,
       },
       publisher: {

@@ -1,0 +1,34 @@
+# Writes the day's stories and commits them; the commit is what deploys them.
+# Needs the repository secret GROQ_API_KEY.
+name: Daily publish
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # 08:30 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: daily-publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/run-daily.mjs
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - name: Commit new stories
+        run: |
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add data/live
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily publish $(date -u +%F)"
+          git push

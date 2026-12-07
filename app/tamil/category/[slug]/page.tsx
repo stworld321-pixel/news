@@ -18,8 +18,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const cat = CATEGORIES.find((c) => c.slug === slug);
   if (!cat) return {};
+  const isEmpty = !getServerArticlesByLang('ta').some((a) => a.category === cat.slug);
 
   return {
+    ...(isEmpty ? { robots: { index: false, follow: true } } : {}),
     title: `${cat.nameTa} | தமிழ் செய்திகள்`,
     description: cat.descriptionTa,
     alternates: {

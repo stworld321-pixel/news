@@ -75,7 +75,7 @@ export interface NewsArticle {
   entities: { label: string; value: string }[];
   sections: ArticleSection[];
   faqs: ArticleFaq[];
-  views: string;
+  views?: string;
 }
 
 export interface LiveWireItem {

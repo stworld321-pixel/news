@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getArticleUrl } from '@/lib/articles';
+import { getArticleUrl, isThinArticle } from '@/lib/articles';
 import { getServerArticlesByLang, getServerCategories } from '@/lib/server-articles';
 import { SITE_CONFIG } from '@/lib/site-config';
 
@@ -75,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]);
 
-  const articlePages: MetadataRoute.Sitemap = [...enArticles, ...taArticles].map((article) => ({
+  const articlePages: MetadataRoute.Sitemap = [...enArticles, ...taArticles].filter((a) => !isThinArticle(a)).map((article) => ({
     url: `${SITE_CONFIG.url}${getArticleUrl(article)}`,
     lastModified: new Date(article.updatedAt),
     changeFrequency: 'daily' as const,

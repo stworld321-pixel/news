@@ -1,4 +1,5 @@
 import { getDeletedSlugs, getStoredCategories, getStoredSettings, readJsonFile } from './admin-store';
+import { bodyWordCount } from './articles';
 import { ENGLISH_ARTICLES } from './data/english-articles';
 import { TAMIL_ARTICLES } from './data/tamil-articles';
 import { CategoryMeta, CategorySlug, EditionLang, NewsArticle } from './types';
@@ -25,9 +26,15 @@ export function getServerArticlesByLang(lang: EditionLang): NewsArticle[] {
     }
   }
 
-  return merged.sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
+  return merged
+    .map((a) => ({
+      ...a,
+      authorId: 'editorial-desk',
+      readTimeMinutes: Math.max(1, Math.round(bodyWordCount(a) / 200)),
+      // "Verified Report" was stamped on stories nobody verified.
+      entities: a.entities.filter((e) => e.label !== 'Status' && e.label !== 'நிலை'),
+    }))
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 }
 
 export function getServerCategories(): CategoryMeta[] {

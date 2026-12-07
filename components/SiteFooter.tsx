@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUp, CheckCircle2, Github, Globe, Linkedin, Rss, Twitter } from 'lucide-react';
+import { ArrowUp, CheckCircle2, Globe, Rss } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -41,7 +41,7 @@ export function SiteFooter({ lang }: { lang?: EditionLang }) {
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
             {isTamil
               ? 'சினிமா, அரசியல், விளையாட்டு, டிரெண்டிங் மற்றும் கேட்ஜெட்ஸ் செய்திகளின் தொகுப்பு தினமும் காலை உங்கள் இன்பாக்ஸில்.'
-              : 'Get verified Entertainment, Politics, Sports, Trending, and Gadgets briefings delivered straight to your inbox every morning.'}
+              : 'Get Entertainment, Politics, Sports, Trending, and Gadgets briefings delivered straight to your inbox every morning.'}
           </p>
 
           {subscribed ? (
@@ -102,9 +102,6 @@ export function SiteFooter({ lang }: { lang?: EditionLang }) {
           </p>
           <div className="flex items-center gap-2.5 pt-1">
             {[
-              { label: 'Twitter', href: 'https://twitter.com', icon: Twitter },
-              { label: 'LinkedIn', href: 'https://linkedin.com', icon: Linkedin },
-              { label: 'GitHub', href: 'https://github.com', icon: Github },
               {
                 label: 'RSS Feed',
                 href: isTamil ? '/tamil/feed.xml' : '/feed.xml',

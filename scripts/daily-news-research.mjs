@@ -561,7 +561,6 @@ export async function buildArticleRecord(item, category, lang, takenSlugs, cache
     sections: written.sections,
     faqs: written.faqs,
     sources: sources.map((x) => ({ name: x.name, url: x.url })),
-    views: `${(Math.floor(Math.random() * 45) + 18).toFixed(1)}K`,
   };
 }
 

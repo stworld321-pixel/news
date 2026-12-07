@@ -36,9 +36,13 @@ export function SiteHeader({ lang }: SiteHeaderProps) {
   const breakingArticles = getBreakingHeadlines(activeLang, editionPool);
   const tickerItems = [...breakingArticles, ...breakingArticles];
 
-  const todayLabel = isTamil
-    ? 'சனிக்கிழமை, நவம்பர் 28, 2026'
-    : 'Saturday, November 28, 2026';
+  const todayLabel = new Intl.DateTimeFormat(isTamil ? 'ta-IN' : 'en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  }).format(new Date());
 
   const navLinks = isTamil
     ? [
@@ -84,7 +88,7 @@ export function SiteHeader({ lang }: SiteHeaderProps) {
       <div className="border-b border-border bg-soft/60 dark:bg-muted/20 text-xs text-muted-foreground transition-colors print:hidden">
         <div className="container mx-auto px-4 py-1.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="truncate font-medium text-foreground/80">{todayLabel}</span>
+            <span suppressHydrationWarning className="truncate font-medium text-foreground/80">{todayLabel}</span>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">

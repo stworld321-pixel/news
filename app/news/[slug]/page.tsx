@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArticleDetailView } from '@/components/ArticleDetailView';
 import { getServerArticleBySlug, getServerArticlesByLang } from '@/lib/server-articles';
 import { getAuthor } from '@/lib/authors';
+import { isThinArticle } from '@/lib/articles';
 import { buildArticleAlternates, buildNewsArticleJsonLd, metaDescription } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 
@@ -33,6 +34,7 @@ export async function generateMetadata({
     keywords: article.tags,
     authors: [{ name: author.name }],
     alternates: buildArticleAlternates(article),
+    ...(isThinArticle(article) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: 'article',
       url,

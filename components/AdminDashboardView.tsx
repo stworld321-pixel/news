@@ -219,7 +219,7 @@ export default function AdminDashboardView() {
       directAnswer: '',
       coverImage: images[0] || '/images/news/srk-king-film.jpg',
       coverAlt: '',
-      authorId: 'arjun-menon',
+      authorId: 'editorial-desk',
       tags: ['News', 'Trending'],
       isBreaking: true,
       isLeadHero: false,
@@ -962,7 +962,7 @@ export default function AdminDashboardView() {
                     Author
                   </label>
                   <select
-                    value={editingArticle.authorId || 'arjun-menon'}
+                    value={editingArticle.authorId || 'editorial-desk'}
                     onChange={(e) =>
                       setEditingArticle({ ...editingArticle, authorId: e.target.value })
                     }

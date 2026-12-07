@@ -1,4 +1,4 @@
-import { getArticleUrl } from '@/lib/articles';
+import { getArticleUrl, isThinArticle } from '@/lib/articles';
 import { getServerArticlesByLang } from '@/lib/server-articles';
 import { SITE_CONFIG } from '@/lib/site-config';
 
@@ -18,7 +18,7 @@ export async function GET() {
   // ignored and were padding this file with stale URLs.
   const cutoff = Date.now() - 2 * 24 * 60 * 60 * 1000;
   const articles = [...getServerArticlesByLang('en'), ...getServerArticlesByLang('ta')]
-    .filter((article) => new Date(article.publishedAt).getTime() >= cutoff)
+    .filter((article) => new Date(article.publishedAt).getTime() >= cutoff && !isThinArticle(article))
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
   const itemsXml = articles

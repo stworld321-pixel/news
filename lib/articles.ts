@@ -49,6 +49,19 @@ export function getRelatedArticles(
   return [...sameCategory, ...others].slice(0, limit);
 }
 
+export function bodyWordCount(article: NewsArticle): number {
+  return article.sections
+    .flatMap((s) => s.paragraphs)
+    .join(' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+/** Too short to be worth indexing: stays readable, but out of search and sitemaps. */
+export function isThinArticle(article: NewsArticle): boolean {
+  return bodyWordCount(article) < (article.lang === 'ta' ? 100 : 200);
+}
+
 export function getArticleUrl(article: NewsArticle): string {
   if (article.lang === 'ta') {
     return `/tamil/news/${article.slug}`;

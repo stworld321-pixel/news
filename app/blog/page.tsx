@@ -29,7 +29,7 @@ export default function EnglishBlogIndexPage() {
       lang="en"
       badge="EDITORIAL ESSAYS"
       title="The Media For News Journal"
-      subtitle="Long-form analysis, hardware lab tests, box office economics, and political deep dives from our English editorial desk."
+      subtitle="Long-form analysis, consumer tech, box office economics, and political deep dives from our English editorial desk."
       onlyKind="essay"
     />
   );
