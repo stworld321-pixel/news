@@ -291,6 +291,7 @@ export function factCheckPrompt(lang, item, sources, draft) {
     'List every statement in the headline or draft that:',
     '- is not stated by the sources (including added reactions, calls, motives, significance or background);',
     '- links events to a time, place or cause the sources do not give;',
+    '- gets wrong who said, did or voted for something: check the actor in every sentence, including summary lines and FAQ questions;',
     '- presents something suspected or alleged as fact;',
     '- reports disease cases, deaths or a crime without saying they are unconfirmed, when no source reports confirmation.',
     'A faithful paraphrase or translation is supported. Do not comment on style.',
@@ -352,11 +353,11 @@ export function writerPrompt(lang, item, sources, feedback) {
 // Groq's free tier allows 8,000 tokens a minute, so one long article can use most
 // of a minute's allowance. On 429 wait out the window the server names; on any
 // other failure say what happened instead of reporting an empty draft.
-export async function callGroq(messages, temperature = 0.5) {
+export async function callGroq(messages, temperature = 0.5, effort = 'low') {
   const key = process.env.GROQ_API_KEY;
   if (!key) return { error: 'GROQ_API_KEY is not set' };
   let lastError = 'no response';
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 6; attempt++) {
     try {
       const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
@@ -367,7 +368,7 @@ export async function callGroq(messages, temperature = 0.5) {
           temperature,
           // gpt-oss reasons before it answers, and Tamil costs many tokens per word.
           max_completion_tokens: 6000,
-          reasoning_effort: 'low',
+          reasoning_effort: effort,
           response_format: { type: 'json_object' },
           messages,
         }),
@@ -496,7 +497,7 @@ async function writeArticle(item, sources, lang) {
       history.push(`#${attempt + 1} (${check.words}w) ${feedback.slice(0, 160)}`);
       continue;
     }
-    const verdict = await callGroq(factCheckPrompt(lang, item, sources, draft), 0);
+    const verdict = await callGroq(factCheckPrompt(lang, item, sources, draft), 0, 'medium');
     const unsupported = verdict.error ? null : parseFactCheck(verdict.text);
     if (!unsupported) return { problems: [...history, `fact check failed: ${verdict.error || 'unreadable reply'}`].join(' | ') };
     if (unsupported.length) {
