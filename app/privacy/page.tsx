@@ -25,7 +25,7 @@ export default function PrivacyPage() {
           <p>
             This site has no sign-up, comment or contact forms for readers. Our hosting provider
             processes technical data such as your IP address to deliver pages, and images and fonts
-            loaded from other websites are subject to those providers' own policies.
+            loaded from other websites are subject to those providers&apos; own policies.
           </p>
         </div>
       </div>
