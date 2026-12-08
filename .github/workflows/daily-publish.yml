@@ -40,8 +40,7 @@ jobs:
         run: |
           set -o pipefail
           node scripts/run-daily.mjs | tee "$RUNNER_TEMP/run.json"
-          echo "::notice title=Publish summary::$(tr -d '
-' < "$RUNNER_TEMP/run.json")"
+          echo "::notice title=Publish summary::$(cat "$RUNNER_TEMP/run.json" | tr -s '[:space:]' ' ')"
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - name: Commit new stories
