@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   # Run it by hand without signing in to the Actions tab: change .github/publish-now and push.
   push:
-    branches: [main, test-daily]
+    branches: [main]
     paths: ['.github/publish-now']
 
 permissions:
