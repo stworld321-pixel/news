@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   # Run it by hand without signing in to the Actions tab: change .github/publish-now and push.
   push:
-    branches: [main]
+    branches: [main, test-daily]
     paths: ['.github/publish-now']
 
 permissions:
@@ -35,6 +35,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --test scripts/*.test.mjs
       - if: steps.done.outputs.skip != 'true'
         # The notice shows on the run page why stories were or were not published.
         run: |

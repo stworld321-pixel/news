@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { extractArticleText, normalise, splitSentences, validateDraft, wordCount } from './article-writer.mjs';
+import { clusterStories, extractArticleText, normalise, sameStory, splitSentences, validateDraft, wordCount } from './article-writer.mjs';
 
 const CATEGORY_META = {
   entertainment: { en: 'Entertainment', ta: 'சினிமா & பொழுதுபோக்கு', author: 'kavya-nair' },
@@ -12,29 +12,25 @@ const CATEGORY_META = {
   world: { en: 'World', ta: 'உலகம்', author: 'arjun-menon' },
 };
 
+// Google Trends lists direct publisher links. Google News does not (see
+// fetchPage), so the other desks read the publishers' own feeds below.
 const ENGLISH_FEEDS = [
   { category: 'trending', url: 'https://trends.google.com/trending/rss?geo=IN&hl=en-IN' },
-  {
-    category: 'entertainment',
-    url: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IN&gl=IN&ceid=IN:en',
-  },
-  {
-    category: 'sports',
-    url: 'https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-IN&gl=IN&ceid=IN:en',
-  },
-  {
-    category: 'gadgets',
-    url: 'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-IN&gl=IN&ceid=IN:en',
-  },
-  {
-    category: 'politics',
-    url: 'https://news.google.com/rss/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en',
-  },
-  {
-    category: 'business',
-    url: 'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-IN&gl=IN&ceid=IN:en',
-  },
 ];
+
+const hindu = (p) => `https://www.thehindu.com/${p}/feeder/default.rss`;
+const express = (p) => `https://indianexpress.com/section/${p}/feed/`;
+const ht = (p) => `https://www.hindustantimes.com/feeds/rss/${p}/rssfeed.xml`;
+const PUBLISHER_FEEDS = Object.entries({
+  politics: [hindu('news/national'), express('india'), ht('india-news')],
+  sports: [hindu('sport'), express('sports'), ht('sports')],
+  business: [hindu('business'), express('business'), ht('business')],
+  entertainment: [hindu('entertainment'), express('entertainment'), ht('entertainment')],
+  gadgets: [hindu('sci-tech/technology'), express('technology'), ht('technology')],
+}).map(([category, urls]) => ({
+  category,
+  feeds: urls.map((url, i) => ({ category, url, source: ['The Hindu', 'The Indian Express', 'Hindustan Times'][i] })),
+}));
 
 const TAMIL_FEEDS = [
   // Google Trends is the only source that carries a picture and a direct
@@ -626,7 +622,18 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10, budge
     return out;
   };
 
-  const enFeedResults = interleave(enFeedGroups);
+  // Events of the last 36 hours that two or more publishers reported, per desk.
+  const since = new Date(Date.now() - 36 * 3600 * 1000).toISOString();
+  const eventGroups = await Promise.all(
+    PUBLISHER_FEEDS.map(async ({ feeds }) => {
+      const lists = await Promise.all(
+        feeds.map(async (feed) => (await fetchFeed(feed)).map((item) => ({ ...item, source: feed.source, articleUrl: item.link })))
+      );
+      return clusterStories(lists.flat().filter((item) => item.publishedAt >= since));
+    })
+  );
+
+  const enFeedResults = [...interleave(eventGroups), ...interleave(enFeedGroups)];
   const taFeedResults = interleave(taFeedGroups);
 
   const newEn = [];
@@ -636,6 +643,8 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10, budge
     if (isLowQualityTitle(item.title)) continue;
     const key = item.title.toLowerCase();
     if (existingEnTitles.has(key)) continue;
+    // The same event under another outlet's headline.
+    if ([...newEn, ...existingEn].some((a) => sameStory(a.title, item.title))) continue;
     existingEnTitles.add(key);
     const record = await buildArticleRecord(item, item.category, 'en', takenEnSlugs, cache);
     if (record.skip) {

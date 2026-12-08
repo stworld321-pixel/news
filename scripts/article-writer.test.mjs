@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  decodeHtml, extractArticleText, fillerPhrases, ngramOverlap, numbersNotInSource, splitSentences, validateDraft, wordCount,
+  clusterStories, decodeHtml, extractArticleText, fillerPhrases, ngramOverlap, numbersNotInSource, splitSentences, validateDraft, wordCount,
 } from './article-writer.mjs';
 
 const PAGE = `<html><head><script>var x = "<p>script text that is long enough to be mistaken for a paragraph body</p>";</script></head>
@@ -118,4 +118,16 @@ test('splitSentences keeps abbreviations inside their sentence', () => {
     ['The levy hit the U.S. economy.', 'Dr. Rao said Rs. 5 crore was lost!', 'Was it enough?', 'Yes.']
   );
   assert.deepEqual(splitSentences('One sentence only'), ['One sentence only']);
+});
+
+test('clusterStories: pairs one event across outlets, never two different events', () => {
+  const item = (title, source) => ({ title, source, articleUrl: `https://${source}.example/a`, publishedAt: '2026-12-08T01:00:00Z' });
+  const out = clusterStories([
+    item('Supreme Court seeks Centre reply on NEET seat vacancies', 'hindu'),
+    item('NEET vacancies: Supreme Court asks Centre for reply', 'express'),
+    item('Supreme Court seeks report on Delhi air pollution', 'ht'),
+    item('Rupee closes at record low against dollar', 'hindu'),
+  ]);
+  assert.equal(out.length, 1);
+  assert.deepEqual(out[0].sources.map((x) => x.source), ['hindu', 'express']);
 });

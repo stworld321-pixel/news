@@ -179,3 +179,43 @@ export function splitSentences(text) {
   if (current) out.push(current);
   return out;
 }
+
+// Headline words that say nothing about which event it is.
+const COMMON_WORDS = new Set(
+  ('the and for with from that this over after amid says said say will has have had are was were its his her their ' +
+    'into about than how why what who when where new india indian news live updates today day first more may can ' +
+    'supreme high court seeks govt government police minister state centre year over').split(' ')
+);
+const keyWords = (title) => new Set(normalise(title).filter((w) => w.length > 2 && !COMMON_WORDS.has(w)));
+
+// Two headlines are taken to report one event when they share at least three
+// telling words and those make up half of the shorter headline.
+export function sameStory(a, b) {
+  const x = keyWords(a);
+  const y = keyWords(b);
+  const shared = [...x].filter((w) => y.has(w)).length;
+  return shared >= 3 && shared / Math.min(x.size, y.size) >= 0.5;
+}
+
+// Groups publisher feed items into events that at least two outlets reported.
+// Each is compared with the first headline only, so a group cannot drift from
+// one event to the next. Widest coverage first, then newest.
+export function clusterStories(items) {
+  const used = new Set();
+  const stories = [];
+  items.forEach((seed, i) => {
+    if (used.has(i)) return;
+    const members = [seed];
+    items.forEach((other, j) => {
+      if (j <= i || used.has(j) || members.some((m) => m.source === other.source)) return;
+      if (sameStory(seed.title, other.title)) {
+        used.add(j);
+        members.push(other);
+      }
+    });
+    if (members.length > 1) {
+      stories.push({ ...seed, sources: members.map((m) => ({ url: m.articleUrl, source: m.source })) });
+    }
+  });
+  return stories.sort((a, b) => b.sources.length - a.sources.length || b.publishedAt.localeCompare(a.publishedAt));
+}
