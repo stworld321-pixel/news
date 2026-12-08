@@ -347,9 +347,19 @@ export function writerPrompt(lang, item, sources, feedback) {
   return [{ role: 'system', content: system }, { role: 'user', content: user }];
 }
 
+// Groq's own words for a 429, which name the limit that was hit. The account id
+// is cut out because the run summary is public.
+export function limitNote(body, retryAfter) {
+  let message = body;
+  try { message = JSON.parse(body).error.message; } catch { /* not JSON: keep the text */ }
+  const note = String(message || 'no message').replace(/ in organization \S+/g, '').replace(/org_\w+/g, '').slice(0, 260);
+  // A per-minute limit clears in about a minute; a daily one will not clear this run.
+  return { note, daily: /per day|\((TPD|RPD)\)/i.test(note) || retryAfter > 120 };
+}
+
 // Groq's free tier allows 8,000 tokens a minute, so one long article can use most
-// of a minute's allowance. On 429 wait out the window the server names; on any
-// other failure say what happened instead of reporting an empty draft.
+// of a minute's allowance. On 429 wait out the window the server names (a daily
+// limit ends the run instead); on any other failure say what happened.
 export async function callGroq(messages, temperature = 0.5, effort = 'low') {
   const key = process.env.GROQ_API_KEY;
   if (!key) return { error: 'GROQ_API_KEY is not set' };
@@ -371,8 +381,11 @@ export async function callGroq(messages, temperature = 0.5, effort = 'low') {
         }),
       });
       if (res.status === 429) {
-        const wait = Math.min(Math.ceil(Number(res.headers.get('retry-after')) || 20), 65);
-        lastError = `rate limited (waited ${wait}s)`;
+        const retryAfter = Math.ceil(Number(res.headers.get('retry-after')) || 20);
+        const { note, daily } = limitNote(await res.text(), retryAfter);
+        if (daily) return { error: `Groq daily limit: ${note}`, limit: note };
+        const wait = Math.min(retryAfter, 65);
+        lastError = `rate limited (waited ${wait}s): ${note}`;
         await new Promise((r) => setTimeout(r, (wait + 1) * 1000));
         continue;
       }
@@ -475,7 +488,7 @@ async function writeArticle(item, sources, lang) {
 
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     const reply = await callGroq(writerPrompt(lang, item, sources, feedback));
-    if (reply.error) return { problems: [...history, reply.error].join(' | ') }; // infrastructure, not the draft: retrying the prompt won't help
+    if (reply.error) return { problems: [...history, reply.error].join(' | '), stop: reply.limit }; // infrastructure, not the draft: retrying the prompt won't help
     const draft = parseDraft(reply.text);
     if (!draft) {
       feedback = 'it was not valid JSON with every required field';
@@ -496,7 +509,7 @@ async function writeArticle(item, sources, lang) {
     }
     const verdict = await callGroq(factCheckPrompt(lang, item, sources, draft), 0, 'medium');
     const unsupported = verdict.error ? null : parseFactCheck(verdict.text);
-    if (!unsupported) return { problems: [...history, `fact check failed: ${verdict.error || 'unreadable reply'}`].join(' | ') };
+    if (!unsupported) return { problems: [...history, `fact check failed: ${verdict.error || 'unreadable reply'}`].join(' | '), stop: verdict.limit };
     if (unsupported.length) {
       feedback = `a fact check found statements the sources do not support; remove or correct them: ${unsupported.slice(0, 6).join('; ')}`;
       history.push(`#${attempt + 1} ${feedback.slice(0, 300)}`);
@@ -526,7 +539,7 @@ export async function buildArticleRecord(item, category, lang, takenSlugs, cache
     return { skip: 'source' };
   }
   const result = await writeArticle(item, sources, lang);
-  if (!result.draft) return { skip: 'draft', problems: result.problems };
+  if (!result.draft) return { skip: 'draft', problems: result.problems, stop: result.stop };
   const written = result.draft;
 
   const desk = CATEGORY_META[written.category] ? written.category : category;
@@ -604,6 +617,7 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10, budge
   const deadline = Date.now() + budgetMs;
   const skipped = { image: 0, source: 0, draft: 0 };
   const draftProblems = []; // why drafts were rejected, so a skip is never a mystery
+  let stoppedBecause; // set when Groq's daily allowance runs out
   const cache = new Map(); // one fetch per publisher page
   const takenEnSlugs = new Set(existingEn.map((a) => a.slug));
   const takenTaSlugs = new Set(existingTa.map((a) => a.slug));
@@ -651,6 +665,7 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10, budge
     if (record.skip) {
       skipped[record.skip] += 1;
       if (record.problems) draftProblems.push(`${item.title.slice(0, 50)}: ${record.problems}`);
+      if (record.stop) { stoppedBecause = record.stop; break; }
       continue;
     }
     newEn.push(record);
@@ -667,6 +682,7 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10, budge
     if (record.skip) {
       skipped[record.skip] += 1;
       if (record.problems) draftProblems.push(`${item.title.slice(0, 50)}: ${record.problems}`);
+      if (record.stop) { stoppedBecause = record.stop; break; }
       continue;
     }
     newTa.push(record);
@@ -679,6 +695,7 @@ export async function runDailyResearch({ targetPerLang = 5, maxTotal = 10, budge
   fs.writeFileSync(taPath, JSON.stringify(mergedTa, null, 2));
 
   return {
+    stoppedBecause,
     skippedNoSource: skipped.source,
     skippedNoImage: skipped.image,
     skippedBadDraft: skipped.draft,
