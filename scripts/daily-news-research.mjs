@@ -142,7 +142,8 @@ function parseRssItems(xml) {
     const source = decodeXml(trendNewsSourceMatch?.[1] || sourceMatch?.[1] || 'Media For News Wire');
     const description = decodeXml(descMatch?.[1] || '');
     const link = decodeXml(linkMatch?.[1] || '');
-    const pubDate = pubMatch?.[1] ? new Date(pubMatch[1]) : new Date();
+    // The Hindu and Hindustan Times wrap the date in CDATA.
+    const pubDate = pubMatch?.[1] ? new Date(decodeXml(pubMatch[1])) : new Date();
     const traffic = decodeXml(trafficMatch?.[1] || '');
 
     items.push({
