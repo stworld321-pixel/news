@@ -36,7 +36,12 @@ jobs:
         with:
           node-version: 22
       - if: steps.done.outputs.skip != 'true'
-        run: node scripts/run-daily.mjs
+        # The notice shows on the run page why stories were or were not published.
+        run: |
+          set -o pipefail
+          node scripts/run-daily.mjs | tee "$RUNNER_TEMP/run.json"
+          echo "::notice title=Publish summary::$(tr -d '
+' < "$RUNNER_TEMP/run.json")"
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - name: Commit new stories
