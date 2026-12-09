@@ -1,5 +1,513 @@
 [
   {
+    "id": "en-live-1796835251451-fce1",
+    "slug": "congress-brings-confidence-motion",
+    "lang": "en",
+    "title": "Congress brings no-confidence motion against BJP govt in Madhya Pradesh, debate on December 10",
+    "seoTitle": "Congress brings no-confidence motion against BJP govt in",
+    "excerpt": "Congress leader Umang Singhar moved a no‑confidence motion against the Mohan Yadav‑led BJP government in Madhya Pradesh, with a debate set for Dec 10.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-09T16:34:47.000Z",
+    "updatedAt": "2026-12-09T16:54:11.451Z",
+    "displayDate": "Dec 9, 2026",
+    "displayTime": "4:34 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/congress-brings-confidence-motion",
+    "coverAlt": "Congress brings no-confidence motion against BJP govt in Madhya Pradesh, debate on December 10",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "Umang Singhar",
+      "Mohan Yadav",
+      "Narendra Singh Tomar",
+      "Madhya Pradesh Assembly"
+    ],
+    "directAnswer": "On Dec 9, 2026, Congress MLA and Opposition Leader Umang Singhar moved a no‑confidence motion against the BJP‑run Mohan Yadav government in the Madhya Pradesh Legislative Assembly. Speaker Narendra Singh Tomar accepted the motion and scheduled a debate for the following afternoon, Dec 10.",
+    "keyTakeaways": [
+      "The motion was presented during the winter session of the 230‑member Assembly, where the BJP holds 164 seats and Congress 65.",
+      "Parliamentary Affairs Minister Kailash Vijayvargiya said the government is prepared for the debate but noted that such motions are rarely taken up in short sessions.",
+      "Congress accused the BJP of shortening the session to avoid discussion of issues like unemployment, women’s safety and fertilizer shortages."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 9, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Motion filed and acceptance",
+        "paragraphs": [
+          "On December 9, 2026, in Bhopal's winter session, Congress MLA Umang Singhar moved a no‑confidence motion against the BJP government headed by Mohan Yadav. The motion was formally accepted by Assembly Speaker Narendra Singh Tomar in the morning, according to The Hindu. The acceptance triggered a brief exchange between Singhar and Parliamentary Affairs Minister Kailash Vijayvargiya, who reminded the Speaker that such motions are not usually raised in brief sessions.",
+          "Speaker Tomar later announced that the debate on the motion would take place on the afternoon of Dec 10. The Hindu reported that the Speaker’s statement came in the evening of the same day. Both sources confirm the schedule without providing a specific time for the debate."
+        ]
+      },
+      {
+        "heading": "Opposition’s grievances",
+        "paragraphs": [
+          "Congress MLAs staged a protest on unemployment, women’s safety, fertilizer shortages and the reduced number of Assembly sittings, as described by The Hindu. Singhar accused the government of deliberately keeping the session short to silence public concerns, claiming the Madhya Pradesh Assembly sits for fewer days than any other state legislature.",
+          "Vijayvargiya countered that the convention is to avoid no‑confidence motions in short sessions, yet he said the government was ready to discuss the issue now that the Speaker had granted permission. Hindustan Times echoed both the protest themes and Singhar’s claim that Madhya Pradesh has the shortest assembly session in the country."
+        ]
+      },
+      {
+        "heading": "Political arithmetic",
+        "paragraphs": [
+          "The Assembly comprises 230 seats; the BJP currently occupies 164, while Congress holds 65, and the Bharat Adivasi Party has one, as noted by Hindustan Times. Neither source indicates that Congress has enough votes to pass the motion, and both describe the move as largely symbolic.",
+          "The Hindu reported that Congress imposed a whip on all its MLAs to be present for the final two days of the winter session and to support the motion, even though they were outnumbered."
+        ]
+      },
+      {
+        "heading": "Recent judicial backdrop",
+        "paragraphs": [
+          "On the same day, the Supreme Court upheld a Madhya Pradesh order that cancelled the November 2024 by‑poll win of BJP candidate Mukesh Malhotra from Vijaypur, confirming Ramniwas Rawat of the BJP as the winner, according to The Hindu. The source does not link this ruling to the no‑confidence motion, but it provides context on recent political developments in the state."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Who moved the no‑confidence motion in Madhya Pradesh?",
+        "answer": "Congress MLA and Leader of the Opposition Umang Singhar presented the motion, as reported by both The Hindu and Hindustan Times."
+      },
+      {
+        "question": "When will the debate on the motion be held?",
+        "answer": "Speaker Narendra Singh Tomar scheduled the debate for the afternoon of Dec 10, according to The Hindu."
+      },
+      {
+        "question": "Does Congress have enough seats to pass the motion?",
+        "answer": "No; the BJP holds 164 of the 230 seats while Congress has 65, making the motion unlikely to succeed, per Hindustan Times."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/madhya-pradesh/congress-brings-no-confidence-motion-against-bjp-govt-in-madhya-pradesh-debate-on-december-10/article71796111.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/congress-moves-no-trust-motion-against-mohan-yadav-led-bjp-government-in-madhya-pradesh-assembly-101796804723800.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1796835720112-1v74",
+    "slug": "bjp-should-show-large-heart-make-supriya",
+    "lang": "en",
+    "title": "BJP should show a ‘large heart’ and make Supriya Sule the CM, says NCP(SP) leader",
+    "seoTitle": "NCP(SP) MP urges BJP to make Supriya Sule Maharashtra CM",
+    "excerpt": "NCP(SP) MP Dhairyasheel Mohite-Patil asked the BJP to appoint Supriya Sule as Maharashtra chief minister on Dec 9, 2026, amid delimitation Bill support.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-09T16:30:40.000Z",
+    "updatedAt": "2026-12-09T17:02:00.112Z",
+    "displayDate": "Dec 9, 2026",
+    "displayTime": "4:30 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/bjp-should-show-large-heart-make-supriya",
+    "coverAlt": "BJP should show a ‘large heart’ and make Supriya Sule the CM, says NCP(SP) leader",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "Supriya Sule",
+      "Devendra Fadnavis",
+      "Dhairyasheel Mohite-Patil",
+      "Maharashtra",
+      "NCP(SP)"
+    ],
+    "directAnswer": "On December 9, 2026, NCP(SP) Lok Sabha MP Dhairyasheel Mohite-Patil appealed to the Bharatiya Janata Party to name Supriya Sule as Maharashtra's chief minister. He said the BJP should show a large heart and that party workers would welcome a first‑woman chief minister. No formal proposal has been received by the chief minister's office.",
+    "keyTakeaways": [
+      "Dhairyasheel Mohite-Patil publicly urged the BJP to appoint Supriya Sule as the state's first woman chief minister.",
+      "Shiv Sena (UBT) leader Sanjay Raut expressed support for the idea, saying his party would be happy if she became chief minister.",
+      "Chief Minister Devendra Fadnavis said no proposal for a cabinet expansion or NCP(SP) inclusion has been received.",
+      "The NCP(SP) voted in favour of the recent delimitation Bill, a move that has sparked speculation about its role in future state or centre governments."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 9, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "NCP(SP) MP Calls for Supriya Sule as CM",
+        "paragraphs": [
+          "On Wednesday, December 9, 2026, Dhairyasheel Mohite-Patil, a Lok Sabha member representing the NCP(SP) from Madha, appealed to the Bharatiya Janata Party to consider Supriya Sule for the chief ministerial post in Maharashtra. He stated that the party would be pleased to see her become the state's first woman chief minister and urged the BJP to act with a \"large heart\"."
+        ]
+      },
+      {
+        "heading": "Reactions from Regional Parties",
+        "paragraphs": [
+          "Sanjay Raut, leader of Shiv Sena (UBT), welcomed Mohite-Patil's suggestion, indicating his party would be happy if Supriya Sule were appointed chief minister. Meanwhile, Amol Mitkari of the Nationalist Congress Party demanded that Sunetra Pawar be made chief minister, citing the party's larger legislative strength and requesting the finance portfolio for the NCP.",
+          "Chief Minister Devendra Fadnavis responded to speculation about a cabinet expansion by saying no proposal had been made to his office and that none had been received from the BJP. He added that any proposal, if presented, would be considered."
+        ]
+      },
+      {
+        "heading": "Political Context and Speculation",
+        "paragraphs": [
+          "The calls for a new chief minister come after the passage of the delimitation Bill, which the NCP(SP) supported despite the broader alliance's divergent view. Among the eight NCP(SP) Lok Sabha MPs, Mohite-Patil was one of the seven who supported the bill, showing the party's recent alignment with the centre and state government on the matter.",
+          "Sources within the Mahayuti indicated that any expansion of the ruling alliance to include the NCP(SP) may not occur soon, suggesting that negotiations are still ongoing. The chief minister's office noted that Fadnavis was in Delhi for a brief visit to attend a senior BJP leader's wedding, a detail that fueled further speculation about political maneuvering."
+        ]
+      },
+      {
+        "heading": "Birthday Speculation and Party Statements",
+        "paragraphs": [
+          "Ahead of Sharad Pawar's 87th birthday on December 12, rumors circulated about possible developments involving the NCP(SP). Jayant Patil, a leader of the NCP(SP), refuted claims that any plans had been made, stating that nothing had been scheduled for the occasion."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Who urged the BJP to appoint Supriya Sule as chief minister?",
+        "answer": "NCP(SP) MP Dhairyasheel Mohite-Patil made the appeal on December 9, 2026."
+      },
+      {
+        "question": "Has the BJP confirmed any intention to change the chief minister?",
+        "answer": "No BJP statement confirming such an intention has been reported; the chief minister said no proposal has been received."
+      },
+      {
+        "question": "What was the NCP(SP)'s position on the delimitation Bill?",
+        "answer": "The NCP(SP) voted in favour of the delimitation Bill, with seven of its eight Lok Sabha MPs supporting it."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/maharashtra/show-big-heart-make-supriya-sule-cm-of-maharashtra-ncp-sp-mp-urges-bjp/article71794886.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/bjp-should-show-big-heart-ncp-sp-mp-pitches-supriya-sule-for-maharashtra-cm-after-delimitation-support-101796806841693.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1796836069215-r9t9",
+    "slug": "bjp-sp-trade-barbs-akhilesh-yadav-s",
+    "lang": "en",
+    "title": "BJP, SP trade barbs over Akhilesh Yadav’s Ayodhya visit",
+    "excerpt": "BJP and SP leaders sparred in Nagpur after Akhilesh Yadav visited the Ayodhya Ram Temple, with accusations about a 1990 firing and calls for an apology.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-09T16:17:01.000Z",
+    "updatedAt": "2026-12-09T17:07:49.215Z",
+    "displayDate": "Dec 9, 2026",
+    "displayTime": "4:17 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/bjp-sp-trade-barbs-akhilesh-yadav-s",
+    "coverAlt": "BJP, SP trade barbs over Akhilesh Yadav’s Ayodhya visit",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "Akhilesh Yadav",
+      "Ram Kadam",
+      "Abu Azmi",
+      "Ayodhya",
+      "BJP"
+    ],
+    "directAnswer": "On December 9, 2026 BJP and Samajwadi Party representatives confronted each other outside the Maharashtra Assembly in Nagpur following Akhilesh Yadav’s visit to the Ram Temple in Ayodhya on December 8. BJP MLA Ram Kadam accused Yadav of involvement in a 1990 police firing on devotees, while SP MLA Abu Azmi rebuffed the charge and criticised the BJP’s handling of the temple issue.",
+    "keyTakeaways": [
+      "Akhilesh Yadav visited the Ayodhya Ram Temple on December 8, 2026 with his wife and Dimple Yadav, marking his first visit since the temple’s consecration in January 2024.",
+      "BJP MLA Ram Kadam alleged that Yadav’s government was responsible for firing on Ram devotees during the 1990 Ram Janmabhoomi movement.",
+      "SP MLA Abu Azmi responded that the people of Ayodhya have rejected the BJP and defended Yadav as a devotee of Lord Ram."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 9, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Nagpur altercation follows Ayodhya visit",
+        "paragraphs": [
+          "On December 9, 2026, a confrontation erupted outside the Maharashtra Assembly in Nagpur when leaders of the Bharatiya Janata Party and the Samajwadi Party met. The clash occurred a day after Akhilesh Yadav, chief of the Samajwadi Party, travelled to the Ram Temple in Ayodhya. The visit was his first to the shrine since its consecration in January 2024 and took place ahead of the 2027 Uttar Pradesh Assembly elections."
+        ]
+      },
+      {
+        "heading": "BJP charges over 1990 firing",
+        "paragraphs": [
+          "During the exchange, BJP legislator Ram Kadam accused Akhilesh Yadav of having fired on Ram devotees during the 1990 Ram Janmabhoomi movement, a period when the Samajwadi Party was in power in Uttar Pradesh. Kadam questioned why bullets were used against priests and saints, and why those individuals were absent from the temple’s Pran Pratishtha ceremony for 28 years. He added that Yadav’s hands were metaphorically stained with blood.",
+          "SP legislator Abu Azmi countered Kadam’s statements, asserting that the BJP had politicised the Ram Temple issue. Azmi said the people of Ayodhya have turned away from the BJP and emphasized that Akhilesh Yadav has always been a devotee of Lord Ram. He also claimed that the BJP had consumed donations meant for the temple, framing the dispute as a moral criticism rather than an electoral one."
+        ]
+      },
+      {
+        "heading": "SP rebuttal and demand for apology",
+        "paragraphs": [
+          "The Samajwadi Party framed Yadav’s Ayodhya visit as a personal religious act, noting that he travelled with his wife and fellow party leader Dimple Yadav. The BJP, however, described the trip as election‑driven and demanded that Yadav apologise for the alleged 1990 police firing on karsevaks and saints. No official apology was reported in the sources.",
+          "None of the reports confirmed any legal finding or official investigation into the 1990 incident. The sources simply recorded the verbal exchange and the political positions taken by each side, without indicating any resolution or verification of the accusations."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What did BJP MLA Ram Kadam accuse Akhilesh Yadav of?",
+        "answer": "He alleged that Yadav’s government fired on Ram devotees during the 1990 Ram Janmabhoomi movement."
+      },
+      {
+        "question": "How did SP MLA Abu Azmi respond to the BJP’s claims?",
+        "answer": "Azmi said the people of Ayodhya have rejected the BJP and described Yadav as a devotee of Lord Ram, also accusing the BJP of misusing temple donations."
+      },
+      {
+        "question": "Was any apology from Akhilesh Yadav reported?",
+        "answer": "No apology from Yadav was mentioned in the sources."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/bjp-sp-trade-barbs-over-akhilesh-yadavs-ayodhya-visit/article71796318.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/a-in-pda-stands-for-ayodhya-akhilesh-yadav-sharpens-poll-pitch-after-ram-temple-visit-101796827360741.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1796836488834-7vva",
+    "slug": "frank-miller-dies-69-dark-knight-returns",
+    "lang": "en",
+    "title": "Frank Miller dies at 69: ‘The Dark Knight Returns’, ‘Sin City’ creator leaves behind a transformative comicbook legacy",
+    "seoTitle": "Frank Miller, creator of The Dark Knight Returns, dies at 69",
+    "excerpt": "Frank Miller, the comic‑book visionary behind Batman: The Dark Knight Returns, Sin City and 300, died on Dec. 6 in New York at age 69.",
+    "category": "world",
+    "categoryLabel": "World",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-09T05:55:21.000Z",
+    "updatedAt": "2026-12-09T17:14:48.834Z",
+    "displayDate": "Dec 9, 2026",
+    "displayTime": "5:55 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/frank-miller-dies-69-dark-knight-returns",
+    "coverAlt": "Frank Miller dies at 69: ‘The Dark Knight Returns’, ‘Sin City’ creator leaves behind a transformative comicbook legacy",
+    "authorId": "editorial-desk",
+    "tags": [
+      "World",
+      "Frank Miller",
+      "Batman: The Dark Knight Returns",
+      "Sin City",
+      "Marvel Comics",
+      "DC Comics"
+    ],
+    "directAnswer": "Frank Miller died on December 6 at a New York hospital from atherosclerotic cardiovascular disease, his family confirmed on Dec. 8. The 69‑year‑old creator of The Dark Knight Returns, Sin City and 300 was born in Maryland in 1957 and began his career at Marvel on Daredevil.",
+    "keyTakeaways": [
+      "Miller’s death was announced by his brother Steve Miller and confirmed on Dec. 8.",
+      "His breakthrough work at Marvel began with Daredevil in 1979, where he later added writing duties.",
+      "The Dark Knight Returns (1986) and Sin City are cited as landmark titles that reshaped their genres."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "World"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 9, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Death confirmed and immediate reactions",
+        "paragraphs": [
+          "Frank Miller, the influential writer‑artist known for The Dark Knight Returns, Sin City and 300, passed away on Dec. 6 at a New York hospital. His brother Steve Miller announced the death on Dec. 8, citing atherosclerotic cardiovascular disease as the cause. On Instagram, the family issued a statement requesting that contributions go to the Hero Initiative and the Central Park Conservancy. A private service is planned for the creator."
+        ]
+      },
+      {
+        "heading": "Early life and entry into comics",
+        "paragraphs": [
+          "Born Jan. 27, 1957, in Olney, Maryland, Miller grew up in Montpelier, Vermont. He said he wanted to make comic books professionally by age five. At 19 he moved to New York City, seeking work in the industry. Approaching artist Neal Adams led to mentorship that opened his first professional doors."
+        ]
+      },
+      {
+        "heading": "Marvel breakthrough and signature characters",
+        "paragraphs": [
+          "Miller’s first major break came at Marvel in 1979 when he was hired to draw Daredevil. By 1981 he was also scripting the series, giving it a darker, crime‑fiction tone. During that run he introduced Elektra and the ninja group known as The Hand. He later teamed with Chris Claremont on a 1982 Wolverine miniseries that is still referenced for its impact."
+        ]
+      },
+      {
+        "heading": "Defining Batman for a new era",
+        "paragraphs": [
+          "In 1986 Miller launched Batman: The Dark Knight Returns, a four‑issue miniseries that placed an older Bruce Wayne back in a grim Gotham. The story’s gritty realism set a new standard for the character and influenced later film adaptations, including Christopher Nolan’s trilogy. He followed with Batman: Year One in 1987, another seminal retelling of the hero’s origin, drawn with David Mazzucchelli."
+        ]
+      },
+      {
+        "heading": "Creator‑owned projects and film work",
+        "paragraphs": [
+          "After his work for major publishers, Miller turned to creator‑owned titles such as Sin City, a stark black‑and‑white noir series, and 300, a stylised account of the Battle of Thermopylae. Both comics were adapted for the screen; Miller co‑directed the 2005 Sin City film with Robert Rodriguez and returned for its 2014 sequel. Zack Snyder’s 2007 movie 300 also drew heavily from Miller’s graphic novel."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What caused Frank Miller’s death?",
+        "answer": "His family said he died of atherosclerotic cardiovascular disease at a New York hospital."
+      },
+      {
+        "question": "Which comic series did Miller first work on at Marvel?",
+        "answer": "He began on Daredevil in 1979, first as an artist and later as writer."
+      },
+      {
+        "question": "Who announced Miller’s death publicly?",
+        "answer": "His older brother Steve Miller posted the news on Instagram, accompanied by a statement from CEO Silenn Thomas of Frank Miller Ink."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/books/frank-miller-dies-at-69-the-dark-knight-returns-sin-city-creator-leaves-behind-a-transformative-comicbook-legacy/article71794312.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/entertainment/hollywood/batman-sin-city-creator-frank-miller-dies-at-69-101796798388579.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1796836663942-7gbk",
+    "slug": "world-chess-championship-highlights",
+    "lang": "en",
+    "title": "World Chess Championship HIGHLIGHTS: Sindarov beats Gukesh in Game 12, moves within reach of World Championship title",
+    "seoTitle": "Sindarov defeats Gukesh in World Chess Championship Game 12",
+    "excerpt": "Javokhir Sindarov beat defending champion Dommaraju Gukesh on move 33 in Geneva, moving 7‑5 ahead with two games left.",
+    "category": "sports",
+    "categoryLabel": "Sports",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-08T17:34:33.000Z",
+    "updatedAt": "2026-12-09T17:17:43.942Z",
+    "displayDate": "Dec 8, 2026",
+    "displayTime": "5:34 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/world-chess-championship-highlights",
+    "coverAlt": "World Chess Championship HIGHLIGHTS: Sindarov beats Gukesh in Game 12, moves within reach of World Championship title",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Sports",
+      "Javokhir Sindarov",
+      "Dommaraju Gukesh",
+      "World Chess Championship",
+      "Geneva",
+      "Fondation Martin Bodmer"
+    ],
+    "directAnswer": "On December 8, 2026, at the Fondation Martin Bodmer in Geneva, Uzbek Grandmaster Javokhir Sindarov defeated Indian Grandmaster Dommaraju Gukesh when Gukesh resigned on the 33rd move of Game 12. The win gave Sindarov a 7‑5 lead in the match, leaving two games remaining in which he needs only half a point to clinch the world title.",
+    "keyTakeaways": [
+      "Sindarov won Game 12 after Gukesh resigned on move 33, putting the Uzbek challenger 7‑5 up in the championship.",
+      "Gukesh entered the game with the white pieces after a stunning victory in Game 11, but a blunder on move 25 and time pressure contributed to his loss.",
+      "Sindarov’s faster clock play and efficient responses have been highlighted as key factors distinguishing him from Gukesh’s previous opponent, Ding Liren.",
+      "Game 13 is scheduled for December 10, with Gukesh again on white and Sindarov needing only half a point to become world champion."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Sports"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 8, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Game 12 Outcome in Geneva",
+        "paragraphs": [
+          "Javokhir Sindarov, the 21‑year‑old Uzbek grandmaster, secured a victory over defending champion Dommaraju Gukesh when the Indian resigned on the 33rd move of their twelfth encounter. The match took place at the Fondation Martin Bodmer in Geneva on Tuesday, December 8, 2026. Sindarov was playing with the black pieces and delivered a queen check that forced Gukesh’s resignation, ending the game decisively."
+        ]
+      },
+      {
+        "heading": "Scoreline and Upcoming Schedule",
+        "paragraphs": [
+          "The result moved Sindarov ahead with a 7‑5 score, meaning he now requires only half a point from the final two games to claim the world title. Game 13 is slated for December 10, and Gukesh will again have the white pieces. A rest day separates the two remaining contests, giving both players a brief interval before the match concludes."
+        ]
+      },
+      {
+        "heading": "Critical Moments and Time Pressure",
+        "paragraphs": [
+          "During Game 12, Gukesh made a weak rook move that Sindarov answered with a precise bishop reply, shifting the balance. Gukesh’s king blunder on move 25 compounded his difficulties, and he fell about 30 minutes behind on the clock while Sindarov enjoyed a 25‑minute lead. The combination of the tactical error and time deficit led Gukesh to resign, according to the match report."
+        ]
+      },
+      {
+        "heading": "Strategic Contrast Between Players",
+        "paragraphs": [
+          "Analysts note that Gukesh’s strengths—deep opening preparation, extensive calculation and willingness to take risks—have remained consistent since his 2024 challenge against Ding Liren. However, Sindarov’s responses have been sharper and more time‑efficient, allowing him to neutralise Gukesh’s initiatives more effectively. While Ding often burned time under pressure, Sindarov’s intuitive, faster play has enabled him to weaponise the clock, a factor highlighted in the Hindustan Times analysis."
+        ]
+      },
+      {
+        "heading": "Comparative Insights and Peer Influence",
+        "paragraphs": [
+          "The Hindustan Times article contrasts Gukesh’s 2024 match, where Ding’s slower reactions gave Gukesh room to exploit time, with the 2026 contest where Sindarov’s quick recovery limited Gukesh’s impact. It also mentions Arjun Erigaisi, whose blend of deep preparation and rapid intuition mirrors Sindarov’s style and has exposed Gukesh’s recurring weaknesses in time management and risk‑taking during other 2026 events."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What was the final score after Game 12?",
+        "answer": "Sindarov led 7‑5 after Gukesh resigned on move 33."
+      },
+      {
+        "question": "When and where is Game 13 scheduled?",
+        "answer": "Game 13 will be played on December 10 at the same venue, with Gukesh having the white pieces."
+      },
+      {
+        "question": "How did time management affect the match?",
+        "answer": "Sindarov was about 25 minutes ahead on the clock, while Gukesh lagged by roughly 30 minutes, influencing the outcome of Game 12."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/sport/world-chess-championship-game-12-live-updates-gukesh-vs-sindarov-december-8-2026/article71791149.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/sports/world-chess-championship/world-chess-championship-same-gukesh-different-challenge-101796831894301.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1796712819631-pnt7",
     "slug": "suspended-aap-mp-kang-seeks-lok-sabha",
     "lang": "en",
