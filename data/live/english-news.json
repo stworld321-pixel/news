@@ -1,5 +1,316 @@
 [
   {
+    "id": "en-live-1796927093449-opz2",
+    "slug": "supreme-court-seeks-bengal-s-response",
+    "lang": "en",
+    "title": "Supreme Court seeks Bengal’s response on plea alleging denial of benefits to deleted voters",
+    "seoTitle": "Supreme Court seeks Bengal’s response on plea alleging",
+    "excerpt": "The Supreme Court sought West Bengal’s response to a plea alleging that voters removed in the special intensive revision are being denied welfare benefits.",
+    "category": "world",
+    "categoryLabel": "World",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-10T17:57:28.000Z",
+    "updatedAt": "2026-12-10T18:24:53.449Z",
+    "displayDate": "Dec 10, 2026",
+    "displayTime": "5:57 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/supreme-court-seeks-bengal-s-response",
+    "coverAlt": "Supreme Court seeks Bengal’s response on plea alleging denial of benefits to deleted voters",
+    "authorId": "editorial-desk",
+    "tags": [
+      "World",
+      "Supreme Court",
+      "West Bengal government",
+      "Prashant Bhushan",
+      "Tushar Mehta",
+      "Election Commission of India"
+    ],
+    "directAnswer": "The Supreme Court on Thursday asked the West Bengal government to reply to a petition that claims voters whose names were deleted from the electoral roll during the special intensive revision are losing access to schemes such as Annapurna Yojana, the Public Distribution System and caste‑certificate benefits. The bench set a hearing for Dec 18, before the court’s Christmas recess, to obtain the state’s written response.",
+    "keyTakeaways": [
+      "Advocates Prashant Bhushan and Neha Rathi argued that deleted voters, many from vulnerable groups, are being barred from welfare schemes.",
+      "Solicitor General Tushar Mehta denied the allegations and said the state would file a response.",
+      "The court directed the Election Commission to prioritize appeals from the Kolkata Municipal Corporation area, where over 61,600 voters are awaiting tribunal decisions."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "World"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 10, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Supreme Court Sets Deadline for West Bengal’s Reply",
+        "paragraphs": [
+          "On Thursday, a three‑judge bench led by Chief Justice of India Surya Kant asked the West Bengal government to submit a response to a petition that alleges denial of welfare benefits to voters removed in the special intensive revision (SIR). The bench scheduled a hearing for December 18, the last working day before the court’s Christmas vacation, after the petitioners pressed for an earlier date than the originally planned January hearing."
+        ]
+      },
+      {
+        "heading": "Petitioners Claim Welfare Exclusion After SIR Deletions",
+        "paragraphs": [
+          "Advocates Prashant Bhushan and Neha Rathi, representing Congress leader Prasenjit Bose, told the court that many of the voters deleted across West Bengal belong to vulnerable communities. They said state notifications now link post‑SIR electoral‑roll status with eligibility for schemes such as Annapurna Yojana, the Public Distribution System, youth‑unemployment programmes, caste‑certificate issuance and medical‑insurance schemes. The petitioners also cited instances of detention and deportation tied to those notifications."
+        ]
+      },
+      {
+        "heading": "State’s Position and Counter‑Arguments",
+        "paragraphs": [
+          "Solicitor General Tushar Mehta, appearing for the West Bengal government, rejected the claim, stating he had been “wrongly instructed” by his clients and that he would file a correct response. He asserted that the allegations of benefit denial were inaccurate. The bench, which also included Justices Joymalya Bagchi and V Mohana, accepted the request to keep the matter for a December 18 hearing and asked the state to file its reply."
+        ]
+      },
+      {
+        "heading": "Background on Electoral‑Roll Revision and Tribunal Backlog",
+        "paragraphs": [
+          "In the filing, a Supreme Court directive dated November 23 is cited, directing the Election Commission of India to separate appeals from excluded voters so they receive priority hearings at SIR tribunals. Records attached to the commission’s note indicated that more than 61,600 voters in the Kolkata Municipal Corporation area are awaiting tribunal decisions on their exclusion. The commission also reported that the 19 SIR tribunals had disposed of a little over one case each so far."
+        ]
+      },
+      {
+        "heading": "Reference to Prior Supreme Court Rulings",
+        "paragraphs": [
+          "Bhushan reminded the bench that a May ruling upholding the SIR in Bihar clarified that removal from the electoral roll should not automatically strip citizens of other benefits. He argued that West Bengal’s notifications contradict that principle by making SIR status a basis for re‑verification of beneficiaries across multiple schemes. The petition also highlighted a door‑to‑door verification drive by West Bengal police that was restrained by the Calcutta High Court."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What did the Supreme Court ask the West Bengal government to do?",
+        "answer": "The court asked the state to file a response to the petition alleging denial of welfare benefits to voters deleted in the SIR, with a hearing set for Dec 18."
+      },
+      {
+        "question": "Which welfare schemes are said to be affected by the SIR notifications?",
+        "answer": "The petition lists Annapurna Yojana, the Public Distribution System, schemes for unemployed youth, caste‑certificate issuance and medical‑insurance schemes as being linked to SIR status."
+      },
+      {
+        "question": "How many voters in Kolkata are waiting for tribunal decisions?",
+        "answer": "Records show that over 61,600 voters in the Kolkata Municipal Corporation area are awaiting appeals before the SIR tribunals."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/west-bengal/supreme-court-seeks-bengals-response-on-plea-alleging-denial-of-benefits-to-deleted-voters/article71800894.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/sc-seeks-bengal-government-s-response-over-welfare-benefits-denied-to-voters-deleted-in-sir-101796920731860.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1796927353047-42ax",
+    "slug": "courts-playground-political-battles",
+    "lang": "en",
+    "title": "Courts not a playground for political battles: Supreme Court",
+    "excerpt": "The Supreme Court on Dec 10, 2026 said courts will not become a stage for partisan fights while hearing petitions linked to the 2015 cash‑for‑vote scandal involving Telangana chief minister A Revanth Reddy.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-10T17:43:48.000Z",
+    "updatedAt": "2026-12-10T18:29:13.047Z",
+    "displayDate": "Dec 10, 2026",
+    "displayTime": "5:43 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/courts-playground-political-battles",
+    "coverAlt": "Courts not a playground for political battles: Supreme Court",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "A Revanth Reddy",
+      "Supreme Court of India",
+      "Bharat Rashtra Samithi",
+      "Prevention of Corruption Act",
+      "Telangana"
+    ],
+    "directAnswer": "On December 10, 2026 the Supreme Court, led by Chief Justice Surya Kant, refused to let the 2015 cash‑for‑vote case turn into a political showdown. The bench reserved its decision on petitions filed by Telangana chief minister A Revanth Reddy and co‑accused Sandra Venkata Veeraiah, focusing instead on whether the alleged payment constitutes abetment under anti‑corruption law.",
+    "keyTakeaways": [
+      "The Supreme Court heard intervention applications from members of the Bharat Rashtra Samithi while hearing the cash‑for‑vote petitions.",
+      "The bench will not decide if the Legislative Council election qualifies as a public election, but will examine the alleged offer as possible abetment.",
+      "Petitions challenging the Prevention of Corruption Act proceedings were filed by Reddy and Veeraiah, and the court had previously stayed trial‑court actions in August 2021."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 10, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Supreme Court rejects politicisation of cash‑for‑vote case",
+        "paragraphs": [
+          "On Thursday, December 10, 2026, the Supreme Court heard applications related to the 2015 cash‑for‑vote investigation involving Telangana chief minister A Revanth Reddy. A three‑judge bench, headed by Chief Justice Surya Kant, said the judiciary would not serve as a venue for partisan conflict. The observation came while the court considered petitions seeking to close the criminal proceedings that began after Reddy was arrested by the Telangana Anti‑Corruption Bureau.",
+          "The bench consisted of Justices Joymalya Bagchi and V. Mohana, alongside the chief justice. They listened to senior advocate Siddharth Luthra for the petitioner and senior advocate Gaurav Agarwal for the state. Both lawyers raised technical questions about the nature of the Legislative Council poll and whether the alleged payment fit the definition of abetment under the Prevention of Corruption Act."
+        ]
+      },
+      {
+        "heading": "Background of the 2015 allegation",
+        "paragraphs": [
+          "The controversy dates to May 31, 2015, when Reddy, then a Telugu Desam Party MLA, was detained for allegedly offering nominated MLA Elvis Stephenson an advance of ₹50 lakh to either refrain from voting or to support the TDP in the Council election scheduled for June 1, 2015. Stephenson’s complaint further claimed that a total of ₹2 crore was promised to influence the outcome against the then‑ruling TRS party.",
+          "The anti‑corruption bureau charged Reddy and co‑accused Sandra Venkata Veeraiah under the Prevention of Corruption Act. The case also attracted attention from political rivals, prompting intervention requests from members of the Bharat Rashtra Samithi, the party that succeeded the TRS and now opposes Reddy."
+        ]
+      },
+      {
+        "heading": "Court’s limited scope of review",
+        "paragraphs": [
+          "The Supreme Court declined to rule on whether the Legislative Council election qualifies as a public election, stating it would not address that issue at this stage. Instead, the judges said they would focus on whether the alleged payment, made directly by the accused, could be treated as abetment under the anti‑corruption statute.",
+          "Justice Bagchi reminded counsel that the money was handed over by the client and that his presence at the transaction must be considered when determining if the act amounts to abetment. The bench therefore set aside the broader electoral question to examine the specific charge of facilitating a bribe."
+        ]
+      },
+      {
+        "heading": "Procedural history and next steps",
+        "paragraphs": [
+          "Reddy and Veeraiah filed petitions challenging the criminal case, and the Supreme Court issued a notice on those petitions in August 2021, subsequently staying further trial‑court proceedings. In 2024, a distinct petition to name Andhra Pradesh chief minister N. Chandrababu Naidu as a defendant was denied, providing the TDP leader with relief.",
+          "After Reddy assumed the Telangana chief ministership, four BRS legislators sought to move the trial out of the state. The Supreme Court denied that request in September 2024, directing that Reddy should not interfere with the ongoing prosecution. The current hearing on December 10, 2026, therefore centers on the abetment issue, with the final verdict still pending."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What did the Supreme Court say about political battles in courts?",
+        "answer": "Chief Justice Surya Kant warned that the judiciary will not become a stage for political rivalry and will not entertain such disputes."
+      },
+      {
+        "question": "What specific legal question will the bench examine?",
+        "answer": "The judges will look at whether the alleged payment constitutes abetment under the Prevention of Corruption Act."
+      },
+      {
+        "question": "Has the court decided if the Council election is a public election?",
+        "answer": "No, the bench said it will not address that matter at this time."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/2015-cash-for-vote-case-wont-allow-this-matter-to-become-political-battle-in-court-says-supreme-court/article71799380.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/courts-not-playground-for-political-battles-sc-tells-rivals-reserves-order-on-revanth-reddy-plea-101796900448902.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1796928370646-593i",
+    "slug": "indian-super-league-bengaluru-fc-edges",
+    "lang": "en",
+    "title": "Indian Super League: Bengaluru FC edges Mohun Bagan, climbs to the summit",
+    "seoTitle": "Bengaluru FC beats Mohun Bagan 1-0 to lead ISL table",
+    "excerpt": "Bengaluru FC secured a 1-0 win over Mohun Bagan at Salt Lake Stadium, moving to the top of the Indian Super League standings.",
+    "category": "sports",
+    "categoryLabel": "Sports",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-09T17:52:08.000Z",
+    "updatedAt": "2026-12-10T18:46:10.646Z",
+    "displayDate": "Dec 9, 2026",
+    "displayTime": "5:52 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/indian-super-league-bengaluru-fc-edges",
+    "coverAlt": "Indian Super League: Bengaluru FC edges Mohun Bagan, climbs to the summit",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Sports",
+      "Bengaluru FC",
+      "Mohun Bagan",
+      "Salt Lake Stadium",
+      "Gurpreet Singh Sandhu"
+    ],
+    "directAnswer": "Bengaluru FC defeated Mohun Bagan Super Giant 1-0 at Salt Lake Stadium on Wednesday, with an own‑goal by defender Abhishek Singh in the 41st minute. The victory lifted Bengaluru to 19 points from seven matches, placing them at the summit of the ISL table.",
+    "keyTakeaways": [
+      "Bengaluru FC won 1-0 thanks to a 41st‑minute own‑goal by Abhishek Singh.",
+      "The match was played at Salt Lake Stadium in Kolkata on Wednesday.",
+      "Both teams finished with 19 points, but Bengaluru moved ahead on games played."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Sports"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 9, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Match outcome and decisive moment",
+        "paragraphs": [
+          "Bengaluru FC edged Mohun Bagan Super Giant 1-0 at Salt Lake Stadium on Wednesday, according to The Hindu. The only goal came in the 41st minute when Borja Martinez’s strike deflected off Mohun Bagan defender Abhishek Singh and crossed the line. The own‑goal proved decisive and gave Bengaluru three points, moving them to the top of the Indian Super League standings after seven rounds."
+        ]
+      },
+      {
+        "heading": "Team line‑ups and injuries",
+        "paragraphs": [
+          "Mohun Bagan entered the match without regular centre‑back Alberto Rodriguez, who was ruled out by injury, as reported by both sources. Rahul Bheke started despite not being fully fit but withdrew in the 20th minute with a suspected hamstring problem, prompting the introduction of Alex Saji. Bengaluru fielded a forward line that included Martinez, Ryan Williams and former Bagan player Ashique Kuruniyan, and later added Samir Zeljkovic and Manvir Singh at halftime."
+        ]
+      },
+      {
+        "heading": "Second‑half action and key saves",
+        "paragraphs": [
+          "After the break, Bengaluru increased pressure, with Lee Erwin entering in the 66th minute to bolster the attack. In the 76th minute Williams failed to finish a cross from Martinez, missing a chance to double the lead. Goalkeeper Gurpreet Singh Sandhu denied Erwin with a spectacular reflex save in the 86th minute as Mohun Bagan pushed for an equaliser, according to Hindustan Times."
+        ]
+      },
+      {
+        "heading": "Statistical impact on the league table",
+        "paragraphs": [
+          "The win took Bengaluru FC to 19 points from seven matches, placing them at the summit of the ISL table, according to both reports. Mohun Bagan also sit on 19 points but have played two more games, leaving them second on goal difference (+8 for Bengaluru versus +4 for Mohun Bagan). The result also kept Bengaluru’s unbeaten run intact."
+        ]
+      },
+      {
+        "heading": "Physicality and fouls",
+        "paragraphs": [
+          "The encounter was described as cagey and physical. Hindustan Times noted that Bengaluru committed 17 fouls while Mohun Bagan recorded seven, reflecting the aggressive midfield marking employed by Bengaluru. Ryan Williams shrugged off a challenge from Anirudh Thapa and drove forward, creating space that allowed Martinez to shoot, leading to the decisive deflection."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Who scored the winning goal in the Bengaluru vs Mohun Bagan match?",
+        "answer": "The winning goal was an own‑goal by Mohun Bagan defender Abhishek Singh after his touch on Borja Martinez’s shot."
+      },
+      {
+        "question": "What was the impact of the result on the ISL standings?",
+        "answer": "Bengaluru moved to the top with 19 points from seven games, while Mohun Bagan stayed second with the same points but from nine games."
+      },
+      {
+        "question": "Did any player miss the match due to injury?",
+        "answer": "Mohun Bagan were without defender Alberto Rodriguez and saw Rahul Bheke leave the field with a suspected hamstring injury."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/sport/football/bengaluru-fc-edges-mohun-bagan-climbs-to-the-summit/article71797085.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/sports/football/bengaluru-fc-stun-mohun-bagan-in-kolkata-to-go-top-of-isl-table-101796834680061.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1796835251451-fce1",
     "slug": "congress-brings-confidence-motion",
     "lang": "en",
