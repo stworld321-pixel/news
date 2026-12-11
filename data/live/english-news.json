@@ -1,5 +1,206 @@
 [
   {
+    "id": "en-live-1797018289557-925l",
+    "slug": "alliance-prashant-kishor-party-prove",
+    "lang": "en",
+    "title": "Alliance with Prashant Kishor and his party will prove ‘political hara-kiri’: Bihar Congress leaders",
+    "seoTitle": "Alliance with Prashant Kishor and his party will prove",
+    "excerpt": "Bihar Congress leaders say joining Prashant Kishor’s Jan Suraaj Party and breaking with RJD would be political self‑destruction.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-11T17:44:43.000Z",
+    "updatedAt": "2026-12-11T19:44:49.557Z",
+    "displayDate": "Dec 11, 2026",
+    "displayTime": "5:44 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/alliance-prashant-kishor-party-prove",
+    "coverAlt": "Alliance with Prashant Kishor and his party will prove ‘political hara-kiri’: Bihar Congress leaders",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "Prashant Kishor",
+      "Bihar Congress",
+      "Rashtriya Janata Dal",
+      "Kishore Kumar Jha"
+    ],
+    "directAnswer": "Bihar Congress leaders warned that forming an alliance with Prashant Kishor’s Jan Suraaj Party while breaking the long‑standing tie with the Rashtriya Janata Dal would amount to political hara‑kiri. The warning was voiced ahead of a party meeting in Patna on December 15, where the decision on the RJD tie‑up is expected to be finalised.",
+    "keyTakeaways": [
+      "Senior Congress figures in Bihar, including Kishore Kumar Jha and Rajesh Ram, have called a potential alliance with Prashant Kishor a political self‑destruction.",
+      "The party’s meeting to decide on the RJD relationship is scheduled for December 15 at the BPCC headquarters in Patna.",
+      "Prashant Kishor, the founder of the Jan Suraaj Party and sole MLA from Bankipur, has said he would ally with Congress only if it ends its tie‑up with RJD."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 11, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Congress leaders object to Kishor tie‑up",
+        "paragraphs": [
+          "Before the Bihar Pradesh Congress Committee convenes on Dec. 15 at its Patna headquarters, senior officials cautioned that joining forces with Prashant Kishor’s Jan Suraaj Party would amount to political suicide. They argued that breaking the three‑decade alliance with the Rashtriya Janata Dal (RJD) is a long‑standing demand, and joining Kishor’s party would damage Congress’s prospects. The remarks were reported by The Hindu.",
+          "Kishore Kumar Jha, a former Congress Working Committee member, told The Hindu that the party’s demand to sever ties with RJD stems from the perception that the Lalu‑led party prioritises its own growth over Congress. He said the decision on the RJD split is likely to be taken on December 15, after the meeting. Jha also described a possible Kishor alliance as a “fallen from the sky to a date‑palm” scenario."
+        ]
+      },
+      {
+        "heading": "Kishor’s conditions for an alliance",
+        "paragraphs": [
+          "Prashant Kishor, founder of the Jan Suraaj Party and the party’s lone MLA from Bankipur, has publicly stated he is ready to ally with Congress only if the latter ends its partnership with RJD. Kishor praised Rahul Gandhi’s current political stance and indicated that a break with RJD could give his party access to about 17% of the Muslim vote in Bihar, according to The Hindu.",
+          "Kishor’s proposal comes as three RJD MPs voted in favour of delimitation‑linked bills in the Lok Sabha, a move that Congress leaders cite as evidence that RJD is drifting toward the BJP and RSS ideology. The Hindu quoted party officials saying this vote underscores the need to reconsider the alliance."
+        ]
+      },
+      {
+        "heading": "Congress delegation visits Patna",
+        "paragraphs": [
+          "The Hindu reported that Congress MP and party general secretary Randeep Singh Surjewala will reach Patna on Dec. 12 for a four‑day stay. He is expected to stay until the December 15 meeting and return to Delhi with the outcome of any decision on the RJD tie‑up. Party spokesperson Asit Nath Tiwari said Surjewala will leave after the meeting, taking the final stance back to the national leadership.",
+          "Bihar Congress President Rajesh Ram and other state leaders have recently asserted that the alliance with RJD has already been effectively snapped, with only formalities remaining. They pointed to the recent RJD MPs’ support for delimitation bills as proof that the coalition “dharm” has been broken, according to statements collected by The Hindu."
+        ]
+      },
+      {
+        "heading": "Implications for Bihar politics",
+        "paragraphs": [
+          "If Congress decides to break with RJD and pursue a partnership with Kishor’s Jan Suraaj Party, the party could potentially tap into the 17% Muslim vote that Kishor claims to command. However, senior leaders warn that such a shift could alienate traditional Congress supporters and be seen as self‑inflicted damage, a view expressed by multiple Bihar leaders in The Hindu.",
+          "The upcoming BPCC meeting on December 15 will determine whether the long‑standing Congress‑RJD alliance survives. No confirmation has been reported that any decision has been made yet, and the party’s stance remains under discussion as of the latest reports."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What condition has Prashant Kishor set for an alliance with Congress in Bihar?",
+        "answer": "Kishor said he would ally with Congress only if the party ends its tie‑up with the Rashtriya Janata Dal."
+      },
+      {
+        "question": "When is the Bihar Congress leadership meeting scheduled?",
+        "answer": "The meeting is set for December 15 at the BPCC headquarters in Patna."
+      },
+      {
+        "question": "Has any decision been announced about breaking the Congress‑RJD alliance?",
+        "answer": "No decision has been reported; the outcome is expected after the December 15 meeting."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/bihar/alliance-with-prashant-kishor-and-his-party-will-prove-political-hara-kiri-bihar-congress-leaders/article71803878.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/prashant-kishor-open-to-alliance-with-congress-in-bihar-if-party-snaps-ties-with-rjd-it-must-atone-for-mistakes-101796999118807.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1797018714636-1ymr",
+    "slug": "love-war-trailer-ranbir-kapoor-alia",
+    "lang": "en",
+    "title": "‘Love & War’ trailer: Ranbir Kapoor, Alia Bhatt and Vicky Kaushal show promise in Bhansali’s epic saga",
+    "seoTitle": "‘Love & War’ trailer: Ranbir Kapoor, Alia Bhatt and Vicky",
+    "excerpt": "The trailer for Sanjay Leela Bhansali's delayed epic 'Love & War' debuted on Dec 10, 2026, introducing air‑force officers and a club dancer, with a Jan 21, 2027 release set.",
+    "category": "entertainment",
+    "categoryLabel": "Entertainment",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-11T08:52:31.000Z",
+    "updatedAt": "2026-12-11T19:51:54.636Z",
+    "displayDate": "Dec 11, 2026",
+    "displayTime": "8:52 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/love-war-trailer-ranbir-kapoor-alia",
+    "coverAlt": "‘Love & War’ trailer: Ranbir Kapoor, Alia Bhatt and Vicky Kaushal show promise in Bhansali’s epic saga",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Entertainment",
+      "Ranbir Kapoor",
+      "Alia Bhatt",
+      "Vicky Kaushal",
+      "Sanjay Leela Bhansali",
+      "Love & War"
+    ],
+    "directAnswer": "The trailer for Sanjay Leela Bhansali’s film 'Love & War' was released on December 10, 2026. It shows Ranbir Kapoor and Vicky Kaushal as air‑force officers who fall for Alia Bhatt’s club dancer character, and the movie is scheduled to hit theatres on January 21, 2027.",
+    "keyTakeaways": [
+      "The trailer was unveiled on Thursday, December 10, 2026, by the film’s makers.",
+      "Ranbir Kapoor and Vicky Kaushal portray air‑force officers named Samar and Karam who fall for Alia Bhatt’s dancer Rosy.",
+      "The film is co‑written by Sanjay Leela Bhansali and Ilaa Bedi Dutta and will release on January 21, 2027."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Entertainment"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 11, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Trailer Launch and Plot Outline",
+        "paragraphs": [
+          "On December 10, 2026, the makers released the first look of the upcoming film titled 'Love & War'. The short video relies heavily on visual storytelling, offering little spoken dialogue. It opens with a scene where two male characters watch the female lead perform on stage, establishing the central love triangle. The narrative follows Ranbir Kapoor’s character Samar and Vicky Kaushal’s character Karam, both serving as air‑force officers, as they become enamoured with Alia Bhatt’s club dancer Rosy. Visuals suggest a war backdrop and hint that Samar initiates conflict to protect his love for Rosy, while Karam is shown severely injured. The trailer’s heavy VFX work signals a stylistic departure from Bhansali’s previous projects."
+        ]
+      },
+      {
+        "heading": "Creative Team and Collaborations",
+        "paragraphs": [
+          "Sanjay Leela Bhansali directs and co‑writes the film alongside Ilaa Bedi Dutta, while also handling editing and co‑production with Prerna Singh. Bhansali contributes the music, with background scores composed by Sanchit Balhara and Ankit Balhara, and lyrics penned by A M Turaz, Bhansali himself, and Siddharth‑Garima. This project marks Vicky Kaushal’s first collaboration with Bhansali, and reunites Ranbir Kapoor with the director after a 19‑year gap since 'Saawariya' in 2007. Alia Bhatt returns for a second partnership with Bhansali, following 'Gangubai Kathiawadi' in 2022."
+        ]
+      },
+      {
+        "heading": "Production Timeline and Delays",
+        "paragraphs": [
+          "The film was initially announced in January 2024 with a target Christmas 2025 release. Subsequent schedule changes pushed the date to March 2026, and the latest announcement sets the theatrical debut for January 21, 2027. No further details on the reasons for the delays were provided in the sources."
+        ]
+      },
+      {
+        "heading": "Cast Roles and Visual Themes",
+        "paragraphs": [
+          "Ranbir Kapoor’s role is identified as Samar, an air‑force officer whose actions spark a war driven by his affection for Rosy. Vicky Kaushal portrays Karam, another officer who also loves Rosy and ends up badly wounded in the conflict. Alia Bhatt plays Rosy, a club dancer whose performances are central to the visual narrative. The trailer emphasizes sweeping war imagery and romantic tension, suggesting a blend of grand spectacle and intimate drama."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When is 'Love & War' scheduled to be released in theatres?",
+        "answer": "The film is set to open on January 21, 2027, according to the trailer announcement."
+      },
+      {
+        "question": "Who are the lead actors and what characters do they play?",
+        "answer": "Ranbir Kapoor plays Samar, Vicky Kaushal plays Karam, and Alia Bhatt plays the dancer Rosy."
+      },
+      {
+        "question": "What roles does Sanjay Leela Bhansali have in the film’s production?",
+        "answer": "Bhansali co‑writes, directs, edits, co‑produces, composes music and contributes lyrics for the film."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/entertainment/movies/love-amp-war-trailer-ranbir-kapoor-alia-bhatt-and-vicky-kaushal-show-promise-in-bhansalis-epic-saga/article71799063.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/entertainment/bollywood/vicky-kaushal-recalls-rehearsing-all-night-for-love-war-scenes-only-for-bhansali-to-change-it-next-morning-says-ranbir-kapoors-advice-helped-101796955000016.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1796927093449-opz2",
     "slug": "supreme-court-seeks-bengal-s-response",
     "lang": "en",
