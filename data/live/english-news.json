@@ -1,5 +1,197 @@
 [
   {
+    "id": "en-live-1797381173743-dss4",
+    "slug": "firing-outside-ekta-kapoor-s-balaji",
+    "lang": "en",
+    "title": "Firing outside Ekta Kapoor’s Balaji Telefilms office in Mumbai; no injuries reported",
+    "seoTitle": "Firing outside Ekta Kapoor’s Balaji Telefilms office in",
+    "excerpt": "Two men on a motorcycle opened fire outside Ekta Kapoor's Balaji Telefilms office in Mumbai on Dec. 15, 2026; no one was hurt.",
+    "category": "world",
+    "categoryLabel": "World",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-15T18:02:44.000Z",
+    "updatedAt": "2026-12-16T00:32:53.743Z",
+    "displayDate": "Dec 15, 2026",
+    "displayTime": "6:02 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/firing-outside-ekta-kapoor-s-balaji",
+    "coverAlt": "Firing outside Ekta Kapoor’s Balaji Telefilms office in Mumbai; no injuries reported",
+    "authorId": "editorial-desk",
+    "tags": [
+      "World",
+      "Ekta Kapoor",
+      "Balaji Telefilms",
+      "Andheri West",
+      "Lawrence Bishnoi gang",
+      "Mumbai police"
+    ],
+    "directAnswer": "On the night of Dec. 15, 2026, two unidentified men on a red motorcycle fired several rounds outside Balaji Telefilms' office in Mumbai's Andheri West. Police said no injuries were reported and are pursuing the suspects while investigating a social‑media claim that a Lawrence Bishnoi gang affiliate took responsibility.",
+    "keyTakeaways": [
+      "Police confirmed that two men on a motorcycle opened fire outside Balaji Telefilms' office on Dec. 15, 2026, and no injuries were reported.",
+      "An Instagram account linked to the Lawrence Bishnoi gang posted a claim of responsibility, but police have not verified its authenticity.",
+      "Investigators are reviewing CCTV footage, tracing the suspects' escape route, and checking social‑media posts and audio recordings for leads."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "World"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 15, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Incident details and immediate response",
+        "paragraphs": [
+          "On Tuesday night, Dec. In the Dalia Industrial Estate, within Amboli police area, two unknown men on a red motorcycle opened fire outside Balaji House on 15, 2026, as reported by a police official. The men wore blue T‑shirts and fired nine rounds before fleeing the scene. Police cordoned off the area and began gathering evidence, including CCTV footage that captured the two riders.",
+          "No injuries were reported among staff or passersby, as confirmed by the police spokesperson. The incident occurred near the offices of both Balaji Telefilms and Yash Raj Studios on Veera Desai Road in Andheri West. Police noted that the shooting was part of a series of recent threats targeting Bollywood figures, citing earlier attacks on Tiger Shroff and Rohit Shetty."
+        ]
+      },
+      {
+        "heading": "Claims of responsibility and investigation",
+        "paragraphs": [
+          "A post on social media, said to come from a Lawrence Bishnoi gang‑related account, took credit for the shooting, saying it was driven by opposition to the production house's content rather than extortion. Police said the authenticity of the claim has not been established and are tracing the origin of the post, which also mentioned a self‑identified “Ritik Boxer” as an aide of Anmol Bishnoi.",
+          "Investigators have obtained CCTV footage showing the two suspects arriving on a motorcycle and discharging fire. They are also examining an audio recording found alongside the social‑media claim. Police officers said they are checking railway stations and roads leading toward Gujarat and Nashik as part of the search for the accused."
+        ]
+      },
+      {
+        "heading": "Context and prior incidents",
+        "paragraphs": [
+          "The shooting adds to a pattern of recent attacks on high‑profile entertainment figures in Mumbai. In October, actor Tiger Shroff escaped relatively unhurt after shooters fired at his car in Juhu. Earlier in February, unidentified assailants opened fire at filmmaker Rohit Shetty's residence, also in Juhu. Police noted that each of these events was accompanied by social‑media posts citing the Lawrence Bishnoi gang.",
+          "Balaji Telefilms is jointly owned by Jeetendra Kapoor, his wife Shobha Kapoor, and their daughter Ekta Kapoor. While the motive behind the Dec. 15 firing remains unclear, police emphasized that they are hopeful of apprehending the shooters soon, given the multiple investigative leads gathered from CCTV, social‑media analysis, and on‑ground checks."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Were there any injuries in the Balaji Telefilms shooting?",
+        "answer": "Police confirmed that no injuries were reported during the incident."
+      },
+      {
+        "question": "Who claimed responsibility for the firing?",
+        "answer": "An Instagram account linked to the Lawrence Bishnoi gang posted a claim, but police have not verified its authenticity."
+      },
+      {
+        "question": "What previous attacks have targeted Bollywood personalities in Mumbai?",
+        "answer": "Recent incidents include shootings at Tiger Shroff's car in October, Rohit Shetty's home in February, and threats against Salman Khan's residence."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/cities/mumbai/firing-outside-ekta-kapoors-balaji-telefilms-office-in-mumbai-no-injuries-reported/article71819753.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/shots-fired-near-offices-of-balaji-telefilms-and-yash-raj-studios-in-mumbai-police-101797348006588.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1797381572875-rh3e",
+    "slug": "sc-crocodile-tears-shed-wilful",
+    "lang": "en",
+    "title": "SC says 'crocodile tears were shed over wilful disobedience' in Thirupparankundram temple lamp-lighting row | Updates from hearing on Dec. 15",
+    "seoTitle": "SC says 'crocodile tears were shed over wilful",
+    "excerpt": "The Supreme Court on Dec. 15 questioned Tamil Nadu officials for not complying with its order to light Karthigai Deepam on a stone pillar at Thirupparankundram.",
+    "category": "world",
+    "categoryLabel": "World",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-15T23:10:00.000Z",
+    "updatedAt": "2026-12-16T00:39:32.875Z",
+    "displayDate": "Dec 15, 2026",
+    "displayTime": "11:10 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/sc-crocodile-tears-shed-wilful",
+    "coverAlt": "SC says 'crocodile tears were shed over wilful disobedience' in Thirupparankundram temple lamp-lighting row | Updates from hearing on Dec. 15",
+    "authorId": "editorial-desk",
+    "tags": [
+      "World",
+      "Nishant Krishna",
+      "Thirupparankundram",
+      "Karthigai Deepam",
+      "Supreme Court",
+      "Tamil Nadu government"
+    ],
+    "directAnswer": "On Dec. 15, 2026, the Supreme Court reprimanded Tamil Nadu officials for failing to follow its Nov. 20 order to light the Karthigai Deepam on the Deepathoon pillar at Thirupparankundram hill. The bench asked what action had been taken against Collector Nishant Krishna and noted that Superintendent of Police N. Devanathan was discharged of contempt.",
+    "keyTakeaways": [
+      "The Supreme Court hearing on Dec. 15 focused on contempt allegations against Tamil Nadu officials for not lighting the Karthigai Deepam as ordered on Nov. 20.",
+      "Collector Nishant Krishna was identified as the nodal officer, and the bench asked the state what steps had been taken against him.",
+      "Joint Receivers reported that the lighting ceremony proceeded peacefully, but the court said the officials’ responses were disappointing."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "World"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, The New Indian Express"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 15, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Supreme Court questions Tamil Nadu’s compliance",
+        "paragraphs": [
+          "On Tuesday, Dec. 15, 2026, the Supreme Court heard arguments in a contempt case involving Tamil Nadu officials and the Madurai Collector, Nishant Krishna. The bench examined why the state had not complied with a Nov. 20 order that required the Karthigai Deepam lamp to be lit on the Deepathoon stone pillar at Thirupparankundram hill. The court described the officials’ conduct as \"crocodile tears\" over wilful disobedience.",
+          "The bench, comprising Justices Aravind Kumar and Vipul M. Pancholi, asked the state what actions had been taken against the Collector, who the court had designated as the nodal officer. The judges noted that affidavits filed by officials appeared to shift responsibility and expressed shock at the lack of decisive steps. The court also referenced a prima facie violation of Article 144, which obliges authorities to aid the Supreme Court."
+        ]
+      },
+      {
+        "heading": "Officials’ explanations and procedural details",
+        "paragraphs": [
+          "Senior advocate Gopal Subramaniam, representing the Collector, said the failure to implement the order was neither deliberate nor politically motivated. He said that, according to tradition, the Deepam is initially ignited at the Subramaniya Swamy Temple situated at the base of the hill, and later at 6 p.m.; the Supreme Court ruling additionally allowed it to be lit on the Deepathoon pillar. Subramaniam said preparations were made, but a trustees’ meeting after the temple chairman left led to the omission.",
+          "The court rejected the explanation, remarking that a slip between “the lip and the cup” was not acceptable. It emphasized that the required action was simply to light the lamp and photograph the event. The bench also noted that the Collector’s Nov. 25 report listed certain steps, yet a Dec. The affidavit numbered 10 indicated an effort to evade accountability and place it on other officials."
+        ]
+      },
+      {
+        "heading": "Compliance report and next steps",
+        "paragraphs": [
+          "Justices S. Vaidyanathan and V. Parthiban, serving as Joint Receivers, submitted a compliance report noting that the Karthigai Deepam was illuminated on the stone pillar without disturbing worshippers at the hillock dargah. The Supreme Court recorded that the Madurai Police Commissioner oversaw security, and consequently Superintendent of Police N. Devanathan was discharged of contempt.",
+          "The court ordered that contempt affidavits would not impede final arguments, and it scheduled the next hearing for Jan. 11, 2027. Counsel for the Chief Secretary may appear, and the Chief Secretary’s affidavit containing call records and WhatsApp communications from Nov. 20 to Nov. 27 will be kept with the registrar. The bench also gave the contemnors’ lawyers an opportunity to present oral arguments on contempt."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What was the Supreme Court’s main criticism of Tamil Nadu officials?",
+        "answer": "The court said officials showed \"crocodile tears\" over wilful disobedience and questioned why no action had been taken against Collector Nishant Krishna."
+      },
+      {
+        "question": "Who was discharged of contempt in the case?",
+        "answer": "Superintendent of Police N. Devanathan was discharged of contempt, as noted by the Supreme Court."
+      },
+      {
+        "question": "What did the Joint Receivers report about the lighting ceremony?",
+        "answer": "They reported that the Karthigai Deepam lighting on the Deepathoon pillar was carried out peacefully without disrupting worshippers."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/thirupparankundram-temple-lamp-lighting-supreme-court-contempt-case-live-updates-madurai-december-15-2026/article71816645.ece"
+      },
+      {
+        "name": "The New Indian Express",
+        "url": "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/15/stone-silence-cant-be-tolerated-sc-raps-tamil-nadu-govt-in-karthigai-deepam-row"
+      }
+    ]
+  },
+  {
     "id": "en-live-1797231791701-qutm",
     "slug": "wrestling-delhi-high-court-permits",
     "lang": "en",
