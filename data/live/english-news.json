@@ -1,5 +1,103 @@
 [
   {
+    "id": "en-live-1797501846166-3ndx",
+    "slug": "isl-chennaiyin-breezes-past-inter-kashi",
+    "lang": "en",
+    "title": "ISL: Chennaiyin breezes past Inter Kashi, extends hot streak",
+    "excerpt": "Chennaiyin FC secured a 2-0 win over Inter Kashi at the Jawaharlal Nehru Stadium, moving to fourth place in the ISL standings.",
+    "category": "sports",
+    "categoryLabel": "Sports",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-17T04:15:29.000Z",
+    "updatedAt": "2026-12-17T10:04:06.166Z",
+    "displayDate": "Dec 17, 2026",
+    "displayTime": "4:15 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/isl-chennaiyin-breezes-past-inter-kashi",
+    "coverAlt": "ISL: Chennaiyin breezes past Inter Kashi, extends hot streak",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Sports",
+      "Chennaiyin FC",
+      "Inter Kashi FC",
+      "Jawaharlal Nehru Stadium",
+      "Clifford Miranda",
+      "S. Prakadeswaran"
+    ],
+    "directAnswer": "Chennaiyin FC defeated Inter Kashi FC 2-0 at the Jawaharlal Nehru Stadium on Wednesday. Irfan Yadwad scored in the 34th minute and Brison Fernandes added a second in the 45th, both assisted by S. Prakadeswaran. The victory lifted Chennaiyin to fourth place with 18 points.",
+    "keyTakeaways": [
+      "Chennaiyin FC recorded their fourth consecutive ISL win, bringing their points total to 18 after ten matches.",
+      "Both goals were created by S. Prakadeswaran, who supplied the decisive passes for Irfan Yadwad and Brison Fernandes.",
+      "Inter Kashi remained winless, staying at the bottom of the table with two points from nine games."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Sports"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 17, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Match outcome and key moments",
+        "paragraphs": [
+          "Chennaiyin FC faced Inter Kashi FC at the Jawaharlal Nehru Stadium on Wednesday, delivering a businesslike 2-0 victory. Irfan Yadwad opened the scoring in the 34th minute after a cut‑back from S. Prakadeswaran was met with a header into the far corner. The second goal arrived just before halftime when Prakadeswaran’s through ball found Brison Fernandes, who turned sharply and fired a left‑footed strike into the bottom corner. The hosts kept control throughout, limiting the visitors to few clear chances."
+        ]
+      },
+      {
+        "heading": "Team form and standings impact",
+        "paragraphs": [
+          "The win extended Chennaiyin’s hot streak to four games, raising their league tally to 18 points from ten fixtures. According to the Hindustan Times, the result moved the two‑time champions into fourth place in the ISL table. The club remains unbeaten at home in six matches and unbeaten overall in seven, according to The Hindu. Inter Kashi, still bottom of the table, stayed winless after nine games, holding only two points."
+        ]
+      },
+      {
+        "heading": "Player contributions and tactics",
+        "paragraphs": [
+          "Both goals were set up by S. Prakadeswaran, who delivered a precise cut‑back for Yadwad and a well‑timed through ball for Fernandes. The Hindu noted that coach Clifford Miranda relied on Indian forwards due to the absence of Ramon Tanque, and the domestic players responded effectively. Goalkeeper Samik Mitra, drafted in for Mohammad Nawaz, faced limited action as Chennaiyin dominated possession and defensive shape. Inter Kashi attempted an aggressive press early but could not break the hosts’ rhythm."
+        ]
+      },
+      {
+        "heading": "Match statistics and flow",
+        "paragraphs": [
+          "The first half saw Chennaiyin create the majority of chances, including a dangerous cross from Nikola Stojanovic in the 24th minute that Muhammed Saheef headed narrowly wide. Inter Kashi’s Hitesh Sharma tested Mitra with a low effort in the 30th minute, but the home side continued to find space in the final third. After the break, Prakadeswaran nearly added a third assist with a curling effort that missed the target, while Inter Kashi struggled to generate clear‑cut opportunities against a well‑organised defence."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Who scored the goals for Chennaiyin FC?",
+        "answer": "Irfan Yadwad scored in the 34th minute and Brison Fernandes added a second in the 45th minute, both assisted by S. Prakadeswaran."
+      },
+      {
+        "question": "What was the impact of the win on Chennaiyin FC’s league position?",
+        "answer": "The victory moved Chennaiyin FC to fourth place in the ISL standings with 18 points after ten matches."
+      },
+      {
+        "question": "How many points does Inter Kashi have after this match?",
+        "answer": "Inter Kashi remained at the bottom of the table with two points from nine fixtures."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/sport/football/chennaiyin-breezes-past-inter-kashi-extends-hot-streak/article71823445.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/sports/football/chennaiyin-fc-beat-inter-kashi-2-0-to-move-to-fourth-in-isl-standings-101797447590272.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1797381173743-dss4",
     "slug": "firing-outside-ekta-kapoor-s-balaji",
     "lang": "en",
