@@ -1,5 +1,100 @@
 [
   {
+    "id": "en-live-1797557793877-36az",
+    "slug": "nishad-party-ends-protest-assurance-u-p",
+    "lang": "en",
+    "title": "NISHAD party ends protest after assurance from U.P. government",
+    "seoTitle": "Nishad Party ends Lucknow protest after UP govt assurance",
+    "excerpt": "Uttar Pradesh Minister Sanjay Nishad called off a day‑long protest on Dec 17, 2026 after the state promised an expert committee to study SC reservation for riverine communities.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-17T19:23:15.000Z",
+    "updatedAt": "2026-12-18T01:36:33.877Z",
+    "displayDate": "Dec 17, 2026",
+    "displayTime": "7:23 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/nishad-party-ends-protest-assurance-u-p",
+    "coverAlt": "NISHAD party ends protest after assurance from U.P. government",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "Sanjay Nishad",
+      "Uttar Pradesh government",
+      "NISHAD Party",
+      "Scheduled Caste reservation",
+      "Vinod Tawde"
+    ],
+    "directAnswer": "On December 17, 2026, Uttar Pradesh Fisheries Minister and NISHAD Party chief Sanjay Nishad halted a protest in Lucknow after the state government gave a written assurance and agreed to set up an expert committee to examine Scheduled Caste reservation for Nishad and allied riverine communities. The committee will include party intellectuals, legal and constitutional experts, and officials, and will submit a report for implementation.",
+    "keyTakeaways": [
+      "The protest was suspended after the Uttar Pradesh government promised to form an expert committee on SC reservation for Nishad communities.",
+      "Sanjay Nishad said the government expressed regret over delays and pledged to act on the committee’s recommendations.",
+      "Congress accused the demonstration of being a pre‑election drama aimed at securing more NDA seats."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 17, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Protest suspension after government assurance",
+        "paragraphs": [
+          "On Thursday, December 17, 2026, Sanjay Nishad, who serves as Uttar Pradesh Fisheries Minister and leads the NISHAD Party, announced the end of a day‑long march toward the state assembly in Lucknow. The decision followed a written assurance from the Yogi Adityanath government that it would create an expert committee to review reservation demands of the Nishad and allied riverine groups. Nishad told reporters the committee would include members of his party’s intellectual wing, legal and constitutional experts, and relevant departmental officials. He added that the committee’s report would be submitted promptly and implemented without further legal hurdles. The protest had begun earlier that day with party workers attempting to breach police barricades and several arrests made by authorities."
+        ]
+      },
+      {
+        "heading": "Details of the promised committee",
+        "paragraphs": [
+          "According to Nishad’s statement, the newly formed committee will examine all aspects of the reservation issue and aim to secure constitutional rights and protection for the fishing community. The government’s written assurance also expressed regret over the delay in addressing the community’s demands. Nishad emphasized that once the committee’s findings are delivered, the state will act quickly to implement them. He reiterated his willingness to do anything for the community’s rights, a sentiment echoed during the march when he was seen climbing a fire truck to rally supporters."
+        ]
+      },
+      {
+        "heading": "Political reactions to the protest",
+        "paragraphs": [
+          "The Bharatiya Janata Party’s Uttar Pradesh in‑charge, Vinod Tawde, posted on X that he remains with the NDA and referenced Dr. Sanjay Kumar Nishad, attaching photos of the party chief and his delegation. In contrast, senior Congress leader Anil Yadav described the demonstration as a staged drama intended to influence upcoming assembly elections. Yadav argued that Nishad, already part of the state government, was exploiting the protest to bargain for additional NDA seats, questioning why the government had not addressed the demands earlier."
+        ]
+      },
+      {
+        "heading": "Background of the reservation demand",
+        "paragraphs": [
+          "The NISHAD Party has long sought Scheduled Caste status for its constituency, which comprises riverine and fishing communities. The demand centers on securing constitutional safeguards and affirmative action benefits for these groups. Prior to the December 17 protest, the party’s supporters marched toward the assembly, attempting to break police lines, resulting in detentions. The protest aimed to pressure the Yogi Adityanath administration to act on the reservation issue that had remained unresolved for years."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why did Sanjay Nishad call off the protest?",
+        "answer": "He stopped the march after the Uttar Pradesh government gave a written assurance and agreed to form an expert committee to examine SC reservation for Nishad communities."
+      },
+      {
+        "question": "What did Congress say about the protest?",
+        "answer": "Congress senior leader Anil Yadav called it a drama staged to mislead the community and to bargain for more NDA assembly seats."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/uttar-pradesh/nishad-party-ends-protest-after-assurance-from-up-government/article71828107.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/salman-khurshid-invites-sanjay-nishad-to-join-congress-amid-protest-over-sc-status-there-is-room-here-101797495073638.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1797501846166-3ndx",
     "slug": "isl-chennaiyin-breezes-past-inter-kashi",
     "lang": "en",
