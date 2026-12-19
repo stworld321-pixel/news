@@ -1,5 +1,104 @@
 [
   {
+    "id": "en-live-1797661849294-vw50",
+    "slug": "nagaland-expects-centre-s-response-riin",
+    "lang": "en",
+    "title": "Nagaland expects Centre’s response on RIIN by mid-January: Minister Kenye",
+    "seoTitle": "Nagaland expects Centre’s response on RIIN by mid-January",
+    "excerpt": "Nagaland's minister says the state expects a central response on the Register of Indigenous Inhabitants by mid‑January after submitting requested documents.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-19T02:50:07.000Z",
+    "updatedAt": "2026-12-19T06:30:49.294Z",
+    "displayDate": "Dec 19, 2026",
+    "displayTime": "2:50 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/nagaland-expects-centre-s-response-riin",
+    "coverAlt": "Nagaland expects Centre’s response on RIIN by mid-January: Minister Kenye",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "K. G. Kenye",
+      "Neiphiu Rio",
+      "Register of Indigenous Inhabitants of Nagaland",
+      "Lok Sabha",
+      "Rajya Sabha"
+    ],
+    "directAnswer": "Nagaland's Minister K. G. Kenye said the state has submitted documents the Centre asked for and expects a reply on the Register of Indigenous Inhabitants of Nagaland (RIIN) by mid‑January. The response will allow the state to move the RIIN Bill forward in the assembly.",
+    "keyTakeaways": [
+      "Minister K. G. Kenye told reporters on Dec 18 that Nagaland has sent the Centre the documents it requested about the RIIN Bill.",
+      "The state hopes the Centre will clarify its position by mid‑January, enabling the assembly to advance the legislation.",
+      "Kenye also reiterated Nagaland's demand for two extra seats each in the Lok Sabha and Rajya Sabha, citing regional representation concerns."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 19, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "RIIN Bill awaiting Centre's clarification",
+        "paragraphs": [
+          "On Dec 18, 2026, Nagaland's Minister K. G. Kenye said the state expects the Union government to answer its queries on the Register of Indigenous Inhabitants of Nagaland (RIIN) by mid‑January. He made the statement after an emergency assembly session on Dec 11‑12, during which the RIIN Bill was sent to a select committee for further discussion. The Centre had asked for additional documentation, which the state says it has now provided. Kenye noted the state is not fully aware why the Centre sought clarification, suggesting multiple groups may have presented differing interpretations of the state's intent. The response, he added, is needed before the bill can proceed in the assembly."
+        ]
+      },
+      {
+        "heading": "Political backdrop and parliamentary representation demand",
+        "paragraphs": [
+          "Chief Minister Neiphiu Rio met a central minister on Dec 14, briefing him on Nagaland's stance, after which the Centre requested the documents Kenye referenced. While awaiting the Centre's reply, Kenye said the RIIN issue will ultimately require passage by the state legislature, and he hopes it will be settled before the next budget session. He also used the occasion to press the Union for greater parliamentary representation, arguing that Nagaland's geography and three‑region structure merit special delimitation. Currently the state holds one Lok Sabha seat, whereas smaller neighbours Manipur and Arunachal Pradesh each have two."
+        ]
+      },
+      {
+        "heading": "Specific seat increase request",
+        "paragraphs": [
+          "Kenye outlined Nagaland's request for two additional seats in both the Lok Sabha and the Rajya Sabha, which would raise its representation to three members in each house. He said each of the state's three broad regions should have at least one representative in both houses. When asked if Chief Minister Rio would raise the demand again, Kenye expressed confidence that the issue had already been discussed in the assembly and would be pursued further."
+        ]
+      },
+      {
+        "heading": "Related legislative and protest issues",
+        "paragraphs": [
+          "Kenye clarified that the earlier delay in adopting the Constitution (132nd Amendment) Bill was due to confusion, but the bill was eventually passed on the second day and required ratification by half of the state legislatures. He affirmed there were no complications and that the legislation had been fully endorsed. Separately, the Vande Mataram controversy sparked a demonstration by the Naga Students’ Federation on Dec 11, demanding a strong resolution against compulsory rendition of the national song. After being promised that the issue would be addressed in the house, the protest stopped, but the committee subsequently pulled its report, which let down the students."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When does Nagaland expect a response from the Centre on the RIIN Bill?",
+        "answer": "Minister Kenye said the state hopes to receive a reply by mid‑January."
+      },
+      {
+        "question": "What additional parliamentary seats is Nagaland seeking?",
+        "answer": "The state is asking for two more seats each in the Lok Sabha and Rajya Sabha, raising its total to three in each house."
+      },
+      {
+        "question": "What was the outcome of the Vande Mataram protest by the Naga Students’ Federation?",
+        "answer": "The protest was suspended after assurances, but the committee later withdrew its report and recommendations on the issue."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/nagaland/nagaland-expects-centres-response-on-riin-by-mid-january-minister-kenye/article71833949.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/nagaland-expects-centre-s-response-on-riin-by-mid-january-minister-kenye-101797620006731.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1797557793877-36az",
     "slug": "nishad-party-ends-protest-assurance-u-p",
     "lang": "en",
