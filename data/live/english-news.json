@@ -1,5 +1,100 @@
 [
   {
+    "id": "en-live-1797880460710-8twq",
+    "slug": "six-detained-92-crore-bom-fraud-case",
+    "lang": "en",
+    "title": "Six detained in ₹92 crore BoM fraud case",
+    "excerpt": "Pune police have detained six suspects in a ₹92‑crore cyber fraud at Bank of Maharashtra, freezing about ₹14‑₹15 crore so far.",
+    "category": "business",
+    "categoryLabel": "Business",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-21T16:59:08.000Z",
+    "updatedAt": "2026-12-21T19:14:20.710Z",
+    "displayDate": "Dec 21, 2026",
+    "displayTime": "4:59 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/six-detained-92-crore-bom-fraud-case",
+    "coverAlt": "Six detained in ₹92 crore BoM fraud case",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Business",
+      "Bank of Maharashtra",
+      "Pune police",
+      "Amitesh Kumar",
+      "cyber fraud",
+      "₹92 crore"
+    ],
+    "directAnswer": "Pune police detained six individuals suspected of siphoning roughly ₹92.5 crore from Bank of Maharashtra’s online system between Dec. 14‑17. Authorities have frozen between ₹14 crore and ₹15 crore and are tracing more than 1,100 first‑layer accounts and nearly 10,000 subsequent accounts.",
+    "keyTakeaways": [
+      "Six people from various districts of Maharashtra were taken into custody by Pune police in connection with a ₹92‑crore cyber fraud at Bank of Maharashtra.",
+      "The fraud allegedly involved tampering with the bank’s maker‑checker system and OTP facility to move funds from corporate accounts to over 1,100 first‑layer accounts and then through about 10,000 additional accounts.",
+      "Police have frozen roughly ₹14‑₹15 crore and have reversed ₹2.5 crore of transactions while investigations continue across 57 banks."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Business"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 21, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Detentions and Initial Freezing of Funds",
+        "paragraphs": [
+          "On Monday, Pune police announced the detention of six individuals linked to an alleged ₹92.5 crore cyber fraud at the state‑run Bank of Maharashtra. The suspects, hailing from Nanded, Latur and Pune, were taken into custody as part of a coordinated effort by the cyber crime unit, crime branch and other police teams. Officials reported that between ₹14 crore and ₹15 crore of the misappropriated money has been frozen to date.",
+          "Police commissioner Amitesh Kumar said the six detainees each had more than ₹10 crore credited to their bank accounts, though their precise roles remain under investigation. Preliminary interrogation and technical analysis are being used to determine how each individual participated in the scheme. The commissioner declined to comment on possible insider involvement or foreign connections, noting that the technical probe is ongoing."
+        ]
+      },
+      {
+        "heading": "Mechanics of the Alleged Fraud",
+        "paragraphs": [
+          "According to the police, the fraud took place from December 14 to 17 when cyber criminals allegedly manipulated the bank’s online maker‑checker system and OTP facility to gain unauthorized access to corporate customers’ accounts. The scheme reportedly involved 1,113 transactions across 57 banks, moving money from corporate accounts to a network of accounts.",
+          "Investigators identified roughly 1,100 first‑layer accounts that initially received the stolen funds. From these, the money was routed through more than 10,000 subsequent‑layer accounts, creating a complex web that police are now attempting to untangle. Accounts connected to the Board of Control for Cricket in India and a state rural‑road program were also affected by the fraud, underscoring its extensive scope."
+        ]
+      },
+      {
+        "heading": "Ongoing Tracing and Coordination Efforts",
+        "paragraphs": [
+          "Multiple police teams are working with central and state law‑enforcement agencies, private cyber‑security experts and officials from all 57 banks that received funds. Regular review meetings are being held to ensure any remaining money in the banking system is frozen. Police are also gathering details of cash and cheque withdrawals, including the locations where money was taken out.",
+          "In addition to freezing accounts, investigators have seized several CCTV recordings and have reversed about ₹2.5 crore of transactions back to the bank. Teams have been dispatched to several cities to identify holders of the traced accounts and to follow the transaction trail. The police say their priority is to locate and freeze the maximum possible amount still circulating."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How many people have been detained in the Bank of Maharashtra fraud case?",
+        "answer": "Six individuals from different parts of Maharashtra have been taken into custody by Pune police."
+      },
+      {
+        "question": "What amount of money has been frozen so far?",
+        "answer": "Police have frozen between ₹14 crore and ₹15 crore of the suspected ₹92 crore fraud."
+      },
+      {
+        "question": "Which banks were affected by the fraudulent transactions?",
+        "answer": "The scheme involved transactions with 57 banks, including accounts linked to the BCCI and a state rural‑road scheme."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/maharashtra/six-detained-in-92-crore-bom-fraud-case/article71842385.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/bank-of-maharashtra-cyber-fraud-6-detained-15-crore-frozen-101797848237005.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1797729084123-br1i",
     "slug": "delhi-court-directs-police-register-fir",
     "lang": "en",
