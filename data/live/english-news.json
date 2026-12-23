@@ -1,5 +1,100 @@
 [
   {
+    "id": "en-live-1797993337071-85u5",
+    "slug": "cyberattack-downs-india-meteorological",
+    "lang": "en",
+    "title": "Cyberattack downs India Meteorological Department websites for nearly a week",
+    "seoTitle": "IMD websites hit by cyberattack for nearly a week",
+    "excerpt": "A cyberattack disabled key India Meteorological Department sites for most of a week, prompting the agency to use alternate channels for weather information.",
+    "category": "world",
+    "categoryLabel": "World",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-22T20:16:49.000Z",
+    "updatedAt": "2026-12-23T02:35:37.071Z",
+    "displayDate": "Dec 22, 2026",
+    "displayTime": "8:16 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/cyberattack-downs-india-meteorological",
+    "coverAlt": "Cyberattack downs India Meteorological Department websites for nearly a week",
+    "authorId": "editorial-desk",
+    "tags": [
+      "World",
+      "M. Mohapatra",
+      "India Meteorological Department",
+      "National Informatics Centre",
+      "CERT-In"
+    ],
+    "directAnswer": "The India Meteorological Department confirmed that a cyberattack disrupted its main public website, mausam.gov.in, for almost a week. The agency said the data‑collection system remained operational and it is working to restore full functionality within the coming days.",
+    "keyTakeaways": [
+      "IMD director general M. Mohapatra told The Hindu the department faced a cyberattack that rendered its public website largely inaccessible for nearly a week.",
+      "The National Informatics Centre has been notified, and the agency is focusing on alternate sites to share weather forecasts and alerts.",
+      "The incident occurred amid heightened weather concerns, including a strong El Niño and forecasts of above‑normal winter temperatures across India."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "World"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 22, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Cyberattack disables IMD public portal",
+        "paragraphs": [
+          "The India Meteorological Department reported that a cyberattack crippled its primary public website, mausam.gov.in, for most of the previous week. Director general M. Mohapatra informed The Hindu on Tuesday, December 22, 2026, that the site, which provides daily, weekly and historical weather data, was largely offline. By late Monday, the landing page had been restored, though several internal links remained non‑functional.",
+          "Mohapatra said the National Informatics Centre had been alerted about the intrusion. He emphasized that the department’s core weather data collection and dissemination system was not affected by the attack. The agency is concentrating on using alternate platforms to continue issuing forecasts and press releases while technical teams work on full restoration."
+        ]
+      },
+      {
+        "heading": "Context of recent government cyber incidents",
+        "paragraphs": [
+          "The IMD outage follows a series of cyber incidents targeting Indian public‑sector websites this year. During September, a malware intrusion at the West Bengal State Data Centre disabled the online portals of multiple departments such as Public Works and State Police. Earlier, in August, a similar attack forced ten Uttarakhand government sites, such as the Chief Minister’s Relief Fund, to go down before backups restored service within hours.",
+          "The National Investigation Agency investigated DDoS attacks on 54 government sites under Operation Sindoor in 2025 and carried out raids at five places in August 2026. CERT‑In logged about 29.44 lakh cyber‑security incidents in 2025, an increase from 20.41 lakh the year before, although these numbers cover all sectors and are not confined to government sites."
+        ]
+      },
+      {
+        "heading": "Weather outlook during the outage",
+        "paragraphs": [
+          "The timing of the IMD website disruption coincides with a strong El Niño pattern that forecasters expect to bring above‑normal winter temperatures across much of India. Weather experts also cautioned that cyclogenesis might develop over the Bay of Bengal, while active western disturbances could bring rain and snowfall to northern areas. Despite the website issues, Mohapatra assured that the department’s weather‑data infrastructure remained intact.",
+          "He added that the agency expects full functionality of the public portal to be restored within the week ahead. In the meantime, the department is disseminating weather information through alternative channels to ensure the public continues to receive forecasts and alerts."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When did the IMD website become inaccessible?",
+        "answer": "The Hindu reported that the site was down for most of the week leading up to December 22, 2026."
+      },
+      {
+        "question": "Has the weather data collection system been impacted?",
+        "answer": "Mohapatra said the data‑collection and dissemination system was not affected by the cyberattack."
+      },
+      {
+        "question": "What other government websites have faced similar attacks this year?",
+        "answer": "Reports note malware attacks on West Bengal and Uttarakhand department sites, and a DDoS investigation covering 54 government websites in 2025."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/imd-website-cyber-attack-updates/article71843869.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/imd-website-facing-cyberattack-for-nearly-a-week-101797930935284.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1797903389925-wp03",
     "slug": "rapper-yung-dsa-declared-bigg-boss-20",
     "lang": "en",
