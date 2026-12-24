@@ -1,5 +1,421 @@
 [
   {
+    "id": "en-live-1798082727484-bwc6",
+    "slug": "winter-session-parliament-day-4-live",
+    "lang": "en",
+    "title": "Winter Session of Parliament Day 4 LIVE updates: Lok Sabha to continue debate on GST Bills; likely to adjourn early on Christmas Eve",
+    "seoTitle": "Winter Session of Parliament Day 4 LIVE updates: Lok Sabha",
+    "excerpt": "On December 24, 2026, the Lok Sabha is expected to finish its GST‑related business early, allowing MPs to travel for Christmas celebrations.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-24T03:12:41.000Z",
+    "updatedAt": "2026-12-24T03:25:27.484Z",
+    "displayDate": "Dec 24, 2026",
+    "displayTime": "3:12 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/winter-session-parliament-day-4-live",
+    "coverAlt": "Winter Session of Parliament Day 4 LIVE updates: Lok Sabha to continue debate on GST Bills; likely to adjourn early on Christmas Eve",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "Lok Sabha",
+      "Kiren Rijiju",
+      "Nirmala Sitharaman",
+      "Priyanka Gandhi Vadra",
+      "GST"
+    ],
+    "directAnswer": "On December 24, 2026, the Lok Sabha will continue debating three GST amendment bills and is likely to end its session early that day, according to government sources. The early adjournment is intended to let lawmakers return to their constituencies for Christmas celebrations, though a formal holiday was not granted.",
+    "keyTakeaways": [
+      "The Lok Sabha will discuss the Central GST Amendment Bill, Integrated GST Amendment Bill and Union Territory GST Amendment Bill on December 24, 2026.",
+      "Parliament Affairs Minister Kiren Rijiju said the day remains a working day, but MPs may take individual leave for Christmas.",
+      "Opposition leaders were told informally that proceedings would finish by noon to facilitate travel, after a request for a Christmas‑eve holiday was rejected."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 24, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "GST Bills on the agenda",
+        "paragraphs": [
+          "Day four of the winter parliamentary session sees the lower house focusing on three amendment bills linked to the Goods and Services Tax. The bills aim to codify changes approved by the GST Council in its October meeting, according to the Finance Minister’s introduction on December 23. The minister highlighted that the reforms should lower compliance costs, bring clarity to inspection processes and speed up eligible refunds. The proposals also target a reduction in disputes and aim to improve the ease of doing business."
+        ]
+      },
+      {
+        "heading": "Parliamentary schedule and early wrap‑up",
+        "paragraphs": [
+          "Government sources told PTI that the Lok Sabha is likely to conclude its business early on Thursday, December 24, 2026, to accommodate Christmas Eve travel. The Business Advisory Committee met on December 21, where opposition members asked for a holiday; the request was turned down by Minister Kiren Rijiju. A senior government official said the House will not take a full break but will finish proceedings earlier than usual, possibly by noon, to let members reach their constituencies."
+        ]
+      },
+      {
+        "heading": "Political reactions and other business",
+        "paragraphs": [
+          "Opposition leaders reported that the government has informally indicated the early finish, after several MPs wrote to Speaker Om Birla seeking a holiday. Trinamool Congress Rajya Sabha floor leader Derek O’Brien noted he heard the session would end around midday on Thursday. Meanwhile, the Lok Sabha extended the deadline for a joint panel examining a constitutional amendment concerning jailed chief ministers or prime ministers, moving it to the end of the 2027 budget session."
+        ]
+      },
+      {
+        "heading": "Additional issues raised in the session",
+        "paragraphs": [
+          "During the December 23 debate, Congress general secretary Priyanka Gandhi Vadra urged the Centre to promptly reinstate cargo operations to Lakshadweep, claiming that limits on ships transporting building materials and vital supplies have sparked a humanitarian crisis. The Finance Minister also addressed the Rajya Sabha on the Appropriation Bill, though details of that exchange were not disclosed in the reports. These items formed part of the broader legislative agenda alongside the GST bills."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Will the Lok Sabha observe a holiday on Christmas Eve?",
+        "answer": "No formal holiday was granted; the government decided to end proceedings early, allowing members to travel individually."
+      },
+      {
+        "question": "What are the three GST amendment bills intended to achieve?",
+        "answer": "According to the Finance Minister, they aim to cut compliance costs, simplify procedures and speed up refunds while reducing disputes."
+      },
+      {
+        "question": "Did the opposition receive a confirmed early adjournment time?",
+        "answer": "Opposition leaders were told informally that the House may wrap up by noon on Thursday, but no official timetable was issued."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/winter-session-of-parliament-day-4-live-updates-december-24-2026/article71851324.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/parl-sittings-may-wrap-up-early-on-christmas-eve-101798052815014.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1798083197520-9vcs",
+    "slug": "rajya-sabha-clears-amendments-anti",
+    "lang": "en",
+    "title": "Rajya Sabha clears amendments to Anti-Doping Bill",
+    "excerpt": "The Rajya Sabha approved the National Anti-Doping (Amendment) Bill on Dec 23, 2026, adding criminal penalties for doping‑related offences while exempting athletes from prosecution.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-23T17:24:01.000Z",
+    "updatedAt": "2026-12-24T03:33:17.520Z",
+    "displayDate": "Dec 23, 2026",
+    "displayTime": "5:24 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/rajya-sabha-clears-amendments-anti",
+    "coverAlt": "Rajya Sabha clears amendments to Anti-Doping Bill",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "Mansukh Mandaviya",
+      "Rajya Sabha",
+      "National Anti-Doping Amendment Bill",
+      "Ranjeet Ranjan",
+      "V. Sivadasan"
+    ],
+    "directAnswer": "On December 23, 2026, the Rajya Sabha cleared the National Anti-Doping (Amendment) Bill. The legislation introduces jail terms and fines for trafficking, selling or prescribing prohibited substances, but Union Sports Minister Mansukh Mandaviya said athletes will not face criminal charges, only sport‑specific bans.",
+    "keyTakeaways": [
+      "The Bill was passed by voice vote after the House rejected a move to refer it to a select committee.",
+      "It creates a new \"Offences and Penalties\" clause that criminalises supplying or trafficking banned substances.",
+      "Mandaviya said the law targets traders, manufacturers and coaches, not athletes or doctors providing emergency treatment."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 23, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Passage of the amendment bill",
+        "paragraphs": [
+          "The Upper House voted on Wednesday, December 23, 2026, to adopt the National Anti-Doping (Amendment) Bill. A voice vote recorded the approval after members rejected a proposal to send the measure to a parliamentary select committee. More than thirty parliamentarians voiced opinions during the debate, with the ruling party largely supporting the text and opposition members raising concerns."
+        ]
+      },
+      {
+        "heading": "Key provisions and penalties",
+        "paragraphs": [
+          "The amendment inserts a clause titled “Offences and Penalties,” establishing a statutory framework that criminalises acts such as administering, trafficking, selling or prescribing prohibited substances in sport. The bill sets jail terms ranging from five to ten years, with the highest sentence reserved for smuggling substances to minors. Fines are prescribed between ₹2 lakh and ₹5 lakh, depending on the seriousness of the offence."
+        ]
+      },
+      {
+        "heading": "Impact on athletes and medical staff",
+        "paragraphs": [
+          "Union Sports Minister Mansukh Mandaviya emphasized that athletes will not be subject to criminal prosecution under the new law; they will continue to face bans under existing sports regulations. He added that medical practitioners and drug manufacturers will be liable only when a prohibited substance is prescribed with the intent to facilitate doping. Emergency treatment involving such substances will not attract criminal liability."
+        ]
+      },
+      {
+        "heading": "Opposition concerns",
+        "paragraphs": [
+          "Congress MP Ranjeet Ranjan questioned whether the legislation would target the “kingpins” of doping networks or inadvertently penalise innocent players, doctors and coaches. She warned that excessive severity could harm non‑offending individuals. CPI(M) MP V. Sivadasan raised objections that the bill grants Union officials broad powers to conduct searches and seize items without state permission, describing the provisions as excessive."
+        ]
+      },
+      {
+        "heading": "Government rationale and broader initiatives",
+        "paragraphs": [
+          "Mandaviya linked the amendment to India’s bid to host the 2036 Olympics, saying a robust anti‑doping regime aligns with international standards. He noted that the country’s doping positivity rate fell to 1.6 percent from nearly 4 percent three years earlier. The minister also cited anti‑drug campaigns and programmes such as Khelo India and Fit India, which have involved over 4,000 athletes, as part of a wider effort to strengthen sports governance."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Will athletes face criminal charges under the new anti‑doping law?",
+        "answer": "Mandaviya said athletes will only be subject to bans under existing sports laws, not criminal prosecution."
+      },
+      {
+        "question": "What penalties does the amendment prescribe for trafficking banned substances?",
+        "answer": "The bill proposes jail terms of five to ten years and fines ranging from ₹2 lakh to ₹5 lakh, with the maximum sentence for smuggling to minors."
+      },
+      {
+        "question": "What concerns did opposition members raise about the bill?",
+        "answer": "Ranjan worried innocent players and doctors might be victimised, while Sivadasan said the law gives Union officials excessive search powers without state permission."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/rajya-sabha-clears-amendments-to-anti-doping-bill/article71850150.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/anti-doping-bill-passed-in-rajya-sabha-union-minister-mansukh-mandaviya-says-no-criminal-action-against-athletes-101798046769708.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1798083523793-lnhr",
+    "slug": "king-what-expect-shah-rukh-khan-s",
+    "lang": "en",
+    "title": "‘King’: What to expect from Shah Rukh Khan’s stylistic actioner?",
+    "seoTitle": "Shah Rukh Khan's action thriller King set for Dec 24 release",
+    "excerpt": "Shah Rukh Khan returns with the high‑octane film King, starring his daughter Suhana in her debut, slated for a December 24 theatrical launch.",
+    "category": "entertainment",
+    "categoryLabel": "Entertainment",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-23T06:26:25.000Z",
+    "updatedAt": "2026-12-24T03:38:43.793Z",
+    "displayDate": "Dec 23, 2026",
+    "displayTime": "6:26 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/king-what-expect-shah-rukh-khan-s",
+    "coverAlt": "‘King’: What to expect from Shah Rukh Khan’s stylistic actioner?",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Entertainment",
+      "Shah Rukh Khan",
+      "Suhana Khan",
+      "Anil Kapoor",
+      "Siddharth Anand",
+      "King (film)"
+    ],
+    "directAnswer": "Shah Rukh Khan will headline the action film King, which introduces his daughter Suhana Khan in her first on‑screen role. The movie, directed by Siddharth Anand and produced by Gauri Khan and Mamta Anand, is scheduled to hit Indian theatres on December 24.",
+    "keyTakeaways": [
+      "Shah Rukh Khan returns to cinemas after a three‑year gap with the action‑driven King, releasing on December 24.",
+      "The trailer, lasting three minutes and forty‑four seconds, shows two timelines and hints that Khan plays a veteran assassin inspired by the Hollywood film Leon: The Professional.",
+      "Suhana Khan makes her theatrical debut, while Anil Kapoor, Abhishek Bachchan and a supporting ensemble appear in antagonist and pivotal roles."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Entertainment"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 23, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Release details and comeback",
+        "paragraphs": [
+          "Shah Rukh Khan is set to appear on the big screen this Christmas after a three‑year period without a film release. The action‑oriented picture titled King will open in Indian theatres on December 24, according to the report. The announcement comes as the star prepares to re‑engage audiences following his recent appearance in the softer drama Dunki, directed by Rajkumar Hirani."
+        ]
+      },
+      {
+        "heading": "Creative team and trailer insights",
+        "paragraphs": [
+          "King reunites Khan with director Siddharth Anand, the filmmaker behind the recent blockbuster Pathaan. A trailer lasting three minutes and forty‑four seconds offers the first visual clues, showing Suhana Khan, in her theatrical debut, searching for her father’s character. The clip suggests the narrative will shift between two periods: one where Khan appears younger and romances Deepika, and another where he adopts a rugged, salt‑and‑pepper look reminiscent of his role in Jawan."
+        ]
+      },
+      {
+        "heading": "Story premise and inspiration",
+        "paragraphs": [
+          "Although full plot details remain undisclosed, the trailer indicates that King draws inspiration from the Hollywood film Leon: The Professional, which centered on an assassin and his protege. In the Indian version, Shah Rukh Khan appears to portray a veteran hitman. A brief dialogue in the preview has his character reflecting on the act of killing, saying there was only a feeling of the victim’s lungs drawing a final breath."
+        ]
+      },
+      {
+        "heading": "Revenge motif and antagonists",
+        "paragraphs": [
+          "The promotional material frames the film around a revenge theme. Suhana’s character vows to battle the evil forces led by Anil Kapoor, who is shown commanding a group of assassins tasked with capturing or killing Khan’s assassin. Khan’s own words in the trailer warn that seeking vengeance leads only to destruction, underscoring the moral conflict at the story’s core."
+        ]
+      },
+      {
+        "heading": "Supporting cast and villainous shades",
+        "paragraphs": [
+          "Alongside the leads, the trailer introduces Abhishek Bachchan in a role with villainous overtones, though specifics are scarce. Additional actors listed include Jackie Shroff, Jaideep Ahlawat, Arshad Warsi, Rani Mukerji and Abhay Varma, each slated for pivotal parts. The ensemble suggests a mix of seasoned performers supporting the central action‑driven plot."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When is King scheduled to be released?",
+        "answer": "The film is slated to open in theatres on December 24."
+      },
+      {
+        "question": "Who makes her film debut in King?",
+        "answer": "Suhana Khan appears in her theatrical debut, playing a character searching for her father."
+      },
+      {
+        "question": "Which Hollywood movie inspired King’s storyline?",
+        "answer": "The trailer indicates that King is inspired by the film Leon: The Professional."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/entertainment/movies/king-what-to-expect-from-shah-rukh-khans-stylistic-actioner/article71844907.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/entertainment/bollywood/inside-anil-kapoor-70th-birthday-bash-shah-rukh-khan-hugs-king-co-star-akshay-kumar-and-r-madhavan-crack-up-guests-as-they-arrive-with-balloons-101798076273837.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1798083786900-3hs8",
+    "slug": "itbp-signs-mou-denzong-cooperative",
+    "lang": "en",
+    "title": "ITBP Signs MoU with Denzong Cooperative",
+    "excerpt": "The Indo‑Tibetan Border Police signed an MoU with Sikkim's Denzong Cooperative to buy trout, chicken and eggs from border‑area villages.",
+    "category": "world",
+    "categoryLabel": "World",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-24T03:10:00.000Z",
+    "updatedAt": "2026-12-24T03:43:06.900Z",
+    "displayDate": "Dec 24, 2026",
+    "displayTime": "3:10 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/itbp-signs-mou-denzong-cooperative",
+    "coverAlt": "ITBP Signs MoU with Denzong Cooperative",
+    "authorId": "editorial-desk",
+    "tags": [
+      "World",
+      "Indo‑Tibetan Border Police",
+      "Denzong Cooperative",
+      "Sikkim",
+      "trout farming",
+      "rural livelihood"
+    ],
+    "directAnswer": "The Indo‑Tibetan Border Police (ITBP) has entered into a Memorandum of Understanding with the Denzong Cooperative of the Sikkim Government. The agreement will see the force purchase locally produced trout fish, poultry and eggs, creating a direct market link between the security agency and rural producers in Sikkim's border villages.",
+    "keyTakeaways": [
+      "ITBP and Denzong Cooperative signed an MoU to procure trout, chicken and eggs from Sikkim’s border villages.",
+      "The arrangement is intended to give local farmers, poultry producers and fish growers a regular market for their products.",
+      "The partnership aims to support sustainable livelihood opportunities and strengthen cooperative participation in local economic development."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "World"
+      },
+      {
+        "label": "Sources",
+        "value": "Indian Cooperative, PW, Jagran Josh"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 24, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "MoU signing and purpose",
+        "paragraphs": [
+          "The Indo‑Tibetan Border Police formalised a partnership with the Denzong Cooperative, an entity of the Sikkim Government, through a Memorandum of Understanding. The agreement focuses on sourcing trout fish, chicken and eggs from the state’s vibrant villages. Indian Cooperative says the initiative aims to boost livelihoods and reinforce the rural economy of border regions. The MoU creates a direct procurement channel between the force and local producers."
+        ]
+      },
+      {
+        "heading": "Scope of procurement",
+        "paragraphs": [
+          "Under the terms of the MoU, the ITBP will buy trout, poultry and eggs that are produced locally. Indian Cooperative notes that the procurement will meet the force’s requirements while linking producers directly to a reliable buyer. The arrangement covers all three product categories, ensuring that each is sourced from the villages along the border. This structure is meant to provide a steady market for the producers involved."
+        ]
+      },
+      {
+        "heading": "Impact on local producers",
+        "paragraphs": [
+          "The initiative is expected to give farmers, fish growers and poultry operators a regular outlet for their output. Indian Cooperative states that the direct market linkage should generate additional income for rural households. By tying procurement to the security force, the agreement seeks to encourage continued agricultural, poultry and fisheries activities in the region. The cooperative highlights that such income streams can bolster participation in local economic development."
+        ]
+      },
+      {
+        "heading": "Broader economic objectives",
+        "paragraphs": [
+          "The MoU aligns with efforts to support sustainable livelihood opportunities in border villages, according to Indian Cooperative. By procuring locally, the ITBP contributes to the participation of cooperative institutions in the area’s economic growth. The source indicates that the partnership aims to strengthen the rural economy, though it does not elaborate on wider policy goals. The focus remains on creating a reliable market for producers."
+        ]
+      },
+      {
+        "heading": "Implementation details",
+        "paragraphs": [
+          "The agreement specifies that the ITBP will source the listed items to meet its internal needs. Indian Cooperative reports that the procurement will be carried out through the cooperative’s mechanisms, linking the force directly with producers. No further procedural information, such as timelines or quantities, is provided in the source. The MoU establishes the framework for ongoing purchases as required by the force."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What products will the ITBP purchase under the MoU?",
+        "answer": "The force will procure locally produced trout fish, chicken and eggs, as stated by Indian Cooperative."
+      },
+      {
+        "question": "Who is the civilian partner in the agreement?",
+        "answer": "The Denzong Cooperative, an agency of the Sikkim Government, signed the MoU with the ITBP."
+      },
+      {
+        "question": "What is the main goal of the partnership?",
+        "answer": "The initiative aims to provide a regular market for local farmers, poultry producers and fish growers, supporting sustainable livelihoods in border villages."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Indian Cooperative",
+        "url": "https://www.indiancooperative.com/co-op-news-snippets/itbp-signs-mou-with-denzong-cooperative/"
+      },
+      {
+        "name": "PW",
+        "url": "https://www.pw.live/news/itbp-asi-steno-hc-min-result-2026"
+      },
+      {
+        "name": "Jagran Josh",
+        "url": "https://www.jagranjosh.com/articles/crpf-asi-steno-hc-ministerial-ldce-result-2026-out-at-rect-crpf-gov-in-direct-link-to-check-and-download-pdf-1800020961-1"
+      }
+    ]
+  },
+  {
     "id": "en-live-1797993337071-85u5",
     "slug": "cyberattack-downs-india-meteorological",
     "lang": "en",
