@@ -1,5 +1,109 @@
 [
   {
+    "id": "en-live-1798269947934-oakh",
+    "slug": "relegation-haunted-man-united-seek",
+    "lang": "en",
+    "title": "Relegation-haunted Man United seek festive cheer",
+    "excerpt": "Manchester United face Nottingham Forest and Sunderland at Old Trafford over the festive period as they chase safety in the Premier League.",
+    "category": "sports",
+    "categoryLabel": "Sports",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-25T21:04:03.000Z",
+    "updatedAt": "2026-12-26T07:25:47.934Z",
+    "displayDate": "Dec 25, 2026",
+    "displayTime": "9:04 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/relegation-haunted-man-united-seek",
+    "coverAlt": "Relegation-haunted Man United seek festive cheer",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Sports",
+      "Manchester United",
+      "Mauricio Pochettino",
+      "Nottingham Forest",
+      "Sunderland",
+      "Aston Villa"
+    ],
+    "directAnswer": "Manchester United host Nottingham Forest and Sunderland at Old Trafford during the festive window, games that could decide their Premier League survival. The club has earned only 11 points from 16 matches and sits two points behind the safety zone, while manager Mauricio Pochettino looks to strengthen the squad in January.",
+    "keyTakeaways": [
+      "United have 11 points from 16 league games and are two points from safety.",
+      "The Red Devils host 13th‑placed Forest and 16th‑placed Sunderland in back‑to‑back home games.",
+      "Pochettino says the team is seeing positive signs and will improve despite a poor run of results."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Sports"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 25, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Festive fixtures that could decide United's fate",
+        "paragraphs": [
+          "Manchester United will play Nottingham Forest and Sunderland at Old Trafford during the holiday stretch, according to The Hindu and Hindustan Times. Both opponents travel to the stadium, and the matches are described as potentially season‑defining for the club. United have collected a modest 11 points from 16 league outings, leaving them two points shy of the safety threshold. The fixtures come as the team battles to avoid relegation."
+        ]
+      },
+      {
+        "heading": "Pochettino’s outlook and upcoming transfer plans",
+        "paragraphs": [
+          "United's coach Mauricio Pochettino stays hopeful about the team's prospects even after five defeats in his six league matches. After a 3‑2 loss to Arsenal, he said the side is \"going to be better\" and will achieve the results they need. He also indicated that the January transfer window may provide reinforcements, as the club faces a challenging schedule that includes Brighton, Newcastle, Aston Villa and Liverpool later in the season."
+        ]
+      },
+      {
+        "heading": "Historical context of Christmas‑day relegation risk",
+        "paragraphs": [
+          "Both sources note that ten of the last eleven teams positioned at the bottom of the Premier League on Christmas Day have ultimately been relegated. Although the notion of the 20‑time English champions falling to the Championship sounds absurd, the numbers trend highlights how grave United's situation truly is. United’s current points tally keeps them from being completely adrift, but the margin remains narrow."
+        ]
+      },
+      {
+        "heading": "Aston Villa’s unbeaten run and its relevance",
+        "paragraphs": [
+          "Unai Emery’s Aston Villa are on a 12‑game unbeaten streak, the longest active run in the league, after a 2‑0 victory over Chelsea on December 21, 2026. Jamie Carragher praised Emery’s ability to maximise his squad, saying no manager has done it better since Emery’s arrival. Villa’s form contrasts with United’s struggles and adds pressure as United prepares to face Villa later in the schedule."
+        ]
+      },
+      {
+        "heading": "Crystal Palace’s late‑goal woes against Arsenal",
+        "paragraphs": [
+          "Crystal Palace, described as struggling, aim to end a pattern of conceding last‑minute goals against league leaders Arsenal. The detail appears in both reports and highlights the broader challenges faced by clubs fighting for points during the festive period. Palace’s situation mirrors United’s urgency to secure points before the January window."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How many points does Manchester United have after 16 games?",
+        "answer": "United have earned 11 points from 16 league matches."
+      },
+      {
+        "question": "What is the historical risk of being bottom on Christmas Day?",
+        "answer": "Ten of the last eleven teams at the bottom on Christmas Day have been relegated."
+      },
+      {
+        "question": "What unbeaten streak does Aston Villa hold?",
+        "answer": "Villa are on a 12‑game unbeaten run, the longest current streak in the Premier League."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/sport/football/relegation-haunted-man-united-seek-festive-cheer/article71857449.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/sports/football/relegationhaunted-manchester-united-seek-festive-cheer-101798164575236.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1798231079771-kr2k",
     "slug": "jd-s-leader-h-d-kumaraswamy-accepts",
     "lang": "en",
