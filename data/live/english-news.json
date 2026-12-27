@@ -1,5 +1,100 @@
 [
   {
+    "id": "en-live-1798351065076-mmcm",
+    "slug": "brighton-hit-fulham-four-form-aston",
+    "lang": "en",
+    "title": "Brighton hit Fulham for four, in-form Aston Villa beat Leeds",
+    "excerpt": "Brighton beat Fulham 4-0 and Aston Villa won via an own goal to move into fifth place on December 26, 2026.",
+    "category": "sports",
+    "categoryLabel": "Sports",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-26T18:15:58.000Z",
+    "updatedAt": "2026-12-27T05:57:45.076Z",
+    "displayDate": "Dec 26, 2026",
+    "displayTime": "6:15 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/brighton-hit-fulham-four-form-aston",
+    "coverAlt": "Brighton hit Fulham for four, in-form Aston Villa beat Leeds",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Sports",
+      "Brighton",
+      "Aston Villa",
+      "Fulham",
+      "Leeds",
+      "Premier League"
+    ],
+    "directAnswer": "On December 26, 2026 Brighton defeated Fulham 4-0 while Aston Villa advanced past Leeds thanks to Ilia Gruev’s own goal, lifting Villa to fifth in the Premier League. The results narrowed Arsenal’s lead to four points and marked Brighton’s third straight win.",
+    "keyTakeaways": [
+      "Brighton’s 4-0 win over Fulham was their third consecutive victory, moving them to second place, four points behind Arsenal.",
+      "Jack Hinshelwood scored twice for Brighton, opening the scoring after six minutes and adding a second shortly after halftime.",
+      "Aston Villa’s win over Leeds came after Gruev’s own goal, taking Villa to fifth place, one point ahead of Leeds."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Sports"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 26, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Brighton’s dominant win over Fulham",
+        "paragraphs": [
+          "Brighton surged into second place in the Premier League by beating Fulham 4-0 on Saturday, December 26, 2026. The victory marked their third straight win and reduced the gap to league leaders Arsenal to four points. Jack Hinshelwood opened the scoring after six minutes, and his early strike set the tone for the match.",
+          "Fulham could not recover from the early deficit, and Hinshelwood added a second goal from close range soon after the interval. Charalampos Kostoulas then volleyed in at the back post, while Yasin Ayari completed the tally, delivering another impressive performance for Brighton’s side."
+        ]
+      },
+      {
+        "heading": "Aston Villa capitalize on own goal to beat Leeds",
+        "paragraphs": [
+          "Aston Villa earned a win over Leeds thanks to a comical own goal by Ilia Gruev, which doubled Villa’s lead. The own goal occurred when Gruev overhit a backpass from his own half, sending the ball past goalkeeper James Trafford. The result lifted Villa to fifth place, leaving Leeds one point behind in sixth.",
+          "Villa, managed by Unai Emery, have remained unbeaten in the Premier League since September. Their recent recruitment of Nicolas Jackson and Johan Manzambi has shifted focus away from earlier signings Ollie Watkins and Morgan Rogers, reinforcing the team’s form as they chase a Champions League spot."
+        ]
+      },
+      {
+        "heading": "Implications for the title race and relegation battle",
+        "paragraphs": [
+          "Arsenal, still unbeaten, will not play again until their match at Crystal Palace on Sunday, keeping their lead intact. Manchester City could retake second place when they travel to Newcastle later, though they face a possible points deduction over financial rule breaches, a cloud over their title challenge.",
+          "In the relegation zone, Sunderland’s 2-0 win at Everton and a striking goal from Noah Sadiki helped them climb out of danger, while Ipswich’s 0-0 draw with Brentford extended their winless run. The lack of victories for Fulham and Ipswich also means bottom‑placed Manchester United could move out of the relegation zone if they defeat Nottingham Forest on Sunday."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Who scored for Brighton against Fulham?",
+        "answer": "Jack Hinshelwood scored twice, with Charalampos Kostoulas and Yasin Ayari adding the other two goals."
+      },
+      {
+        "question": "How did Aston Villa win their match against Leeds?",
+        "answer": "Villa’s lead was doubled when Ilia Gruev scored an own goal after overhitting a backpass."
+      },
+      {
+        "question": "What is the impact of these results on Arsenal’s lead?",
+        "answer": "Brighton’s win narrowed Arsenal’s lead at the top to four points, while Arsenal remains idle until Sunday."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/sport/football/brighton-hit-fulham-for-four-in-form-aston-villa-beat-leeds/article71860166.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/sports/football/premier-league-brighton-hit-fulham-for-four-in-form-aston-villa-beat-leeds-101798306103803.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1798269947934-oakh",
     "slug": "relegation-haunted-man-united-seek",
     "lang": "en",
