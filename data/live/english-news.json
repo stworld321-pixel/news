@@ -1,5 +1,109 @@
 [
   {
+    "id": "en-live-1798426912923-7565",
+    "slug": "pm-modi-highlights-women-s-strength",
+    "lang": "en",
+    "title": "PM Modi Highlights Women's Strength At Varanasi Nari Samman Program",
+    "seoTitle": "Modi praises women's power at Varanasi Nari Samman event",
+    "excerpt": "Prime Minister Narendra Modi highlighted women's empowerment at a Varanasi ceremony, transferred funds and distributed scooters to beneficiaries.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-28T02:40:00.000Z",
+    "updatedAt": "2026-12-28T03:01:52.923Z",
+    "displayDate": "Dec 28, 2026",
+    "displayTime": "2:40 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/pm-modi-highlights-women-s-strength",
+    "coverAlt": "PM Modi Highlights Women's Strength At Varanasi Nari Samman Program",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "Narendra Modi",
+      "Yogi Adityanath",
+      "Uttar Pradesh",
+      "Nari Samman Karyakram",
+      "Women’s empowerment"
+    ],
+    "directAnswer": "On December 22, Prime Minister Narendra Modi attended the Nari Samman Karyakram in Varanasi, Uttar Pradesh. He announced the release of the first cash grant of Rs 10,000 to eligible women under the state’s CM Kamal scheme and handed out scooters to about 2,500 high‑performing female students under the Rani Laxmibai initiative.",
+    "keyTakeaways": [
+      "Modi described the Varanasi gathering as a memorable celebration of women’s participation and self‑reliance.",
+      "He transferred the initial Rs 10,000 installment to women qualifying for the Mukhyamantri Karmasheel Atmanirbhar Mahila Labh Yojana.",
+      "Around 2,500 meritorious female students received scooters through the Rani Laxmibai Scooty Yojana.",
+      "Chief Minister Yogi Adityanath told Modi that over one crore women had assembled across Uttar Pradesh’s constituencies for the programme."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "Mena FN, The Tribune"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 28, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Modi’s remarks at the Varanasi ceremony",
+        "paragraphs": [
+          "On Monday, December 22, Prime Minister Narendra Modi stood before a crowd in Varanasi, Uttar Pradesh, to mark the Nari Samman Karyakram. He called the event a memorable occasion that showcased the spirit of the holy city and the vigor of women’s power. In a post on the social platform X, he highlighted the city’s heritage and the role of women in its history, framing the gathering as a tribute to female strength.",
+          "The Prime Minister said the programme celebrated women’s active involvement and their capacity for self‑sufficiency. He asserted that the initiative would create fresh pathways for girls’ schooling and for women’s economic advancement. By linking education with financial independence, Modi emphasized the government’s commitment to broaden opportunities for women across the state."
+        ]
+      },
+      {
+        "heading": "Financial and material support announced",
+        "paragraphs": [
+          "During the ceremony, Modi announced the disbursement of the first cash grant of Rs 10,000 to women who meet the criteria of the Mukhyamantri Karmasheel Atmanirbhar Mahila Labh Yojana, also known as the CM Kamal scheme. The transfer was described as the inaugural instalment of a larger benefit programme aimed at empowering women financially.",
+          "In addition to the cash assistance, the Prime Minister handed out motorised scooters to roughly 2,500 outstanding female students under the Rani Laxmibai Scooty Yojana. The distribution targeted meritorious scholars, signalling the government’s intent to reward academic achievement and encourage mobility for young women."
+        ]
+      },
+      {
+        "heading": "Historical references and broader participation",
+        "paragraphs": [
+          "Modi invoked the legacy of Rani Lakshmibai, noting her birth in Banaras and her fight against colonial forces, to underline the city’s association with women’s bravery. He also mentioned the blessings of local deities such as Mata Shringar Gauri, Mata Annapurna, Mata Vishalakshi, Sankatha Mai and Maa Ganga, offering salutations to the sacred land and its female inhabitants.",
+          "The Prime Minister cited Chief Minister Yogi Adityanath’s data, stating that over one crore women assembled in every Uttar Pradesh assembly constituency for the event. Modi expressed respect for the mothers, sisters and daughters of Kashi, acknowledging their collective presence at the event."
+        ]
+      },
+      {
+        "heading": "Context from the state government",
+        "paragraphs": [
+          "Earlier in the week, Chief Minister Yogi Adityanath launched the BJP’s Jan Ashirwad Yatra from Ayodhya and used the platform to criticize previous administrations for alleged infrastructure deficits and restrictions on public expression. He claimed that the current government has eliminated curfews, improved connectivity, and fostered trust, citing the absence of riots as evidence of stability.",
+          "Yogi also provided an update on the CM Kamal Yojana, stating that Rs 10,000 had already been paid to the first ten million women beneficiaries. He acknowledged technical glitches on the portal due to high transaction volume but confirmed plans to release funds to the next ten million women, with a third tranche forthcoming, ultimately targeting over thirty million women in stages."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What cash amount was given to women under the CM Kamal scheme?",
+        "answer": "Each eligible woman received an initial payment of Rs 10,000, according to the Prime Minister’s announcement."
+      },
+      {
+        "question": "How many female students received scooters at the event?",
+        "answer": "About 2,500 meritorious female students were handed scooters under the Rani Laxmibai Scooty Yojana."
+      },
+      {
+        "question": "Did any source confirm the total number of women who gathered in Uttar Pradesh?",
+        "answer": "Chief Minister Yogi Adityanath told the Prime Minister that more than one crore women assembled across the state’s constituencies."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Mena FN",
+        "url": "https://menafn.com/1112152857/PM-Modi-Highlights-Womens-Strength-At-Varanasi-Nari-Samman-Program"
+      },
+      {
+        "name": "The Tribune",
+        "url": "https://www.tribuneindia.com/news/uttar-pradesh/no-riots-all-is-well-in-up-yogi-takes-dig-at-pre-2017-govts-announces-cm-kamal-yojana-expansion/"
+      }
+    ]
+  },
+  {
     "id": "en-live-1798351065076-mmcm",
     "slug": "brighton-hit-fulham-four-form-aston",
     "lang": "en",
