@@ -1,5 +1,410 @@
 [
   {
+    "id": "en-live-1798519344161-owfd",
+    "slug": "sheikh-hasina-cleared-indian-immigration",
+    "lang": "en",
+    "title": "Sheikh Hasina cleared Indian immigration on her own passport",
+    "excerpt": "Former Bangladeshi PM Sheikh Hasina used a cancelled passport to clear Indian immigration at Petrapole on Dec 28, 2026 before being turned back by a hostile crowd.",
+    "category": "world",
+    "categoryLabel": "World",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-29T02:04:52.000Z",
+    "updatedAt": "2026-12-29T04:42:24.161Z",
+    "displayDate": "Dec 29, 2026",
+    "displayTime": "2:04 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/sheikh-hasina-cleared-indian-immigration",
+    "coverAlt": "Sheikh Hasina cleared Indian immigration on her own passport",
+    "authorId": "editorial-desk",
+    "tags": [
+      "World",
+      "Sheikh Hasina",
+      "Petrapole",
+      "Bangladesh",
+      "India",
+      "Vikram Misri"
+    ],
+    "directAnswer": "On December 28, 2026, former Bangladesh Prime Minister Sheikh Hasina arrived at the Petrapole border in West Bengal and was allowed to clear Indian immigration using a passport that had been cancelled by Bangladesh. Indian officials stamped the document and sent her onward, but she was forced to retreat after a hostile crowd blocked her entry at the Benapole crossing.",
+    "keyTakeaways": [
+      "Sheikh Hasina’s diplomatic passport was revoked in 2024 and her regular passport cancelled in 2025 by the Bangladesh government.",
+      "Indian immigration officials processed her at Petrapole because they had not received written notice of the cancellations, according to a government source.",
+      "She was turned back at Benapole after a crowd armed with sticks, swords and stones prevented her entry, and Bangladesh authorities kept the border gates closed."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "World"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, The Indian Express, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 29, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Border crossing at Petrapole",
+        "paragraphs": [
+          "Former Bangladesh prime minister Sheikh Hasina reached the Petrapole land port in West Bengal on Monday, December 28, 2026, after fleeing to India in August 2024. A source told The Hindu that she presented a Bangladeshi passport that had been cancelled by her own government, yet Indian immigration officials stamped it and allowed her to proceed. The same source said the authorities had not received any written communication about the revocation, which is why they processed her entry."
+        ]
+      },
+      {
+        "heading": "Security cordon and crowd reaction",
+        "paragraphs": [
+          "Border Security Force personnel formed a close security cordon around Hasina as she approached the checkpoint, according to video accessed by The Hindu. She gestured, sang the Bangladeshi national anthem and raised slogans praising her country. Within an hour of crossing the Indian side, a hostile crowd armed with sticks, swords and stones gathered at the Benapole side, forcing her to turn back. Bangladesh officials did not open the gates or grant her clearance to enter."
+        ]
+      },
+      {
+        "heading": "Background on passport cancellations and legal context",
+        "paragraphs": [
+          "According to The Hindu, the Bangladesh government revoked Hasina’s diplomatic passport in 2024 and cancelled her regular passport in 2025. The Indian Express added that after her August 2024 flight to India on a Bangladesh Air Force aircraft, she sent a letter to Foreign Secretary Vikram Misri on December 24, requesting voluntary return. The same outlet noted that Bangladesh has issued an extradition request under a bilateral treaty, but India is reviewing it legally."
+        ]
+      },
+      {
+        "heading": "Trade impact and prior cooperation",
+        "paragraphs": [
+          "Petrapole is the largest land port in South Asia, handling about 30% of India‑Bangladesh land trade. The Hindu cited Land Ports Authority of India data showing trade value fell from ₹36,634 crore in FY 2024‑25 to ₹29,106 crore in FY 2025‑26, a 20% drop after the August 2024 political upheaval. Cargo vehicle movements declined by roughly 28% and passenger traffic fell by 62% in the same period. The integrated check post at Petrapole‑Benapole was jointly inaugurated by Indian Prime Minister Narendra Modi and Hasina via video‑conference in July 2016."
+        ]
+      },
+      {
+        "heading": "Hasina’s statements and future plans",
+        "paragraphs": [
+          "In her first public appearance since being ousted, Hasina told media at Petrapole that she was risking her life to return because Bangladesh’s people were suffering, according to the Indian Express. She said she was not afraid of consequences and announced she would try again, promising a new return date within 48 hours. The Indian Express also reported that a death sentence in absentia was handed to her in November 2025 for alleged crimes against humanity linked to the 2024 crackdown."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why was Sheikh Hasina allowed to clear Indian immigration despite her passport being cancelled?",
+        "answer": "A government source said Indian officials processed her because they had not received written notice of the passport revocation."
+      },
+      {
+        "question": "What happened when Hasina tried to cross into Bangladesh at Benapole?",
+        "answer": "She was forced to turn back after a hostile crowd armed with sticks, swords and stones blocked her, and Bangladesh authorities kept the border gates closed."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/sheikh-hasina-cleared-indian-immigration-on-her-own-passport/article71865656.ece"
+      },
+      {
+        "name": "The Indian Express",
+        "url": "https://indianexpress.com/article/india/sheikh-hasina-return-request-vikram-misri-india-sources-extradition-bangladesh-11023917/"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/sheikh-hasina-acted-on-her-own-says-india-after-border-turn-back-cites-legitimate-precautions-101798449991340.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1798519576525-4fut",
+    "slug": "spicejet-shut-down-cmd-ajay-singh",
+    "lang": "en",
+    "title": "SpiceJet will not shut down: CMD Ajay Singh",
+    "excerpt": "Ajay Singh told employees SpiceJet will not shut down, cites pending government aid and talks with investors.",
+    "category": "business",
+    "categoryLabel": "Business",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-29T00:59:30.000Z",
+    "updatedAt": "2026-12-29T04:46:16.525Z",
+    "displayDate": "Dec 29, 2026",
+    "displayTime": "12:59 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/spicejet-shut-down-cmd-ajay-singh",
+    "coverAlt": "SpiceJet will not shut down: CMD Ajay Singh",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Business",
+      "Ajay Singh",
+      "SpiceJet",
+      "Cow Group",
+      "Emergency Credit Line Guarantee Scheme",
+      "Gurugram"
+    ],
+    "directAnswer": "SpiceJet chairman Ajay Singh told staff in a virtual townhall that the airline will not shut down or enter insolvency. He said the carrier is pressing for the balance of a Rs 1,500 crore government guarantee and is in talks with investors, including the US‑based Cow Group, while pending salaries remain the top priority.",
+    "keyTakeaways": [
+      "SpiceJet has been grounded since December 5 after suspending flights on December 6.",
+      "The airline has received only Rs 150 crore of the Rs 1,500 crore promised under the Emergency Credit Line Guarantee Scheme.",
+      "Ajay Singh said the carrier is in discussions with multiple investors, notably the US‑based Cow Group, and a lessor has agreed to supply aircraft subject to funding."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Business"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, The Indian Express"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 29, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Townhall assurances to staff",
+        "paragraphs": [
+          "On Monday, SpiceJet chairman and managing director Ajay Singh addressed employees in a virtual townhall, promising that the airline will not shut down or file for insolvency. He made the statement after a series of protests at the company’s Gurugram headquarters and weeks of unpaid wages that have left staff without salaries for more than six months.",
+          "Singh told the gathered staff that speculation about the promoters planning a shutdown was \"completely untrue\" and dismissed rumours that the airline was not speaking to investors. He emphasized his personal commitment, saying he would not leave India and would continue to fight for the employees."
+        ]
+      },
+      {
+        "heading": "Funding gaps and government support",
+        "paragraphs": [
+          "SpiceJet’s financial crisis deepened after the airline was grounded on December 5, following a suspension of flights on December 6. The carrier had been slated to receive Rs 1,500 crore under the Emergency Credit Line Guarantee Scheme (ECLGS) announced in May, but only Rs 150 crore has been disbursed so far. Singh said the airline is pressing the government to release the remaining funds as quickly as possible.",
+          "According to Singh, the first use of any new funding will be to clear overdue salaries, although he declined to give a specific payment date. He urged employees to support a joint representation to the government, arguing that salary payments must precede any other expenditure."
+        ]
+      },
+      {
+        "heading": "Investor talks and operational outlook",
+        "paragraphs": [
+          "The chairman disclosed that SpiceJet is in discussions with several potential investors, naming the US‑based financial services firm Cow Group as one of the parties in contact. He added that talks are also ongoing with other investors, though no deadline has been set for announcing a new investment partner.",
+          "Singh claimed that a lessor has agreed to provide a large fleet of aircraft over three years, contingent on the arrival of funding. He reiterated that flights will resume only when operations become financially sustainable, and hinted that another employee townhall could be held within the next ten to fifteen days to update staff on progress."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Has SpiceJet confirmed a date for restarting flights?",
+        "answer": "Singh said flights will resume only when operations are sustainable and did not give a fixed date."
+      },
+      {
+        "question": "What amount of government support has SpiceJet actually received?",
+        "answer": "The airline has received Rs 150 crore of the Rs 1,500 crore promised under the Emergency Credit Line Guarantee Scheme."
+      },
+      {
+        "question": "Which investors are currently in talks with SpiceJet?",
+        "answer": "Sources say the US‑based Cow Group and other unnamed investors are in discussions with the airline."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/business/Industry/spicejet-cmd-rules-out-shutdown/article71865806.ece"
+      },
+      {
+        "name": "The Indian Express",
+        "url": "https://indianexpress.com/article/business/aviation/spicejet-wont-shut-down-ajay-singh-assures-employees-says-talks-on-with-multiple-investors-11024215/"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1798520245305-21yj",
+    "slug": "rajya-sabha-passes-bill-boost-rail",
+    "lang": "en",
+    "title": "Rajya Sabha passes Bill to boost rail safety, provide legal framework for high-speed trains",
+    "seoTitle": "Rajya Sabha passes Railways Amendment Bill for high‑speed trains",
+    "excerpt": "The Rajya Sabha approved the Railways (Amendment) Bill, 2026, creating a legal framework for bullet trains and tougher penalties for railway vandalism.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-29T00:03:18.000Z",
+    "updatedAt": "2026-12-29T04:57:25.305Z",
+    "displayDate": "Dec 29, 2026",
+    "displayTime": "12:03 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/rajya-sabha-passes-bill-boost-rail",
+    "coverAlt": "Rajya Sabha passes Bill to boost rail safety, provide legal framework for high-speed trains",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "Ashwini Vaishnaw",
+      "Rajya Sabha",
+      "Railways Amendment Bill",
+      "National Investigation Agency",
+      "Bullet train"
+    ],
+    "directAnswer": "On Monday, the Rajya Sabha approved the Railways (Amendment) Bill, 2026, which establishes a legal structure for high‑speed train projects and authorises the National Investigation Agency to probe sabotage cases. The legislation also introduces civil penalties for damaging railway property and aims to strengthen overall rail safety.",
+    "keyTakeaways": [
+      "The Bill was passed by voice vote despite opposition amendments seeking a select‑committee review.",
+      "It empowers the NIA to investigate \"maliciously wrecking\" of trains and track sabotage within hours.",
+      "Railway Protection Force personnel can now levy civil fines for stone‑pelting, theft of linen and other property."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Indian Express, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 29, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Passage of the Railways (Amendment) Bill, 2026",
+        "paragraphs": [
+          "The upper house gave its approval to the Railways (Amendment) Bill, 2026, on Monday, marking a step toward operationalising the Mumbai‑Ahmedabad bullet‑train corridor. Union Railway Minister Ashwini Vaishnaw explained that the first segment of the project had completed civil work twenty days earlier, but safety certification could not proceed without a dedicated legal framework. The bill was adopted through a voice vote after opposition proposals were dismissed.",
+          "Vaishnaw highlighted that the legislation fills a gap in the existing rail act, allowing the Commissioner of Railway Safety to conduct checks for high‑speed services. He also noted that the bill would enable the National Investigation Agency to investigate cases of \"maliciously wrecking\" trains, a power previously limited by procedural delays."
+        ]
+      },
+      {
+        "heading": "Safety and Penalty Provisions",
+        "paragraphs": [
+          "The amendment introduces a suite of penalties aimed at curbing vandalism and theft on trains. It authorises Railway Protection Force officers to impose civil fines for stone‑pelting, throwing objects onto coaches, and stealing items such as bed linen. Vaishnaw cited a recent report indicating 15,711 incidents of stone‑pelting over five years, while the Hindustan Times recorded 15,771 cases in the past eleven years.",
+          "The bill also allows the central government to exempt specific railways from its provisions, a clause that sparked concern among opposition members who warned it could pave the way for privatisation. Vaishnaw rejected that notion, insisting the bullet‑train initiative remains a wholly public endeavour carried out by the centre and state governments."
+        ]
+      },
+      {
+        "heading": "Opposition Reaction and Amendments",
+        "paragraphs": [
+          "Several opposition MPs, including John Brittas (CPI‑M), V Sivadasan, A A Rahim (CPI‑M), Naseer Hussain (Congress), P Sandosh Kumar (CPI) and Tiruchi Siva (DMK), moved amendments seeking referral of the bill to a parliamentary select committee. Their proposals were rejected by voice vote, and the bill proceeded without the requested scrutiny. Leader of the Opposition in the Rajya Sabha, Mallikarjun Kharge, complained that the bill had not been scheduled by the Business Advisory Committee and described its fast‑track treatment as a \"rush\".",
+          "The opposition also warned that the provision allowing a \"notified railway\" to be exempt could open the door to private sector involvement. Vaishnaw responded that no privatisation was contemplated and that the exemption mechanism was intended solely for operational flexibility."
+        ]
+      },
+      {
+        "heading": "Broader Legislative Context",
+        "paragraphs": [
+          "The rail amendment was part of a larger legislative push, with six additional bills introduced to streamline regulations across road transport, intellectual property and agricultural exports. In the Lok Sabha, ministers Nitin Gadkari and others presented amendments to motor‑vehicle and highway statutes, while a tobacco‑board amendment sought greater farmer representation. Those bills were referred to standing committees for further review, contrasting with the rail bill’s swift passage.",
+          "Vaishnaw also referenced the operational status of 88 Amrit Bharat trains as a highlight for 2026, underscoring the government’s focus on modernising rail services alongside the high‑speed project."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why was the Railways (Amendment) Bill, 2026 needed, according to the minister?",
+        "answer": "Ashwini Vaishnaw said the bill was required because the existing act lacked a framework for high‑speed trains, preventing safety certification for the bullet‑train project."
+      },
+      {
+        "question": "What role will the National Investigation Agency play under the new law?",
+        "answer": "The amendment authorises the NIA to investigate \"maliciously wrecking\" of trains and track sabotage cases directly, reducing the time needed for permission from state home departments."
+      },
+      {
+        "question": "How did opposition members respond to the bill’s passage?",
+        "answer": "They moved amendments to send the bill to a select committee, but those proposals were rejected by voice vote, and they criticised the lack of scheduling and potential for privatisation."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Indian Express",
+        "url": "https://indianexpress.com/article/india/rajya-sabha-passes-bill-to-boost-rail-safety-provide-legal-framework-for-high-speed-trains-11024832/"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/bill-to-bolster-rail-safety-passed-in-rajya-sabha-amid-protests-by-opposition-101798516750713.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1798520583648-uip0",
+    "slug": "lok-sabha-debate-tribal-issues-turns-war",
+    "lang": "en",
+    "title": "Lok Sabha debate on tribal issues turns into war of words between Treasury, Opposition benches",
+    "seoTitle": "Lok Sabha debate on tribal issues turns into war of words",
+    "excerpt": "In a nine‑hour Lok Sabha debate on Dec 28, opposition leaders accused the Modi government of sidelining Adivasi rights while ministers defended their record.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-28T21:46:39.000Z",
+    "updatedAt": "2026-12-29T05:03:03.648Z",
+    "displayDate": "Dec 28, 2026",
+    "displayTime": "9:46 PM",
+    "readTimeMinutes": 3,
+    "coverImage": "/covers/en/lok-sabha-debate-tribal-issues-turns-war",
+    "coverAlt": "Lok Sabha debate on tribal issues turns into war of words between Treasury, Opposition benches",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "Rahul Gandhi",
+      "Kiren Rijiju",
+      "Jual Oram",
+      "Chhattisgarh",
+      "Adivasi"
+    ],
+    "directAnswer": "On Dec 28, 2026, the Lok Sabha held a debate on tribal issues that lasted more than nine hours. Opposition members, led by Rahul Gandhi, claimed the government was neglecting Adivasi rights, while Union ministers Kiren Rijiju and Jual Oram countered that the Centre remains committed to tribal welfare.",
+    "keyTakeaways": [
+      "The debate was convened under Rule 193 on the topic ‘Ensuring Dignity, Opportunities and Inclusive Development of Tribals — Journey towards Viksit Bharat’.",
+      "Congress MPs accused the government of handing tribal land to industrialists and of labeling tribals as ‘dimagi naxals’, while the Union Tribal Affairs Minister said the term does not appear in the Constitution.",
+      "More than 25 MPs spoke, and several NDA tribal MPs attended in traditional attire, with former minister Faggan Singh Kulaste citing the elimination of Naxalism in Bastar as evidence of government work."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 28, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Debate sparks accusations over tribal land and terminology",
+        "paragraphs": [
+          "On Monday, Dec 28, 2026, the Lok Sabha debated tribal issues for over nine hours, with opposition leader Rahul Gandhi alleging the Modi‑led government was handing tribal land to industrialists and calling the community ‘dimagi naxals’. Gandhi also said the RSS refers to tribals as ‘vanvasis’, a term he claimed undermines their claim to water, forest and land. The discussion took place under Rule 193 and was titled ‘Ensuring Dignity, Opportunities and Inclusive Development of Tribals — Journey towards Viksit Bharat’.",
+          "Congress MP Sukhdeo Bhagat complained that after Chhattisgarh’s tribal communities presented a 15‑point demand charter to the state government, the chief minister supposedly labeled them ‘dimagi naxals’. Opposition MPs K.C. Venugopal and Gaurav Gogoi complained that the government had altered the discussion’s title and demanded that the opposition be allowed to initiate the debate. Chief whip K. Suresh later noted that the opposition had pressed for the debate on tribal rights."
+        ]
+      },
+      {
+        "heading": "Government ministers defend record and terminology",
+        "paragraphs": [
+          "Union Tribal Affairs Minister Jual Oram countered Gandhi’s comments, noting that the Congress had not placed any tribal leaders in office until 1966, after which tribal matters were managed by a division within the Ministry of Home Affairs. Oram said the Constitution uses the terms ‘Scheduled Tribe’ or ‘anusuchit janjati’, not ‘vanvasi’, and challenged Gandhi to reveal his Gotra. He also linked recent tribal unrest in Chhattisgarh to inadequate compensation offered by the previous Congress state government.",
+          "Parliamentary Affairs Minister Kiren Rijiju countered Gandhi’s accusations by asserting that the Centre remains committed to tribal welfare. He rejected the claim that the government was insulting the community and highlighted that the BJP‑led state government in Chhattisgarh had reconstituted a 25‑member committee to engage with tribal organisations after protests over land acquisition and reservation issues."
+        ]
+      },
+      {
+        "heading": "Context of protests and demands in Chhattisgarh",
+        "paragraphs": [
+          "The debate followed weeks of large‑scale protests in Chhattisgarh, where thousands of tribal demonstrators stormed the state assembly demanding full implementation of a promised 32 % reservation in jobs and education, protection of land and forest rights, and better enforcement of the Forest Rights Act. The protesters, organized under the Sarva Adivasi Samaj, presented a 15‑point charter of demands. The state government later formed a 25‑member committee to negotiate with tribal groups.",
+          "During his speech, Gandhi likened the tribal connection to land, water and forest to the image of Lord Shiva, saying the relationship is “essentially an Indian perspective”. He also warned that the BJP’s focus on money, phrased as ‘Har Har Paisa’, would be defeated by the tribal philosophy ‘Har Har Mahadev’."
+        ]
+      },
+      {
+        "heading": "Parliamentary participation and outcomes",
+        "paragraphs": [
+          "A number of Adivasi MPs belonging to the ruling NDA wore traditional dress during the session, and former Union Minister Faggan Singh Kulaste pointed to the eradication of Naxalism in Bastar and the BJP’s latest victory in local elections as evidence of the Centre’s role in tribal development. The discussion saw more than 25 MPs speak, making it the first major debate of the brief winter session that ends on Wednesday.",
+          "Union minister Rijiju also noted that the latest delimitation plan would increase seats for Scheduled Castes and Scheduled Tribes by 58.8 % compared with 9.2 % in the previous iteration. No confirmation of any legislative change emerged from the debate, and none of the sources reported a resolution to the tribal grievances."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What was the main accusation made by Rahul Gandhi in the Lok Sabha debate?",
+        "answer": "He alleged that the government was handing tribal land to industrialists and labeling tribals as ‘dimagi naxals’."
+      },
+      {
+        "question": "How did Union Tribal Affairs Minister Jual Oram respond to the term ‘vanvasi’?",
+        "answer": "He said the word does not appear in the Constitution and that the correct terms are ‘Scheduled Tribe’ or ‘anusuchit janjati’."
+      },
+      {
+        "question": "What was the outcome regarding seat allocation for Scheduled Castes and Scheduled Tribes?",
+        "answer": "Rijiju said the latest delimitation plan would raise their seats by 58.8 % versus 9.2 % previously."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/opposition-raises-tribal-rights-land-acquisition-and-reservation-issues-in-lok-sabha/article71864910.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/centre-oppn-trade-charges-on-tribal-issues-101798507085855.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1798426912923-7565",
     "slug": "pm-modi-highlights-women-s-strength",
     "lang": "en",
@@ -5473,192 +5878,5 @@
     ],
     "views": "53.0K",
     "seoTitle": "Rahul Gandhi Asks Stalin to Rethink Delimitation"
-  },
-  {
-    "id": "en-live-1795943087520-ucni",
-    "slug": "jensen-huang-nvidia-exit-cz-claim",
-    "lang": "en",
-    "title": "Removal of Jensen Huang from Nvidia was potentially government-driven, says Binance’s CZ",
-    "excerpt": "Removal of Jensen Huang from Nvidia was potentially government-driven, says Binance’s CZ Moneycontrol.com Business The Economist Jensen Huang: How the Nvidia scandal exposed the risks of Asia's big AI bet BBC Trump is de",
-    "category": "business",
-    "categoryLabel": "Business",
-    "kind": "news",
-    "isBreaking": true,
-    "isTrending": false,
-    "publishedAt": "2026-11-28T14:59:31.000Z",
-    "updatedAt": "2026-11-29T09:04:47.520Z",
-    "displayDate": "Nov 28, 2026",
-    "displayTime": "8:29 PM",
-    "readTimeMinutes": 5,
-    "coverImage": "/images/news/tata-sons-court.jpg",
-    "coverAlt": "Removal of Jensen Huang from Nvidia was potentially government-driven, says Binance’s CZ",
-    "authorId": "arjun-menon",
-    "tags": [
-      "Business",
-      "Trending",
-      "Breaking News"
-    ],
-    "directAnswer": "Removal of Jensen Huang from Nvidia was potentially government-driven, says Binance’s CZ. Removal of Jensen Huang from Nvidia was potentially government-driven, says Binance’s CZ Moneycontrol.com Business The Economist Jensen Huang: How the Nvidia scandal exposed the risks of Asia's big AI bet BBC Trump is de This report brings together verified details, background context, and key implications.",
-    "keyTakeaways": [
-      "Primary business headline: Removal of Jensen Huang from Nvidia was potentially government-driven, says Binance’s CZ.",
-      "Initial reporting sourced via Moneycontrol.com.",
-      "Covers background context, stakeholder impact, and upcoming milestones.",
-      "Updated continuously as official statements and verified details emerge."
-    ],
-    "entities": [
-      {
-        "label": "Section",
-        "value": "Business"
-      },
-      {
-        "label": "Source",
-        "value": "Moneycontrol.com"
-      },
-      {
-        "label": "Published",
-        "value": "Nov 28, 2026"
-      },
-      {
-        "label": "Status",
-        "value": "Verified Report"
-      }
-    ],
-    "sections": [
-      {
-        "heading": "Key Developments and Core Reporting",
-        "paragraphs": [
-          "Removal of Jensen Huang from Nvidia was potentially government-driven, says Binance’s CZ has emerged as one of the most closely followed developments across the business desk today. Removal of Jensen Huang from Nvidia was potentially government-driven, says Binance’s CZ Moneycontrol.com Business The Economist Jensen Huang: How the Nvidia scandal exposed the risks of Asia's big AI bet BBC Trump is de Initial dispatches reported via Moneycontrol.com highlight why stakeholders, analysts, and everyday readers are tracking the story closely as new details surface.",
-          "Over the past several hours, attention has centered on both the immediate announcement and the operational timeline surrounding it. Public engagement across newsrooms and digital platforms indicates sustained interest in how the situation will unfold over the coming days.",
-          "Reporters reviewing the primary Moneycontrol.com update note that early reaction has focused on transparency, execution readiness, and how quickly follow-on measures will take effect across affected regions and audiences."
-        ]
-      },
-      {
-        "heading": "Why This Story Matters Right Now",
-        "paragraphs": [
-          "In the broader landscape of business, timing and execution often determine whether a headline becomes a passing moment or a lasting turning point. Observers point out that developments of this scale typically carry ripple effects across policy, consumer behavior, and institutional decision-making.",
-          "Rather than viewing the headline in isolation, domain analysts emphasize looking at the underlying data, prior precedents, and official statements from the organizations involved. Verified reporting helps separate substantive commitments from early speculation.",
-          "For readers comparing today’s development with earlier milestones this year, the key takeaway is how rapidly public expectations and industry standards are shifting in late 2026."
-        ]
-      },
-      {
-        "heading": "Stakeholder Impact and Industry Response",
-        "paragraphs": [
-          "Stakeholders directly connected to this development are evaluating next steps, compliance requirements, and market or public reactions. Whether the impact is felt through scheduling shifts, regulatory scrutiny, competitive positioning, or consumer adoption, the coming week will provide clearer benchmarks.",
-          "Editorial desks at Media For News are tracking follow-up briefings, official filings, and expert commentary tied to Moneycontrol.com’s initial report so readers have an accurate, complete picture without needing to piece together fragmented updates."
-        ]
-      },
-      {
-        "heading": "What to Watch Next",
-        "paragraphs": [
-          "Key milestones ahead include formal confirmations, scheduled hearings or release dates, and independent verification of early figures. As primary documents and on-record statements become available, this article will be updated with fresh context and timelines.",
-          "Readers following business coverage can bookmark this page or check our Business desk for continuing updates as this story develops."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "question": "What is the latest update on \"Removal of Jensen Huang from Nvidia was potentially government-driven, says Binance’s CZ\"?",
-        "answer": "Removal of Jensen Huang from Nvidia was potentially government-driven, says Binance’s CZ. Removal of Jensen Huang from Nvidia was potentially government-driven, says Binance’s CZ Moneycontrol.com Business The Economist Jensen Huang: How the Nvidia scandal exposed the risks of Asia's big AI bet BBC Trump is de This report brings together verified details, background context, and key implications."
-      },
-      {
-        "question": "What should readers watch for next in this story?",
-        "answer": "Follow-up briefings, official confirmations, and timeline updates from Moneycontrol.com and relevant stakeholders over the coming days."
-      }
-    ],
-    "views": "45.0K",
-    "seoTitle": "Jensen Huang’s Nvidia Exit Was Government-Driven, Says CZ"
-  },
-  {
-    "id": "en-live-1795943087520-dibo",
-    "slug": "shami-siddharth-rajasthan-royals-trade",
-    "lang": "en",
-    "title": "Mohd Shami and M. Siddharth traded to Rajasthan Royals, Sam Curran traded to Lucknow Super Giants",
-    "excerpt": "Mohd Shami and M. Siddharth traded to Rajasthan Royals, Sam Curran traded to Lucknow Super Giants — latest reporting and key updates from IPL covering trending.",
-    "category": "trending",
-    "categoryLabel": "Trending",
-    "kind": "news",
-    "isBreaking": true,
-    "isTrending": true,
-    "publishedAt": "2026-11-29T08:50:00.000Z",
-    "updatedAt": "2026-11-29T09:04:47.520Z",
-    "displayDate": "Nov 29, 2026",
-    "displayTime": "2:20 PM",
-    "readTimeMinutes": 5,
-    "coverImage": "/images/news/foldable-smartphones-2026.jpg",
-    "coverAlt": "Mohd Shami and M. Siddharth traded to Rajasthan Royals, Sam Curran traded to Lucknow Super Giants",
-    "authorId": "priya-selvam",
-    "tags": [
-      "Trending",
-      "Breaking News"
-    ],
-    "directAnswer": "Mohd Shami and M. Siddharth traded to Rajasthan Royals, Sam Curran traded to Lucknow Super Giants. Mohd Shami and M. Siddharth traded to Rajasthan Royals, Sam Curran traded to Lucknow Super Giants — latest reporting and key updates from IPL covering trending. Public search interest accelerated sharply today (1000+ searches). This report brings together verified details, background context, and key implications.",
-    "keyTakeaways": [
-      "Primary trending headline: Mohd Shami and M. Siddharth traded to Rajasthan Royals, Sam Curran traded to Lucknow Super Giants.",
-      "Initial reporting sourced via IPL (1000+ search interest).",
-      "Covers background context, stakeholder impact, and upcoming milestones.",
-      "Updated continuously as official statements and verified details emerge."
-    ],
-    "entities": [
-      {
-        "label": "Section",
-        "value": "Trending"
-      },
-      {
-        "label": "Source",
-        "value": "IPL"
-      },
-      {
-        "label": "Published",
-        "value": "Nov 29, 2026"
-      },
-      {
-        "label": "Status",
-        "value": "Verified Report"
-      }
-    ],
-    "sections": [
-      {
-        "heading": "Key Developments and Core Reporting",
-        "paragraphs": [
-          "Mohd Shami and M. Siddharth traded to Rajasthan Royals, Sam Curran traded to Lucknow Super Giants has emerged as one of the most closely followed developments across the trending desk today. Mohd Shami and M. Siddharth traded to Rajasthan Royals, Sam Curran traded to Lucknow Super Giants — latest reporting and key updates from IPL covering trending. Initial dispatches reported via IPL highlight why stakeholders, analysts, and everyday readers are tracking the story closely as new details surface.",
-          "Over the past several hours, attention has centered on both the immediate announcement and the operational timeline surrounding it. Search telemetry shows heightened public interest with 1000+ queries recorded, reflecting broad curiosity across regions.",
-          "Reporters reviewing the primary IPL update note that early reaction has focused on transparency, execution readiness, and how quickly follow-on measures will take effect across affected regions and audiences."
-        ]
-      },
-      {
-        "heading": "Why This Story Matters Right Now",
-        "paragraphs": [
-          "In the broader landscape of trending, timing and execution often determine whether a headline becomes a passing moment or a lasting turning point. Observers point out that developments of this scale typically carry ripple effects across policy, consumer behavior, and institutional decision-making.",
-          "Rather than viewing the headline in isolation, domain analysts emphasize looking at the underlying data, prior precedents, and official statements from the organizations involved. Verified reporting helps separate substantive commitments from early speculation.",
-          "For readers comparing today’s development with earlier milestones this year, the key takeaway is how rapidly public expectations and industry standards are shifting in late 2026."
-        ]
-      },
-      {
-        "heading": "Stakeholder Impact and Industry Response",
-        "paragraphs": [
-          "Stakeholders directly connected to this development are evaluating next steps, compliance requirements, and market or public reactions. Whether the impact is felt through scheduling shifts, regulatory scrutiny, competitive positioning, or consumer adoption, the coming week will provide clearer benchmarks.",
-          "Editorial desks at Media For News are tracking follow-up briefings, official filings, and expert commentary tied to IPL’s initial report so readers have an accurate, complete picture without needing to piece together fragmented updates."
-        ]
-      },
-      {
-        "heading": "What to Watch Next",
-        "paragraphs": [
-          "Key milestones ahead include formal confirmations, scheduled hearings or release dates, and independent verification of early figures. As primary documents and on-record statements become available, this article will be updated with fresh context and timelines.",
-          "Readers following trending coverage can bookmark this page or check our Trending desk for continuing updates as this story develops."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "question": "What is the latest update on \"Mohd Shami and M. Siddharth traded to Rajasthan Royals, Sam Curran traded to Lucknow Super Giants\"?",
-        "answer": "Mohd Shami and M. Siddharth traded to Rajasthan Royals, Sam Curran traded to Lucknow Super Giants. Mohd Shami and M. Siddharth traded to Rajasthan Royals, Sam Curran traded to Lucknow Super Giants — latest reporting and key updates from IPL covering trending. Public search interest accelerated sharply today (1000+ searches). This report brings together verified details, background context, and key implications."
-      },
-      {
-        "question": "What should readers watch for next in this story?",
-        "answer": "Follow-up briefings, official confirmations, and timeline updates from IPL and relevant stakeholders over the coming days."
-      }
-    ],
-    "views": "53.0K",
-    "seoTitle": "Shami and Siddharth Traded to Rajasthan Royals"
   }
 ]
