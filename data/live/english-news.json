@@ -1,5 +1,101 @@
 [
   {
+    "id": "en-live-1798623054066-qv6b",
+    "slug": "keralam-launch-operation-weed-out-curb",
+    "lang": "en",
+    "title": "Keralam to launch ‘Operation Weed Out’ to curb ganja cultivation in forest areas",
+    "seoTitle": "Keralam to launch ‘Operation Weed Out’ to curb ganja",
+    "excerpt": "Kerala's government announced Operation Weed Out, a drone‑assisted drive to locate and destroy illegal ganja plantations in forest areas starting Jan. 1, 2027.",
+    "category": "world",
+    "categoryLabel": "World",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2026-12-30T08:11:02.000Z",
+    "updatedAt": "2026-12-30T09:30:54.066Z",
+    "displayDate": "Dec 30, 2026",
+    "displayTime": "8:11 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/keralam-launch-operation-weed-out-curb",
+    "coverAlt": "Keralam to launch ‘Operation Weed Out’ to curb ganja cultivation in forest areas",
+    "authorId": "editorial-desk",
+    "tags": [
+      "World",
+      "Ramesh Chennithala",
+      "Shibu Baby John",
+      "Operation Weed Out",
+      "Idukki",
+      "Attappady"
+    ],
+    "directAnswer": "The Kerala government will start Operation Weed Out on Jan. 1, 2027 to detect and eradicate illegal cannabis cultivation in forest zones. Home Minister Ramesh Chennithala and Forest Minister Shibu Baby John unveiled the plan at a press conference in Thiruvananthapuram, linking it to the broader anti‑drug campaign, Operation Toofan.",
+    "keyTakeaways": [
+      "Operation Weed Out will use drone surveillance and additional forest staff to find and destroy ganja farms in Idukki, Palakkad and Attappady.",
+      "The drive is part of Operation Toofan and will be overseen directly by the Forest Minister’s office.",
+      "Kerala officials have written to Andhra Pradesh chief minister about reports of Idukki cultivators being taken to border areas for cannabis planting."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "World"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Dec 30, 2026"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Launch of Operation Weed Out",
+        "paragraphs": [
+          "On Wednesday in Thiruvananthapuram, Home Minister Ramesh Chennithala and Forest Minister Shibu Baby John announced that Kerala will begin Operation Weed Out on Jan. 1, 2027. The initiative targets illegal ganja cultivation in forest areas across the state, aiming to locate and destroy plantations that feed organised drug networks. It is presented as an extension of the existing anti‑narcotics drive, Operation Toofan.",
+          "The announcement states that officials will merge on‑ground forest inspections with drone monitoring to access distant interior areas. Officials said the drones will map suspected sites, after which teams will move in to eradicate the plants. The plan seeks to overcome limitations of routine inspections that have missed hidden farms."
+        ]
+      },
+      {
+        "heading": "Areas of Concern and Prior Discoveries",
+        "paragraphs": [
+          "Chennithala highlighted recent findings of extensive ganja cultivation in the Attappady region, noting that large‑scale farms have also been detected in Idukki and Palakkad. He said inspections revealed that despite periodic destruction, cultivation continued on a considerable scale in these forest zones. The ministers said the post‑monsoon period is critical because plants approach harvest, making detection more urgent.",
+          "John added that the Forest Department has identified a need for a scientific, coordinated approach to locate plantations that lie beyond routine patrols. He said the department will monitor the drive directly from its headquarters and his office, ensuring that any suspected locations are acted upon swiftly."
+        ]
+      },
+      {
+        "heading": "Cross‑State Links and Additional Measures",
+        "paragraphs": [
+          "Chennithala said cultivators from Idukki have reportedly been taken to border areas of Andhra Pradesh and Odisha to grow cannabis, a claim that prompted the Kerala government to write to Andhra Pradesh Chief Minister Chandrababu Naidu. He noted that while overall cultivation in Idukki has declined, isolated incidents persist, and the state is in touch with Andhra Pradesh police on the matter.",
+          "The ministers also referenced other components of Operation Toofan, such as Toofan Thaddesham with the Local Self‑Government Department, Toofan Play with the Sports Department, and grassroots Toofan Grama Sabhas. These programmes are intended to broaden community participation in the anti‑drug effort while Operation Weed Out focuses on supply‑side disruption."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When will Operation Weed Out start?",
+        "answer": "The operation is scheduled to begin on Jan. 1, 2027, according to the Hindustan Times report."
+      },
+      {
+        "question": "Which forest areas are targeted?",
+        "answer": "Officials said Idukki, Palakkad and the Attappady forest region have shown extensive ganja cultivation."
+      },
+      {
+        "question": "Is there any link to neighboring states?",
+        "answer": "Chennithala said some cultivators from Idukki are being taken to areas near the Andhra Pradesh‑Odisha border, and the Kerala government has written to the Andhra Pradesh chief minister about it."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/kerala/keralam-to-launch-operation-weed-out-to-curb-ganja-cultivation-in-forest-areas/article71871862.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/keralam-to-launch-operation-weed-out-to-detect-cannabis-cultivation-in-forest-areas-101798609470422.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1798519344161-owfd",
     "slug": "sheikh-hasina-cleared-indian-immigration",
     "lang": "en",
@@ -5784,99 +5880,5 @@
     ],
     "views": "46.0K",
     "seoTitle": "Ramayana Puts Ranbir and Yash in the ₹3,000 Crore Club"
-  },
-  {
-    "id": "en-live-1795943087519-ht42",
-    "slug": "rahul-gandhi-stalin-delimitation-reply",
-    "lang": "en",
-    "title": "Rahul Gandhi Asks \"Brother\" MK Stalin To Rethink Delimitation, Gets A Reply",
-    "excerpt": "Rahul Gandhi Asks \"Brother\" MK Stalin To Rethink Delimitation, Gets A Reply NDTV 'Feeding off taxpayers' money': CJP's Dipke targets Centre over delimitation Bill The Times of India Congress unlikely to get support Whisp",
-    "category": "politics",
-    "categoryLabel": "Politics",
-    "kind": "news",
-    "isBreaking": true,
-    "isTrending": false,
-    "publishedAt": "2026-11-29T06:28:10.000Z",
-    "updatedAt": "2026-11-29T09:04:47.520Z",
-    "displayDate": "Nov 29, 2026",
-    "displayTime": "11:58 AM",
-    "readTimeMinutes": 5,
-    "coverImage": "/images/news/delimitation-parliament.jpg",
-    "coverAlt": "Rahul Gandhi Asks \"Brother\" MK Stalin To Rethink Delimitation, Gets A Reply",
-    "authorId": "arjun-menon",
-    "tags": [
-      "Politics",
-      "Trending",
-      "Breaking News"
-    ],
-    "directAnswer": "Rahul Gandhi Asks \"Brother\" MK Stalin To Rethink Delimitation, Gets A Reply. Rahul Gandhi Asks \"Brother\" MK Stalin To Rethink Delimitation, Gets A Reply NDTV 'Feeding off taxpayers' money': CJP's Dipke targets Centre over delimitation Bill The Times of India Congress unlikely to get support Whisp This report brings together verified details, background context, and key implications.",
-    "keyTakeaways": [
-      "Primary politics headline: Rahul Gandhi Asks \"Brother\" MK Stalin To Rethink Delimitation, Gets A Reply.",
-      "Initial reporting sourced via NDTV.",
-      "Covers background context, stakeholder impact, and upcoming milestones.",
-      "Updated continuously as official statements and verified details emerge."
-    ],
-    "entities": [
-      {
-        "label": "Section",
-        "value": "Politics"
-      },
-      {
-        "label": "Source",
-        "value": "NDTV"
-      },
-      {
-        "label": "Published",
-        "value": "Nov 29, 2026"
-      },
-      {
-        "label": "Status",
-        "value": "Verified Report"
-      }
-    ],
-    "sections": [
-      {
-        "heading": "Key Developments and Core Reporting",
-        "paragraphs": [
-          "Rahul Gandhi Asks \"Brother\" MK Stalin To Rethink Delimitation, Gets A Reply has emerged as one of the most closely followed developments across the politics desk today. Rahul Gandhi Asks \"Brother\" MK Stalin To Rethink Delimitation, Gets A Reply NDTV 'Feeding off taxpayers' money': CJP's Dipke targets Centre over delimitation Bill The Times of India Congress unlikely to get support Whisp Initial dispatches reported via NDTV highlight why stakeholders, analysts, and everyday readers are tracking the story closely as new details surface.",
-          "Over the past several hours, attention has centered on both the immediate announcement and the operational timeline surrounding it. Public engagement across newsrooms and digital platforms indicates sustained interest in how the situation will unfold over the coming days.",
-          "Reporters reviewing the primary NDTV update note that early reaction has focused on transparency, execution readiness, and how quickly follow-on measures will take effect across affected regions and audiences."
-        ]
-      },
-      {
-        "heading": "Why This Story Matters Right Now",
-        "paragraphs": [
-          "In the broader landscape of politics, timing and execution often determine whether a headline becomes a passing moment or a lasting turning point. Observers point out that developments of this scale typically carry ripple effects across policy, consumer behavior, and institutional decision-making.",
-          "Rather than viewing the headline in isolation, domain analysts emphasize looking at the underlying data, prior precedents, and official statements from the organizations involved. Verified reporting helps separate substantive commitments from early speculation.",
-          "For readers comparing today’s development with earlier milestones this year, the key takeaway is how rapidly public expectations and industry standards are shifting in late 2026."
-        ]
-      },
-      {
-        "heading": "Stakeholder Impact and Industry Response",
-        "paragraphs": [
-          "Stakeholders directly connected to this development are evaluating next steps, compliance requirements, and market or public reactions. Whether the impact is felt through scheduling shifts, regulatory scrutiny, competitive positioning, or consumer adoption, the coming week will provide clearer benchmarks.",
-          "Editorial desks at Media For News are tracking follow-up briefings, official filings, and expert commentary tied to NDTV’s initial report so readers have an accurate, complete picture without needing to piece together fragmented updates."
-        ]
-      },
-      {
-        "heading": "What to Watch Next",
-        "paragraphs": [
-          "Key milestones ahead include formal confirmations, scheduled hearings or release dates, and independent verification of early figures. As primary documents and on-record statements become available, this article will be updated with fresh context and timelines.",
-          "Readers following politics coverage can bookmark this page or check our Politics desk for continuing updates as this story develops."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "question": "What is the latest update on \"Rahul Gandhi Asks \"Brother\" MK Stalin To Rethink Delimitation, Gets A Reply\"?",
-        "answer": "Rahul Gandhi Asks \"Brother\" MK Stalin To Rethink Delimitation, Gets A Reply. Rahul Gandhi Asks \"Brother\" MK Stalin To Rethink Delimitation, Gets A Reply NDTV 'Feeding off taxpayers' money': CJP's Dipke targets Centre over delimitation Bill The Times of India Congress unlikely to get support Whisp This report brings together verified details, background context, and key implications."
-      },
-      {
-        "question": "What should readers watch for next in this story?",
-        "answer": "Follow-up briefings, official confirmations, and timeline updates from NDTV and relevant stakeholders over the coming days."
-      }
-    ],
-    "views": "53.0K",
-    "seoTitle": "Rahul Gandhi Asks Stalin to Rethink Delimitation"
   }
 ]
