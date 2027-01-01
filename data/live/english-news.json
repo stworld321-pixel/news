@@ -1,5 +1,110 @@
 [
   {
+    "id": "en-live-1798772591000-mqtn",
+    "slug": "2026-hottest-year-india-since-1901",
+    "lang": "en",
+    "title": "2026 hottest year for India since 1901, breaks 2024 record: IMD",
+    "seoTitle": "India's hottest year on record in 2026, IMD says",
+    "excerpt": "The India Meteorological Department confirmed 2026 as the warmest year since 1901, beating the 2024 record by 0.02°C.",
+    "category": "world",
+    "categoryLabel": "World",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2027-01-01T01:30:38.000Z",
+    "updatedAt": "2027-01-01T03:03:11.000Z",
+    "displayDate": "Jan 1, 2027",
+    "displayTime": "1:30 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/2026-hottest-year-india-since-1901",
+    "coverAlt": "2026 hottest year for India since 1901, breaks 2024 record: IMD",
+    "authorId": "editorial-desk",
+    "tags": [
+      "World",
+      "India Meteorological Department",
+      "Mrutyunjay Mohapatra",
+      "El Niño",
+      "southwest monsoon",
+      "rabi crops"
+    ],
+    "directAnswer": "The India Meteorological Department announced that 2026 was the warmest year in the country since records began in 1901, with an annual mean temperature 0.67 °C above normal, surpassing the previous high set in 2024. Director General Mrutyunjay Mohapatra said the all‑India average temperature for 2026 remains the highest ever recorded.",
+    "keyTakeaways": [
+      "The IMD reported an all‑India average temperature of 0.67 °C above normal for 2026, the highest since 1901.",
+      "2026 featured the strongest‑ever El Niño, a 14 % below‑normal southwest monsoon rainfall, and a December that ranked as the fourth warmest on record.",
+      "Historical data show daytime maximums in India have risen 0.90 °C and nighttime minimums 0.50 °C over the past century."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "World"
+      },
+      {
+        "label": "Sources",
+        "value": "The Indian Express, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Jan 1, 2027"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Record‑breaking heat in 2026",
+        "paragraphs": [
+          "On Thursday the India Meteorological Department declared that 2026 was the warmest year the nation has experienced since systematic records began in 1901. The agency calculated the annual mean temperature to be 0.67 °C above the long‑term normal, a figure that exceeds the previous record set in 2024. Director General Mrutyunjay Mohapatra of the IMD confirmed the all‑India average temperature for 2026 remains the highest ever recorded."
+        ]
+      },
+      {
+        "heading": "Temperature details and El Niño influence",
+        "paragraphs": [
+          "The IMD report noted that the 2026 temperature anomaly outstripped the 0.65 °C above normal recorded in 2024, as well as earlier hot years such as 2016, 2009 and 2010. The same year also saw the strongest‑ever El Niño event, an abnormal warming of the equatorial Pacific that can modify global temperature and rainfall patterns. According to the IMD chief, the combination of above‑average temperatures and below‑normal rainfall was a manifestation of this El Niño."
+        ]
+      },
+      {
+        "heading": "Monsoon deficit and warm winter",
+        "paragraphs": [
+          "India’s southwest monsoon in 2026 delivered rainfall 14 % below normal, leading to a notably harsh summer season. December 2026 was the country’s fourth warmest December on record, while southern peninsular India and central India logged their warmest and second‑warmest Decembers since 1901. The IMD highlighted these seasonal patterns as part of the broader climate anomalies observed throughout the year."
+        ]
+      },
+      {
+        "heading": "Historical context and long‑term trends",
+        "paragraphs": [
+          "Across the past century, the IMD data show that India’s maximum (daytime) temperatures have risen by 0.90 °C, while minimum (nighttime) temperatures have increased by 0.50 °C. Prior to 2026, the hottest years on record were 2024 (0.65 °C above normal), 2016 (0.54 °C), 2009 (0.40 °C) and 2010 (0.39 °C). These figures illustrate a steady upward trend in both daytime and nighttime heat levels."
+        ]
+      },
+      {
+        "heading": "Monthly temperature extremes in 2026",
+        "paragraphs": [
+          "During 2026 the highest maximum temperature anomalies occurred in August (0.65 °C above normal), October (0.87 °C) and November (0.67 °C). Nighttime temperatures remained unusually warm in February, March, July, August and December, according to Met officials. These monthly spikes contributed to the overall annual temperature record set for the year."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What temperature anomaly did India record in 2026?",
+        "answer": "The IMD reported an annual mean temperature 0.67 °C above normal, the highest since records began in 1901."
+      },
+      {
+        "question": "How did the 2026 southwest monsoon perform?",
+        "answer": "Rainfall during the 2026 southwest monsoon was 14 % below normal, according to the IMD."
+      },
+      {
+        "question": "What are the rainfall expectations for the rabi season in early 2027?",
+        "answer": "The IMD forecasts above‑normal rainfall over east and west Uttar Pradesh, Jammu and Kashmir, Ladakh, Punjab and Haryana through March 2027."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Indian Express",
+        "url": "https://indianexpress.com/article/india/india-hottest-year-2026-imd-report-11028959/"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/2026-was-warmest-year-on-record-in-india-since-1901-imd-101798769294940.html"
+      }
+    ]
+  },
+  {
     "id": "en-live-1798699153683-lo9b",
     "slug": "yes-bank-board-approves-53-180-crore",
     "lang": "en",
@@ -5825,112 +5930,5 @@
       }
     ],
     "views": "54.0K"
-  },
-  {
-    "authorId": "editorial-desk",
-    "category": "sports",
-    "categoryLabel": "Sports",
-    "coverAlt": "India Squads for Sri Lanka Series: Gill Leads ODIs, Iyer Captains T20Is",
-    "coverImage": "/covers/en/india-squad-announcement-sri-lanka-odis",
-    "directAnswer": "India named separate 15-man squads on 4 December 2026 for the home series against Sri Lanka. Shubman Gill captains the three ODIs and Shreyas Iyer the three T20Is. Jasprit Bumrah and Ravindra Jadeja are back in the ODI squad. The series runs from 13 to 27 December.",
-    "displayDate": "Dec 7, 2026",
-    "displayTime": "6:30 AM",
-    "entities": [
-      {
-        "label": "Section",
-        "value": "Sports"
-      },
-      {
-        "label": "Updated",
-        "value": "Dec 7, 2026"
-      }
-    ],
-    "excerpt": "Shubman Gill leads the ODI side and Shreyas Iyer the T20I side. Bumrah and Jadeja return for the ODIs, which start on 13 December.",
-    "faqs": [
-      {
-        "answer": "Shubman Gill leads the ODI side and Shreyas Iyer leads the T20I side.",
-        "question": "Who is India's captain against Sri Lanka in December 2026?"
-      },
-      {
-        "answer": "He is named in the ODI squad but not in the T20I squad.",
-        "question": "Is Jasprit Bumrah playing against Sri Lanka?"
-      },
-      {
-        "answer": "The first ODI is on 13 December 2026 in Visakhapatnam, starting at 2 pm.",
-        "question": "When does the India vs Sri Lanka series start?"
-      }
-    ],
-    "id": "en-live-1796132034792-lupe",
-    "isBreaking": false,
-    "isTrending": false,
-    "keyTakeaways": [
-      "Shubman Gill leads the ODI squad with KL Rahul as vice-captain.",
-      "Shreyas Iyer captains the T20I squad, with Tilak Varma listed as vice-captain.",
-      "Jasprit Bumrah returns to the ODI side after being rested for the New Zealand tour.",
-      "The first ODI is in Visakhapatnam on 13 December and the last T20I is in Pune on 27 December."
-    ],
-    "kind": "news",
-    "lang": "en",
-    "publishedAt": "2026-12-07T06:30:00.000Z",
-    "readTimeMinutes": 5,
-    "sections": [
-      {
-        "heading": "ODI squad: Bumrah and Jadeja return",
-        "paragraphs": [
-          "India's selectors have named a familiar core for the three one-day internationals. Gill is captain and Rahul his deputy. Rohit Sharma and Virat Kohli are both included, as is Iyer, who takes charge of the T20I side later in the month.",
-          "The ODI squad: Shubman Gill (captain), Rohit Sharma, Virat Kohli, Shreyas Iyer, KL Rahul (vice-captain, wicketkeeper), Ishan Kishan (wicketkeeper), Ruturaj Gaikwad, Washington Sundar, Ravindra Jadeja, Nitish Kumar Reddy, Kuldeep Yadav, Jasprit Bumrah, Arshdeep Singh, Gurnoor Brar and Mohammed Siraj.",
-          "Bumrah's return is the main change in the pace attack. According to the ICC's report, he was rested for the tour of New Zealand and his workload is being managed with the World Test Championship in mind. Jadeja is also back. Axar Patel is the notable absentee from the ODI group, and the ICC report gives no reason; he does appear in the T20I squad."
-        ]
-      },
-      {
-        "heading": "T20I squad: a different group under Iyer",
-        "paragraphs": [
-          "The twenty-over squad has a noticeably different shape. Iyer is captain, and The Week lists Tilak Varma as vice-captain. Rohit, Kohli, Gill, Bumrah and Jadeja are not part of it.",
-          "The T20I squad: Shreyas Iyer (captain), Tilak Varma (vice-captain), Abhishek Sharma, Vaibhav Sooryavanshi, Axar Patel, Shahbaz Ahmed, Naman Dhir, Shivam Dube, Ishan Kishan (wicketkeeper), Prabhsimran Singh (wicketkeeper), Varun Chakaravarthy, Arshdeep Singh, Prince Yadav, Mohammed Siraj and Gurnoor Brar.",
-          "Sanju Samson has been left out. No reason for the decision is given in the reports used here. Shahbaz Ahmed and Prabhsimran Singh earn places, and Siraj is back in the format: the ICC notes that his previous T20I was India's opening match against the United States at the T20 World Cup in February 2026.",
-          "Four players are named in both squads besides Iyer: Kishan, Arshdeep, Siraj and Brar. They could therefore be involved across all six matches, depending on selection."
-        ]
-      },
-      {
-        "heading": "Match schedule and start times",
-        "paragraphs": [
-          "The one-day matches come first, all starting at 2 pm: the first ODI in Visakhapatnam on Sunday 13 December, the second in Bengaluru on Wednesday 16 December, and the third in Ahmedabad on Saturday 19 December.",
-          "The T20 internationals follow, all with 7 pm starts: Rajkot on Tuesday 22 December, Cuttack on Thursday 24 December and Pune on Sunday 27 December.",
-          "The opening ODI was originally allotted to the Arun Jaitley Stadium in New Delhi. It was moved to Visakhapatnam because of possible weather disruption and renovation work, according to the series record on Wikipedia, which cites the BCCI. Sri Lanka's white-ball sides are captained by Kusal Mendis."
-        ]
-      },
-      {
-        "heading": "What to watch",
-        "paragraphs": [
-          "The ODIs bring India's senior batters together with Bumrah, so the first match should show how the management balances experience against workload. The T20Is give a newer group a run under Iyer, with Sooryavanshi keeping his place.",
-          "Squads can change before a series through injury or release, so check the BCCI's latest update before match day."
-        ]
-      }
-    ],
-    "seoTitle": "India vs Sri Lanka 2026: ODI and T20I Squads, Schedule",
-    "slug": "india-squad-announcement-sri-lanka-odis",
-    "sources": [
-      {
-        "name": "ICC",
-        "url": "https://www.icc-cricket.com/news/india-announce-white-ball-squads-for-sri-lanka-series"
-      },
-      {
-        "name": "The Week",
-        "url": "https://www.theweek.in/news/sports/2026/12/04/india-squad-for-sri-lanka-series-out-shubman-gill-to-lead-odis-shreyas-iyer-to-captain-t20is.html"
-      },
-      {
-        "name": "Wikipedia: Sri Lanka tour of India 2026-27",
-        "url": "https://en.wikipedia.org/wiki/Sri_Lankan_cricket_team_in_India_in_2026%E2%80%9327"
-      }
-    ],
-    "tags": [
-      "India cricket",
-      "Sri Lanka",
-      "Shubman Gill",
-      "Shreyas Iyer",
-      "Jasprit Bumrah"
-    ],
-    "title": "India Squads for Sri Lanka Series: Gill Leads ODIs, Iyer Captains T20Is",
-    "updatedAt": "2026-12-07T06:30:00.000Z"
   }
 ]
