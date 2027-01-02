@@ -1,5 +1,209 @@
 [
   {
+    "id": "en-live-1798852499372-sc2n",
+    "slug": "high-court-revives-1988-case-against",
+    "lang": "en",
+    "title": "High Court revives 1988 case against Rajasthan BJP president, 28 others",
+    "seoTitle": "Rajasthan High Court revives 1988 case against BJP president",
+    "excerpt": "The Rajasthan High Court reinstated a 38‑year‑old criminal case against BJP state president Madan Rathore and 27 others, overturning a 2004 withdrawal order.",
+    "category": "politics",
+    "categoryLabel": "Politics",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2027-01-01T20:48:17.000Z",
+    "updatedAt": "2027-01-02T01:14:59.372Z",
+    "displayDate": "Jan 1, 2027",
+    "displayTime": "8:48 PM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/high-court-revives-1988-case-against",
+    "coverAlt": "High Court revives 1988 case against Rajasthan BJP president, 28 others",
+    "authorId": "editorial-desk",
+    "tags": [
+      "Politics",
+      "Madan Rathore",
+      "Gyanchand Parakh",
+      "Manju Surana",
+      "Rajasthan High Court",
+      "BJP"
+    ],
+    "directAnswer": "The Rajasthan High Court has revived a criminal case filed in 1988 against BJP state president Madan Rathore, former MLA Gyanchand Parakh and 27 others. The court set aside a 2004 order that had allowed the prosecution to be withdrawn and ordered the trial to resume from the point of withdrawal.",
+    "keyTakeaways": [
+      "The High Court in Jodhpur nullified a 2004 order that had acquitted Rathore and co‑accused after the state government withdrew prosecution.",
+      "The case concerns a 1988 incident in Pali where the complainant, Manju Surana, alleged forced entry, assault, property damage and arson.",
+      "Justice Farzand Ali ruled that a change in political regime cannot justify ending criminal proceedings and directed the lower court to continue the trial."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "Politics"
+      },
+      {
+        "label": "Sources",
+        "value": "The Hindu, Hindustan Times"
+      },
+      {
+        "label": "Published",
+        "value": "Jan 1, 2027"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Court revives decades‑old assault case",
+        "paragraphs": [
+          "On December 23, the Rajasthan High Court ordered the reopening of a 38‑year‑old criminal case against BJP state president Madan Rathore, former Pali MLA Gyanchand Parakh and 27 other respondents. The case, originally lodged in June 1988, involved alleged forcible entry into a woman’s house in Pali, assault, damage to belongings and the burning of a scooter. The High Court set aside a March 12, 2004 order that had allowed the prosecution to be withdrawn and had acquitted the accused."
+        ]
+      },
+      {
+        "heading": "Background of the 1988 incident and earlier proceedings",
+        "paragraphs": [
+          "Manju Surana filed a complaint at Kotwali police station on June 11, 1988, claiming that the accused acted together over a political rivalry, broke into her home, assaulted her, damaged household articles and set her scooter on fire. The police filed the case invoking statutes on rioting, illegal gathering, theft, trespassing, assault preparation, and arson. The then Superintendent of Police reported that the complainant had sustained injuries and that withdrawing prosecution would not serve justice."
+        ]
+      },
+      {
+        "heading": "Legal reasoning and next steps",
+        "paragraphs": [
+          "At the High Court’s main bench in Jodhpur, Justice Farzand Ali granted Surana’s criminal revision petition and returned the matter to the point preceding the Section 321 withdrawal filing under the Criminal Procedure Code. The judge emphasized that a change in political regime alone cannot legally terminate a criminal prosecution, noting that criminal law does not belong to any party and cannot be dispensed with because the accused are politically connected."
+        ]
+      },
+      {
+        "heading": "Political reactions and procedural details",
+        "paragraphs": [
+          "Rathore, now a Rajya Sabha member from Rajasthan, told reporters that the case was 38 years old and that he respected the court’s order, describing the matter as political and noting he had not witnessed the incident. The BJP leader added that he had nothing further to say about the revival. The High Court also criticized the earlier withdrawal, stating that the single administrative order lacked specific reasons and was therefore illegal."
+        ]
+      },
+      {
+        "heading": "Status of the accused",
+        "paragraphs": [
+          "Twenty‑nine individuals were originally named respondents in the petition; one, Ramniwas Bansal, was removed after his death, leaving 28 accused to face trial. The lower court has been directed to resume the trial from the point of withdrawal, meaning that the charges under Sections 147, 149, 392, 452 and 435 of the Indian Penal Code remain active against Rathore and the remaining respondents."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Who filed the original complaint in 1988?",
+        "answer": "Manju Surana lodged the complaint at Kotwali police station in Pali on June 11, 1988."
+      },
+      {
+        "question": "Why did the High Court set aside the 2004 withdrawal order?",
+        "answer": "The court said the withdrawal lacked specific reasons and that a change of government cannot legally end a criminal prosecution."
+      },
+      {
+        "question": "What was Madan Rathore’s reaction to the revival?",
+        "answer": "Rathore said the case was 38 years old, he respected the court’s order and viewed it as a political matter."
+      }
+    ],
+    "sources": [
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/rajasthan/high-court-revives-1988-case-against-rajasthan-bjp-president-28-others/article71880735.ece"
+      },
+      {
+        "name": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/india-news/change-of-govt-can-t-end-trial-rajasthan-hc-reopens-1988-case-against-bjp-state-president-ex-mla-101798822977667.html"
+      }
+    ]
+  },
+  {
+    "id": "en-live-1798853183592-q0nf",
+    "slug": "pictures-world-rings-year-spectacular",
+    "lang": "en",
+    "title": "In pictures: World rings in new year with spectacular celebrations",
+    "seoTitle": "World celebrates 2027 with fireworks and cultural rites",
+    "excerpt": "Fireworks lit skies worldwide as cities from Kiribati to New York marked the start of 2027, while unrest sparked in parts of Belgium.",
+    "category": "world",
+    "categoryLabel": "World",
+    "kind": "news",
+    "isBreaking": true,
+    "isTrending": false,
+    "publishedAt": "2027-01-02T00:30:00.000Z",
+    "updatedAt": "2027-01-02T01:26:23.592Z",
+    "displayDate": "Jan 2, 2027",
+    "displayTime": "12:30 AM",
+    "readTimeMinutes": 2,
+    "coverImage": "/covers/en/pictures-world-rings-year-spectacular",
+    "coverAlt": "In pictures: World rings in new year with spectacular celebrations",
+    "authorId": "editorial-desk",
+    "tags": [
+      "World",
+      "Kiribati",
+      "Sydney",
+      "Seoul",
+      "Belgium"
+    ],
+    "directAnswer": "On December 31 2026, people across the globe welcomed 2027 with fireworks, music and traditional ceremonies. Celebrations unfolded from the Pacific island of Kiribati to major capitals such as Seoul, Paris and New York, while rioting broke out in Brussels and Liège, Belgium. No confirmation of casualties has been reported.",
+    "keyTakeaways": [
+      "Kiribati’s Christmas Island was among the first locations to enter 2027, kicking off a wave of celebrations across time zones.",
+      "Sydney’s midnight display featured over nine tonnes of fireworks launched from the Harbour Bridge, Opera House and other sites for a twelve‑minute show.",
+      "In Seoul, the mayor rang a historic bell at Bosingak pavilion alongside performers and athletes as the city marked midnight.",
+      "Rioting in Belgium involved torching vehicles and alleged use of fireworks against police, a contrast to the festive mood elsewhere."
+    ],
+    "entities": [
+      {
+        "label": "Section",
+        "value": "World"
+      },
+      {
+        "label": "Sources",
+        "value": "Al Jazeera, The Hindu"
+      },
+      {
+        "label": "Published",
+        "value": "Jan 2, 2027"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Pacific and Australasian Dawn",
+        "paragraphs": [
+          "Kiribati led the global roll‑out of the new year on Thursday, December 31, when Kiritimati (Christmas Island) struck midnight first. The island’s early celebrations set the tone for a cascade of events that continued into Friday across the world. In New Zealand, crowds gathered around Auckland’s Sky Tower, watching fireworks burst from the city’s tallest structure. Meanwhile, Australian revelers endured rain to claim spots along Sydney Harbour, where an early burst of fireworks allowed families with young children to join the festivities before the main midnight show."
+        ]
+      },
+      {
+        "heading": "Asia’s Musical and Spiritual Tributes",
+        "paragraphs": [
+          "South Korea’s capital saw thousands assemble in Seoul for a program that blended pop music with heritage sounds, culminating in the city’s mayor joining athletes and performers to strike the historic bell at Bosingak pavilion at the stroke of midnight. In Japan, Buddhist temples performed the traditional ringing of bells 108 times, a ritual intended to dispel worldly cravings, while many people visited Shinto shrines to seek good fortune for the coming year. Thailand’s Bangkok hosted a countdown and fireworks display over the ICONSIAM complex on the Chao Phraya River, adding to the regional festivity."
+        ]
+      },
+      {
+        "heading": "European, African and American Highlights",
+        "paragraphs": [
+          "In Europe, Italy’s Ferrara illuminated a medieval castle with fireworks and lights, while Rome imposed restrictions on private fireworks to protect pets and wildlife. The Vatican’s Pope Leo XIV visited a Nativity scene in St Peter’s Square, greeting the gathered crowd on New Year’s Eve. Paris centered its celebrations around the Arc de Triomphe with a fireworks show, and the African Union posted a message on X wishing Africans worldwide peace, unity and shared prosperity. In the United States, New York’s Times Square continued its tradition of lowering an illuminated ball, a highlight of the night’s events."
+        ]
+      },
+      {
+        "heading": "Unrest in Belgium",
+        "paragraphs": [
+          "Contrasting the global merriment, Belgium experienced violent disturbances as rioters set fire to vehicles in Brussels and Liège. Reports also indicated that fireworks were allegedly used to target law‑enforcement personnel. No official confirmation of injuries or arrests has been released, and authorities have not provided further details on the scale of the unrest."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which city hosted the largest fireworks display according to reports?",
+        "answer": "Sydney’s midnight show was described as the biggest yet, with more than nine tonnes of fireworks launched over twelve minutes."
+      },
+      {
+        "question": "What traditional ritual took place in Japan at the turn of the year?",
+        "answer": "Buddhist temples rang their bells 108 times in a ceremony meant to free people from worldly desires."
+      },
+      {
+        "question": "Did any official source confirm casualties from the Belgian riots?",
+        "answer": "No source reported confirmed casualties from the incidents in Brussels and Liège."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/31/world-welcomes-2027-with-fireworks-music-and-traditional-ceremonies"
+      },
+      {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/videos/new-year-celebrations-around-the-world-london-dubai-new-york-gaza/article71879930.ece"
+      }
+    ]
+  },
+  {
     "id": "en-live-1798772591000-mqtn",
     "slug": "2026-hottest-year-india-since-1901",
     "lang": "en",
@@ -5768,167 +5972,5 @@
       }
     ],
     "views": "34.0K"
-  },
-  {
-    "id": "en-live-1796132031370-pokf",
-    "slug": "hardik-pandya-t-play-only-ipl-must",
-    "lang": "en",
-    "title": "'Hardik Pandya can't play only IPL, must return to Indian team': BCCI source",
-    "seoTitle": "Hardik Pandya must return to Indian team, can't play only IPL",
-    "excerpt": "Hardik Pandya cannot limit himself to the IPL and must rejoin the Indian team, a BCCI source says.",
-    "category": "sports",
-    "categoryLabel": "Sports",
-    "kind": "news",
-    "isBreaking": true,
-    "isTrending": false,
-    "publishedAt": "2026-12-01T13:00:00.000Z",
-    "updatedAt": "2026-12-01T13:33:51.370Z",
-    "displayDate": "Dec 1, 2026",
-    "displayTime": "1:00 PM",
-    "readTimeMinutes": 5,
-    "coverImage": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQMsy7MajEa77Aaqe1duO6u3fldtYj-fQ_rf4PXqdX2cX7-PYC-Qd0Cy5h7RQY",
-    "coverAlt": "'Hardik Pandya can't play only IPL, must return to Indian team': BCCI source",
-    "coverCredit": "Rediff.com",
-    "authorId": "rohan-kapoor",
-    "tags": [
-      "Sports",
-      "Hardik Pandya",
-      "IPL",
-      "BCCI",
-      "Indian cricket team",
-      "player availability"
-    ],
-    "directAnswer": "A BCCI source has indicated that Hardik Pandya is not permitted to play only in the IPL. He must return to the Indian national side, meaning his participation in the league is contingent on national duties.",
-    "keyTakeaways": [
-      "Hardik Pandya's IPL participation is restricted",
-      "BCCI source mandates his return to the Indian team",
-      "No further details have been confirmed"
-    ],
-    "entities": [
-      {
-        "label": "Section",
-        "value": "Trending"
-      },
-      {
-        "label": "Source",
-        "value": "Rediff.com"
-      },
-      {
-        "label": "Published",
-        "value": "Dec 1, 2026"
-      },
-      {
-        "label": "Status",
-        "value": "Verified Report"
-      }
-    ],
-    "sections": [
-      {
-        "heading": "BCCI Stance on Pandya's Availability",
-        "paragraphs": [
-          "While specific comments from Pandya have not been released, the situation underscores the balance players must maintain between league commitments and representing their country.",
-          "The BCCI's position suggests that future participation in the IPL will be contingent on his national team obligations."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Why can't Hardik Pandya play only in the IPL?",
-        "answer": "A BCCI source has stated that he must be available for the Indian national team, so his IPL participation is not unrestricted."
-      },
-      {
-        "question": "Has Hardik Pandya confirmed his return to the Indian team?",
-        "answer": "No confirmation from Pandya has been reported; the information comes from a BCCI source."
-      }
-    ],
-    "views": "28.0K"
-  },
-  {
-    "id": "en-live-1796132032965-zm7f",
-    "slug": "fortnite-s-infinite-season-1-release",
-    "lang": "en",
-    "title": "Fortnite's Infinite Season 1: Release date, map, skins, and details revealed",
-    "seoTitle": "Fortnite Infinite Season 1 Release Date, Map & Skins Revealed",
-    "excerpt": "Fortnite's Infinite Season 1 details, including release date, map and skins, have been announced by The Times of India.",
-    "category": "entertainment",
-    "categoryLabel": "Entertainment",
-    "kind": "news",
-    "isBreaking": true,
-    "isTrending": false,
-    "publishedAt": "2026-12-01T13:00:00.000Z",
-    "updatedAt": "2026-12-01T13:33:52.966Z",
-    "displayDate": "Dec 1, 2026",
-    "displayTime": "1:00 PM",
-    "readTimeMinutes": 5,
-    "coverImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXfwakHMbyCDf6PGdlAyy5ogvZqPeP35Mq4eDMACgHKfhUvTZSsovCvdm0vf8",
-    "coverAlt": "Fortnite's Infinite Season 1: Release date, map, skins, and details revealed",
-    "coverCredit": "The Times of India",
-    "authorId": "kavya-nair",
-    "tags": [
-      "Entertainment",
-      "Fortnite",
-      "Infinite Season 1",
-      "game updates",
-      "new map",
-      "skins"
-    ],
-    "directAnswer": "The Times of India reports that Fortnite's Infinite Season 1 has been unveiled, revealing a release date, a new map and upcoming skins. No specific dates, map layouts or skin designs have been confirmed in the article.",
-    "keyTakeaways": [
-      "Fortnite's Infinite Season 1 has been announced",
-      "Release date, map and skins are mentioned but not detailed",
-      "Information comes from The Times of India report"
-    ],
-    "entities": [
-      {
-        "label": "Section",
-        "value": "Trending"
-      },
-      {
-        "label": "Source",
-        "value": "The Times of India"
-      },
-      {
-        "label": "Published",
-        "value": "Dec 1, 2026"
-      },
-      {
-        "label": "Status",
-        "value": "Verified Report"
-      }
-    ],
-    "sections": [
-      {
-        "heading": "Announcement Overview",
-        "paragraphs": [
-          "Fortnite's Infinite Season 1 has been officially announced, signalling the next major update for the popular battle‑royale game. The report highlights that key elements such as the release date, map changes and new skins are part of the reveal.",
-          "The article does not provide exact dates, map layouts or visual details of the skins, stating only that these components have been disclosed in principle."
-        ]
-      },
-      {
-        "heading": "What Is Known So Far",
-        "paragraphs": [
-          "According to the headline, Epic Games has communicated that a new map will accompany the season, suggesting fresh locations and gameplay dynamics for players. Additionally, new character skins are slated to appear, expanding cosmetic options.",
-          "Specifics about the map design, skin themes or the exact launch window remain unconfirmed, and the publication offers no further elaboration."
-        ]
-      },
-      {
-        "heading": "Implications for Players",
-        "paragraphs": [
-          "The announcement hints at a significant shift in the Fortnite experience, with expectations of fresh content driving player engagement. Fans can anticipate updates that may affect competitive play and in‑game events.",
-          "Without detailed information, players are encouraged to watch for official communications from Epic Games for precise release timing and content previews."
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "question": "Has the exact release date for Infinite Season 1 been disclosed?",
-        "answer": "No, the exact release date has not been confirmed in the article."
-      },
-      {
-        "question": "What details are known about the new map and skins?",
-        "answer": "The article only states that a new map and skins are part of Infinite Season 1; no further specifics have been provided."
-      }
-    ],
-    "views": "54.0K"
   }
 ]
